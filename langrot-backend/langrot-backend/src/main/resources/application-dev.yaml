@@ -1,0 +1,14 @@
+opensearch:
+  hosts:
+    openSearchHost: 127.0.0.1
+    port: 9200
+    username: ${ADMIN_USERNAME}
+    password: ${ADMIN_PASSWORD}
+
+logging:
+  level:
+    root=DEBUG:
+
+    org:
+      springframework:
+        web=DEBUG:
