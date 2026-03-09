@@ -1,6 +1,8 @@
 package com.fun4l.langrot_backend.Service;
 
+import com.fun4l.langrot_backend.OpenSearchModel.LangDocModel;
 import org.opensearch.client.opensearch.OpenSearchClient;
+import org.opensearch.client.opensearch.core.BulkRequest;
 import org.opensearch.client.opensearch.core.SearchRequest;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +17,11 @@ public class OpenSearchService {
         this.openSearchClient = openSearchClient;
     }
 
+    public void insertDocument() throws IOException {
+        openSearchClient.index(builder -> builder.index("students").document(new LangDocModel("vocab", "context")));
+    }
+
     public Object searchQuery(String query) throws IOException {
-        return openSearchClient.search(s->s.index("Students").query(q->q.matchPhrase(m->m.field("content").query("Because"))), Object.class);
+        return openSearchClient.search(s->s.index("Students").query(q->q.matchPhrase(m->m.field("content").query("query"))), Object.class);
     }
 }
