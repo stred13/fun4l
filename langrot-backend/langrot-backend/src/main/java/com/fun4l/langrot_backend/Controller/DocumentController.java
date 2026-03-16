@@ -35,9 +35,20 @@ public class DocumentController {
         return ResponseEntity.ok("Document '" + file.getName() + "' uploaded successfully");
     }
 
-    @PostMapping("/test")
-    public String test(@RequestBody LangDocModel langDocModel) throws IOException {
-        openSearchService.insertDocument();
+//    @PostMapping("/test")
+//    public String test(@RequestBody LangDocModel langDocModel) throws IOException {
+//        openSearchService.insertDocument();
+//        return "test";
+//    }
+
+    @PostMapping("insert-document")
+    public String insertDocument(@RequestBody LangDocModel langDocModel) throws IOException {
+        openSearchService.insertDocument(langDocModel);
         return "test";
+    }
+
+    @DeleteMapping("delete-document/{doc-id}")
+    public void deleteDocument(@PathVariable("doc-id") String docId) throws IOException {
+        openSearchService.deleteDocument(docId);
     }
 }

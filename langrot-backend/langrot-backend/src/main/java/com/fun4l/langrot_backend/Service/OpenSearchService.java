@@ -17,8 +17,21 @@ public class OpenSearchService {
         this.openSearchClient = openSearchClient;
     }
 
-    public void insertDocument() throws IOException {
-        openSearchClient.index(builder -> builder.index("students").document(new LangDocModel("vocab", "context")));
+    public void insertDocument(LangDocModel langDocModel) throws IOException {
+        openSearchClient.index(builder -> builder.index("public-document").document(langDocModel));
+    }
+
+    public void deleteDocument(String docId) throws IOException {
+        openSearchClient.delete(doc ->doc.index("public-document").id(docId));
+    }
+
+    public void searchAllDoc() throws IOException {
+        openSearchClient.search(doc -> doc
+                .index("public-document")
+                .scroll(t -> t.time("1m"))
+                .size(1000)
+                .query(
+                        q -> q.matchAll(m->m)),LangDocModel.class);
     }
 
     public Object searchQuery(String query) throws IOException {
