@@ -1,0 +1,42 @@
+import type { ReactNode } from 'react'
+import { TextPage } from './pages/TextPage'
+import { TextsPage } from './pages/TextsPage'
+import { Link, useLocation } from './router'
+
+function screen(pathname: string): ReactNode {
+  const [, section, id] = pathname.split('/')
+  if (!section || (section === 'texts' && !id)) return <TextsPage />
+  if (section === 'texts' && id) return <TextPage key={id} id={id} />
+  return (
+    <>
+      <h1>Page not found</h1>
+      <Link href="/texts">Go to your texts</Link>
+    </>
+  )
+}
+
+export function App() {
+  const { pathname } = useLocation()
+  const section = pathname.split('/')[1] || 'texts'
+  const tab = (name: string, label: string) => (
+    <Link href={'/' + name} aria-current={section === name ? 'page' : undefined}>
+      {label}
+    </Link>
+  )
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header className="top">
+        <Link className="brand" href="/texts">
+          Grammar Graph
+        </Link>
+        <nav aria-label="Main">{tab('texts', 'Texts')}</nav>
+      </header>
+      <main id="main" tabIndex={-1}>
+        {screen(pathname)}
+      </main>
+    </>
+  )
+}

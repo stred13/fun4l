@@ -36,6 +36,23 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
 
+  langrot-frontend:
+    build:
+      context: ./langrot-frontend
+      target: runtime
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - langrot-backend
+
+  # Runs only on request: docker compose run --build --rm langrot-frontend-test
+  langrot-frontend-test:
+    profiles: ["test"]
+    build:
+      context: ./langrot-frontend
+      target: test
+    network_mode: none
+
   # Runs only on request: docker compose run --build --rm langrot-analyzer-test
   langrot-analyzer-test:
     profiles: ["test"]

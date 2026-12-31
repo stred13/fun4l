@@ -1,0 +1,94 @@
+import { useCallback, useEffect, useState } from 'react'
+
+export type Page<T> = { items: T[]; page: number; totalPages: number; totalItems: number }
+
+export type TextStatus = 'PENDING' | 'ANALYZED' | 'FAILED'
+
+export type TextSummary = {
+  id: number
+  content: string
+  note: string | null
+  source: string | null
+  status: TextStatus
+  createdAt: string
+}
+
+/** UTF-16 positions, the same as in JavaScript strings. The end is exclusive. */
+export type Span = { start: number; end: number }
+
+export type Word = Span & { form: string; lemma: string; pos: string; features: string }
+
+export type Sentence = { id: number; text: string; words: Word[] }
+
+export type TextDetail = TextSummary & { sentences: Sentence[] }
+
+/** Sends a request to the backend. An error has a message that can be shown to the learner. */
+export async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch('/api' + path, {
+      method,
+      signal,
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  } catch (error) {
+    if (signal?.aborted) throw error
+    throw new Error('The backend cannot be reached. Is it running?', { cause: error })
+  }
+  if (!response.ok) {
+    const problem = await response.json().catch(() => null)
+    throw new Error(problem?.detail ?? `The backend answered with an error (${response.status}).`)
+  }
+  return response.status === 204 ? (undefined as T) : response.json()
+}
+
+type Loaded<T> = { path: string; data?: T; error?: string }
+
+/** Loads data and loads it again when the path changes. Without a path it does nothing. */
+export function useLoad<T>(path: string | null) {
+  const [loaded, setLoaded] = useState<Loaded<T>>()
+  const [version, setVersion] = useState(0)
+
+  useEffect(() => {
+    if (path === null) return
+    const controller = new AbortController()
+    const finish = (result: Loaded<T>) => {
+      if (!controller.signal.aborted) setLoaded(result)
+    }
+    request<T>('GET', path, undefined, controller.signal).then(
+      (data) => finish({ path, data }),
+      (error: Error) => finish({ path, error: error.message }),
+    )
+    return () => controller.abort()
+  }, [path, version])
+
+  const current = loaded?.path === path ? loaded : undefined
+  return {
+    data: current?.data,
+    error: current?.error,
+    reload: useCallback(() => setVersion((v) => v + 1), []),
+    setData: (data: T) => {
+      if (path !== null) setLoaded({ path, data })
+    },
+  }
+}
+
+/** Runs a change, such as a save, and keeps track of its progress and error. */
+export function useAction() {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string>()
+
+  async function run(action: () => Promise<void>) {
+    setBusy(true)
+    setError(undefined)
+    try {
+      await action()
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return { busy, error, run, setError }
+}
