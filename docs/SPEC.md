@@ -152,6 +152,19 @@ As a learner, I want to choose a word, a phrasal verb or a collocation and see a
 - Selecting a sentence adds its rules, and the limit of 50 nodes and the switch for basic rules work as in US-5.
 - If no sentence has the word or phrase, the page says so.
 
+### US-11 See all sentences and selected rules in the graph
+
+As a learner, I want to see all my sentences in the graph and choose grammar rules to show with them, so that I can compare how my sentences use these rules.
+
+- The graph page shows my sentences without a start, the newest first.
+- I choose how many sentences are shown: 10, 25, 50 (the default), 100, 200 or 500. If there are more, the page says how many are not shown.
+- I can select one or more rules. The graph then shows these rules and the sentences that use at least one of them. Without a selected rule it shows all sentences.
+- A sentence is linked to every selected rule that it uses, so one sentence can connect several rules.
+- A selected rule that no sentence uses is still shown. If there are no sentences at all, the page says so.
+- Selecting a sentence shows its text and its selected rules, with links to the full text and to the graph of this sentence (US-5).
+- The number and the rules are in the address, so I can go back to the same graph.
+- The limit of 50 nodes in US-5 and US-10 does not apply here.
+
 ## 4. Data model
 
 | Table | Main columns |
@@ -323,6 +336,7 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `GET /api/rules`, `GET /api/rules/{id}`, `PATCH /api/rules/{id}` | Catalog with example counts, rule page, edit explanations |
 | `GET /api/rules/{id}/sentences` | Paged examples |
 | `GET /api/graph?sentenceId=`, `?ruleId=` or `?words=`, with `&open=` for each opened node and `&hideBasic=` | Nodes, links and the number of hidden nodes |
+| `GET /api/graph/sentences?limit=`, with `&rule=` for each selected rule | All sentences, or the sentences with these rules |
 | `GET`, `POST /api/vocabulary`; `GET`, `PATCH`, `DELETE /api/vocabulary/{id}` | Vocabulary |
 | `GET /api/vocabulary/{id}/sentences` | Paged sentences with the word in any form |
 | `GET /api/search?q=&ruleId=&page=` | Grouped results |
@@ -334,7 +348,7 @@ Return errors as RFC 9457 problem details.
 1. **Texts:** list, "Add text" form with a preview of the analysis, and file import
 2. **Text:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog with example counts, and the rule page
-4. **Graph:** opened from a sentence, a rule, or a word or phrase
+4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
 5. **Vocabulary:** list with a status filter, and the word page
 
 The search box is in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
@@ -352,3 +366,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 5 | Vocabulary and graph: US-5, US-6 | All acceptance criteria of US-1 to US-8 are met |
 | 6 | File import: US-9 | I can import a CSV file with hundreds of rows, and every row is added, updated, skipped or listed as a problem |
 | 7 | Word graph: US-10 | I can choose a word, phrasal verb or collocation and see every sentence with it, in any form |
+| 8 | Sentence overview: US-11 | I can choose the number of sentences and several rules, and see which sentences connect these rules |

@@ -28,6 +28,9 @@ public class GraphService {
 	/** More nodes than this cannot be read on a screen. */
 	static final int MAX_NODES = 50;
 
+	/** The learner chooses the number of sentences in the overview, up to what a browser can draw. */
+	static final int MAX_SENTENCES = 500;
+
 	private final JdbcClient jdbc;
 
 	GraphService(JdbcClient jdbc) {
@@ -49,6 +52,27 @@ public class GraphService {
 		opened.add(start);
 		opened.addAll(others);
 		return build(start, phrase, opened, hideBasic);
+	}
+
+	/** The rules, and the newest sentences that use at least one of them. Without rules, the newest of all sentences. */
+	Graph overview(List<String> ruleIds, int limit) {
+		List<NodeId> rules = ruleIds.stream().distinct().map(NodeId::rule).toList();
+		String condition = rules.isEmpty() ? "" : """
+				WHERE EXISTS (SELECT 1 FROM sentence_rule tag
+					WHERE tag.sentence_id = s.id AND tag.rule_id = ANY(:rules::text[]) AND NOT tag.removed)
+				""";
+		var sentences = jdbc.sql("SELECT s.id FROM sentence s " + condition + " ORDER BY s.text_id DESC, s.position LIMIT :limit")
+			.param("limit", limit);
+		var count = jdbc.sql("SELECT count(*) FROM sentence s " + condition);
+		if (!rules.isEmpty()) {
+			sentences = sentences.param("rules", array(rules, Type.RULE));
+			count = count.param("rules", array(rules, Type.RULE));
+		}
+		var shown = new ArrayList<>(rules);
+		sentences.query(Long.class).list().stream().map(NodeId::sentence).forEach(shown::add);
+		Map<NodeId, Node> nodes = load(shown, PhraseSearch.Found.NOTHING);
+		return new Graph(shown.stream().map(nodes::get).filter(Objects::nonNull).toList(), ruleLinks(shown),
+				count.query(Integer.class).single() - (shown.size() - rules.size()));
 	}
 
 	private Graph build(NodeId start, PhraseSearch.Found phrase, List<NodeId> opened, boolean hideBasic) {

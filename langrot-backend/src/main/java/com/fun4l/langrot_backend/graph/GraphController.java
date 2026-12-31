@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
@@ -46,6 +48,13 @@ class GraphController {
 		opened.add(sentenceId != null ? NodeId.sentence(sentenceId) : NodeId.rule(ruleId));
 		opened.addAll(others);
 		return graph.build(opened, hideBasic);
+	}
+
+	/** All sentences, or the ones that use at least one of the rules. */
+	@GetMapping("/api/graph/sentences")
+	Graph sentences(@RequestParam(defaultValue = "50") @Min(1) @Max(GraphService.MAX_SENTENCES) int limit,
+			@RequestParam(defaultValue = "") @Size(max = 100) List<String> rule) {
+		return graph.overview(rule, limit);
 	}
 
 }

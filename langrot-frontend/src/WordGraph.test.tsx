@@ -31,6 +31,8 @@ const sentenceNode = {
 }
 const found = { nodes: [phraseNode, sentenceNode], links: [{ sentence: 'sentence-1', target: 'word-give up' }], hidden: 0 }
 const answers = {
+  'GET /rules': [],
+  'GET /graph/sentences?limit=50': { nodes: [], links: [], hidden: 0 },
   'GET /graph?words=give+up': found,
   'GET /graph?words=gave+up': found,
   'GET /texts/9': text({ sentences: [sentence(body, { words, rules: [rule('Phrasal verb', body, 'gave', 'up')] })] }),

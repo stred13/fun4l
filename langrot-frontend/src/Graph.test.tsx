@@ -68,7 +68,7 @@ test('a switch hides basic rules', async () => {
   await vi.waitFor(() => expect(buttons('Rules')).toEqual(['Passive']))
 })
 
-test('says where to open the graph from', async () => {
-  open('/graph')
-  await screen.findByText(/open the graph from a sentence/)
+test('leads back to all sentences', async () => {
+  open('/graph?sentence=1')
+  expect((await screen.findByRole('link', { name: '← All sentences' })).getAttribute('href')).toBe('/graph')
 })

@@ -1,8 +1,10 @@
-import cytoscape, { type Core, type StylesheetJson } from 'cytoscape'
+import cytoscape, { type Core, type NodeSingular, type StylesheetJson } from 'cytoscape'
 import { useEffect, useRef } from 'react'
 import type { Graph } from './api'
 
 type Props = { graph: Graph; selected?: string; onSelect: (nodeId: string) => void }
+
+const BASE_SIZE = 13
 
 const DARK = '(prefers-color-scheme: dark)'
 
@@ -24,7 +26,7 @@ function styleFor(container: HTMLElement): StylesheetJson {
         label: 'data(label)',
         color: color('--ink'),
         'font-family': 'system-ui, Segoe UI, sans-serif',
-        'font-size': 13,
+        'font-size': BASE_SIZE,
         'text-wrap': 'wrap',
         'text-max-width': '150px',
       },
@@ -39,6 +41,8 @@ function styleFor(container: HTMLElement): StylesheetJson {
         padding: '10px',
         'background-color': color('--accent'),
         color: color('--on-accent'),
+        'font-size': (node: NodeSingular) => node.data('size') ?? BASE_SIZE,
+        'z-index': 10,
         'font-weight': 'bold',
         'text-valign': 'center',
       },
@@ -91,7 +95,7 @@ export function GraphCanvas({ graph, selected, onSelect }: Props) {
 
   useEffect(() => {
     const element = container.current!
-    const core = cytoscape({ container: element, style: styleFor(element), minZoom: 0.2, maxZoom: 2.5 })
+    const core = cytoscape({ container: element, style: styleFor(element), minZoom: 0.05, maxZoom: 2.5 })
     core.on('tap', 'node', (event) => select.current(event.target.id()))
     cy.current = core
     const scheme = window.matchMedia(DARK)
@@ -110,14 +114,22 @@ export function GraphCanvas({ graph, selected, onSelect }: Props) {
       data: { id: `${link.sentence}>${link.target}`, source: link.sentence, target: link.target },
     }))
     const wanted = new Set([...nodes, ...links].map((element) => element.data.id))
-    const first = core.elements().empty()
+    // Without links the nodes were in a grid, which is a bad start for the other layout.
+    const first = core.edges().empty()
     core.batch(() => {
       core.elements().filter((element) => !wanted.has(element.id())).remove()
       const isNew = (element: { data: { id: string } }) => core.getElementById(element.data.id).empty()
       const newLinks = links.filter(isNew)
       core.add(nodes.filter(isNew).map((node) => ({ ...node, position: besideNeighbor(core, node.data.id, newLinks) })))
       core.add(newLinks)
+      // A large graph is drawn smaller, so the names of the rules must grow with it.
+      const size = BASE_SIZE * Math.min(4, Math.max(1, Math.sqrt(nodes.length / 25)))
+      core.nodes('[type = "RULE"]').data('size', size)
     })
+    if (links.length === 0) {
+      core.layout({ name: 'grid', animate: false, padding: 40, nodeDimensionsIncludeLabels: true }).run()
+      return
+    }
     core
       .layout({
         name: 'cose',

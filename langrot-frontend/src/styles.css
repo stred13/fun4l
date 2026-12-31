@@ -78,6 +78,10 @@ legend { font-weight: 600; }
 .word-form label { flex: 0 1 24rem; }
 .node.of-word::before { background: var(--ink); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .switch { display: inline-block; font-weight: 400; margin: 0.4rem 0; }
+.overview label { font-weight: 400; margin: 0; }
+.overview select { width: auto; }
+.rule-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.2rem 1rem; }
+.rule-choices input { display: inline; width: auto; margin: 0 0.5rem 0 0; }
 .node-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
 .node { width: 100%; text-align: left; overflow-wrap: anywhere; padding: 0.25rem 0.6rem; }
 .node::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.5rem; background: var(--accent); border-radius: 2px; }

@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import { useLoad, type Graph, type GraphNode } from '../api'
+import { useLoad, type Graph } from '../api'
 import { GraphCanvas } from '../GraphCanvas'
 import { graphOf, Link, navigate, useLocation } from '../router'
 import { SentenceText } from '../SentenceText'
 import { ErrorMessage, Loading, useTitle } from '../ui'
+import { GraphOverview } from './GraphOverview'
+import { NodeList } from './NodeList'
 
 const TITLES = { RULE: 'Selected rule', SENTENCE: 'Selected sentence', WORD: 'Selected word or phrase' }
 
@@ -50,10 +52,7 @@ export default function GraphPage() {
     return (
       <>
         {heading}
-        <p>
-          You can also open the graph from a sentence in one of your <Link href="/texts">texts</Link> or from a{' '}
-          <Link href="/rules">rule</Link>.
-        </p>
+        <GraphOverview />
       </>
     )
   }
@@ -69,29 +68,12 @@ export default function GraphPage() {
   // The first node is the start.
   const node = graph.nodes.find((n) => n.id === selected) ?? graph.nodes[0]
   const nothingFound = graph.nodes[0]?.type === 'WORD' && graph.nodes.length === 1
-  const list = (title: string, type: GraphNode['type']) => {
-    const nodes = graph.nodes.filter((n) => n.type === type)
-    return (
-      <section aria-label={title}>
-        <h3>
-          {title} ({nodes.length})
-        </h3>
-        <ul className="node-list">
-          {nodes.map((n) => (
-            <li key={n.id}>
-              <button className={`node of-${type.toLowerCase()}`} aria-pressed={n === node} onClick={() => select(n.id)}>
-                <SentenceText text={n.label} highlights={n.highlights} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
   return (
     <>
       {heading}
+      <p>
+        <Link href="/graph">← All sentences</Link>
+      </p>
       <p>Select a rule to add the sentences that use it. Select a sentence to add its rules.</p>
       <label className="switch">
         <input
@@ -121,9 +103,9 @@ export default function GraphPage() {
               )}
             </section>
           )}
-          {words && list('Word or phrase', 'WORD')}
-          {list('Rules', 'RULE')}
-          {list('Sentences', 'SENTENCE')}
+          {words && <NodeList title="Word or phrase" type="WORD" graph={graph} selected={node} onSelect={select} />}
+          <NodeList title="Rules" type="RULE" graph={graph} selected={node} onSelect={select} />
+          <NodeList title="Sentences" type="SENTENCE" graph={graph} selected={node} onSelect={select} />
         </aside>
       </div>
     </>
