@@ -63,6 +63,7 @@ export function text(more: Partial<TextDetail> = {}): TextDetail {
     source: null,
     status: 'ANALYZED',
     createdAt: '2026-12-31T10:00:00Z',
+    hasCorrections: false,
     sentences: [sentence('It rains.')],
     ...more,
   }

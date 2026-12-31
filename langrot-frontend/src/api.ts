@@ -31,7 +31,7 @@ export type RuleTag = { ruleId: string; name: string; structure: string; origin:
 
 export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag[] }
 
-export type TextDetail = TextSummary & { sentences: Sentence[] }
+export type TextDetail = TextSummary & { hasCorrections: boolean; sentences: Sentence[] }
 
 export type SearchResults = {
   sentences: Page<{ id: number; textId: number; text: string; note: string | null }>

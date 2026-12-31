@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { request, useAction, useLoad, type Sentence, type TextDetail } from '../api'
-import { Link, useLocation } from '../router'
+import { Link, navigate, useLocation } from '../router'
 import { SentenceText, spansOf } from '../SentenceText'
 import { ErrorMessage, formatDate, Loading, StatusNote, useTitle } from '../ui'
+import { EditText } from './EditText'
 import { GrammarPanel } from './GrammarPanel'
 
 export function TextPage({ id }: { id: string }) {
   useTitle('Text')
   const { data: text, error, setData, reload } = useLoad<TextDetail>(`/texts/${id}`)
   const analysis = useAction()
+  const deletion = useAction()
+  const [editing, setEditing] = useState(false)
   const linkedSentence = Number(useLocation().params.get('sentence'))
   const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string }>({})
 
@@ -17,6 +20,14 @@ export function TextPage({ id }: { id: string }) {
   const analyzeAgain = () =>
     analysis.run(async () => setData(await request<TextDetail>('POST', `/texts/${id}/analyze`)))
 
+  function remove() {
+    if (!window.confirm('Delete this text with its sentences and rules? You cannot undo this.')) return
+    void deletion.run(async () => {
+      await request('DELETE', `/texts/${id}`)
+      navigate('/texts', { replace: true })
+    })
+  }
+
   const selectedId = selection.sentenceId ?? linkedSentence
   const selected = text.sentences.find((sentence) => sentence.id === selectedId) ?? text.sentences[0]
 
@@ -24,17 +35,34 @@ export function TextPage({ id }: { id: string }) {
     <>
       <Link href="/texts">← All texts</Link>
       <h1>Text</h1>
-      <p className="quiet">
-        Added {formatDate(text.createdAt)}
-        {text.source && ` · ${text.source}`} <StatusNote status={text.status} />
-      </p>
-      {text.note && <p className="note">{text.note}</p>}
-      <div className="actions">
-        <button onClick={analyzeAgain} disabled={analysis.busy}>
-          {analysis.busy ? 'Analyzing…' : 'Analyze again'}
-        </button>
-      </div>
-      <ErrorMessage>{analysis.error}</ErrorMessage>
+      {editing ? (
+        <EditText
+          text={text}
+          onCancel={() => setEditing(false)}
+          onSaved={(saved) => {
+            setData(saved)
+            setEditing(false)
+          }}
+        />
+      ) : (
+        <>
+          <p className="quiet">
+            Added {formatDate(text.createdAt)}
+            {text.source && ` · ${text.source}`} <StatusNote status={text.status} />
+          </p>
+          {text.note && <p className="note">{text.note}</p>}
+          <div className="actions">
+            <button onClick={analyzeAgain} disabled={analysis.busy}>
+              {analysis.busy ? 'Analyzing…' : 'Analyze again'}
+            </button>
+            <button onClick={() => setEditing(true)}>Edit</button>
+            <button onClick={remove} disabled={deletion.busy}>
+              Delete
+            </button>
+          </div>
+        </>
+      )}
+      <ErrorMessage>{analysis.error ?? deletion.error}</ErrorMessage>
       {selected ? (
         <div className="with-panel">
           <ol className="sentences">
