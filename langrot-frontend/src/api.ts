@@ -41,6 +41,17 @@ export type SearchResults = {
   vocabulary: { id: number; lemma: string; pos: string; meaningEn: string | null; meaningVi: string | null }[]
 }
 
+export type GraphNode = {
+  id: string
+  type: 'SENTENCE' | 'RULE'
+  label: string
+  sentenceId: number | null
+  textId: number | null
+  ruleId: string | null
+}
+
+export type Graph = { nodes: GraphNode[]; links: { sentence: string; rule: string }[]; hidden: number }
+
 /** Sends a request to the backend. An error has a message that can be shown to the learner. */
 export async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   let response: Response

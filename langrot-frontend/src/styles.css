@@ -73,6 +73,13 @@ mark { color: inherit; background: var(--mark); border-bottom: 3px solid var(--m
 fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0.8rem 0 0; padding: 0.4rem 0.7rem 0.6rem; }
 legend { font-weight: 600; }
 .word-choice { display: inline-block; font-weight: 400; margin: 0.2rem 0.9rem 0 0; }
+.graph { height: min(70vh, 44rem); min-height: 22rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.switch { display: inline-block; font-weight: 400; margin: 0.4rem 0; }
+.node-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.node { width: 100%; text-align: left; overflow-wrap: anywhere; padding: 0.25rem 0.6rem; }
+.node::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.5rem; background: var(--accent); border-radius: 2px; }
+.node.sentence::before { background: var(--mark); border: 2px solid var(--mark-line); border-radius: 50%; }
+.node[aria-pressed='true'] { font-weight: 650; border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
 .multiline { white-space: pre-wrap; }
 .panel .two-columns section { margin-top: 0; }
 .example { font-size: 1.15rem; }

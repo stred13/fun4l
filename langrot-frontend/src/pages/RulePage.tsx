@@ -16,6 +16,9 @@ export function RulePage({ id }: { id: string }) {
       <p>
         <strong>Structure:</strong> {rule.structure} <span className="badge">{rule.level}</span>
       </p>
+      <p>
+        <Link href={`/graph?rule=${id}`}>Show in the graph</Link>
+      </p>
       <div className="panel">
         {editing ? (
           <EditExplanations

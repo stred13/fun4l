@@ -289,7 +289,7 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `DELETE /api/sentences/{id}/rules/{ruleId}` | Remove a tag |
 | `GET /api/rules`, `GET /api/rules/{id}`, `PATCH /api/rules/{id}` | Catalog with example counts, rule page, edit explanations |
 | `GET /api/rules/{id}/sentences` | Paged examples |
-| `GET /api/graph?sentenceId=` or `?ruleId=` | Nodes, links and the number of hidden nodes |
+| `GET /api/graph?sentenceId=` or `?ruleId=`, with `&open=` for each opened node and `&hideBasic=` | Nodes, links and the number of hidden nodes |
 | `GET`, `POST /api/vocabulary`; `GET`, `PATCH`, `DELETE /api/vocabulary/{id}` | Vocabulary |
 | `GET /api/search?q=&ruleId=&page=` | Grouped results |
 

@@ -27,6 +27,9 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }
       ) : (
         <>
           <p className="quiet small">Select a rule to highlight its words.</p>
+          <p>
+            <Link href={`/graph?sentence=${sentence.id}`}>Show in the graph</Link>
+          </p>
           <ul className="rules">
             {sentence.rules.map((rule) => {
               const selected = rule.ruleId === selectedRule
