@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLoad, type Graph, type RuleSummary } from '../api'
 import { GraphCanvas } from '../GraphCanvas'
 import { Link, navigate, useLocation } from '../router'
+import { groupRules, type RuleCategory } from '../rule-groups'
 import { ErrorMessage, Loading } from '../ui'
 import { NodeList } from './NodeList'
 
@@ -46,20 +47,14 @@ export function GraphOverview() {
         </label>
         <fieldset>
           <legend>Grammar rules to show</legend>
-          <div className="rule-choices">
-            {rules.data?.map((rule) => (
-              <label key={rule.id}>
-                <input
-                  type="checkbox"
-                  checked={chosenRules.includes(rule.id)}
-                  onChange={(e) =>
-                    show(count, e.target.checked ? [...chosenRules, rule.id] : chosenRules.filter((id) => id !== rule.id))
-                  }
-                />
-                {rule.name} ({rule.exampleCount})
-              </label>
-            ))}
-          </div>
+          {groupRules(rules.data ?? []).map((category) => (
+            <CategoryChoices
+              key={category.name}
+              category={category}
+              chosen={chosenRules}
+              onChange={(next) => show(count, next)}
+            />
+          ))}
           <ErrorMessage>{rules.error}</ErrorMessage>
           {chosenRules.length > 0 && (
             <div className="actions">
@@ -77,6 +72,40 @@ export function GraphOverview() {
         <Loading error={error} />
       )}
     </>
+  )
+}
+
+type ChoicesProps = { category: RuleCategory; chosen: string[]; onChange: (ruleIds: string[]) => void }
+
+/** The rules of a category. It starts open if the address already has one of them. */
+function CategoryChoices({ category, chosen, onChange }: ChoicesProps) {
+  const ids = category.groups.flatMap((group) => group.rules.map((rule) => rule.id))
+  const selected = ids.filter((id) => chosen.includes(id)).length
+  const [open, setOpen] = useState(selected > 0)
+  return (
+    <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>
+        {category.name}
+        {selected > 0 && ` (${selected} selected)`}
+      </summary>
+      {category.groups.map((group) => (
+        <div key={group.name} role="group" aria-label={group.name ?? category.name}>
+          {group.name && <h3>{group.name}</h3>}
+          <div className="rule-choices">
+            {group.rules.map((rule) => (
+              <label key={rule.id}>
+                <input
+                  type="checkbox"
+                  checked={chosen.includes(rule.id)}
+                  onChange={(e) => onChange(e.target.checked ? [...chosen, rule.id] : chosen.filter((id) => id !== rule.id))}
+                />
+                {rule.name} ({rule.exampleCount})
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+    </details>
   )
 }
 

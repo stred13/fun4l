@@ -1,8 +1,18 @@
-"""Relative clauses, comparison, gerunds and infinitives."""
+"""Relative clauses, comparison, gerunds, infinitives, quantifiers and pronouns."""
 
 from app.model import is_ing_form_of_verb
 from app.rules.registry import rule
-from app.rules.verbs import going_to_infinitive, is_verb, lower, to_of, verb_group
+from app.rules.verbs import (
+    going_to_infinitive,
+    have_to_infinitive,
+    is_by_the_time,
+    is_used_to_something,
+    is_verb,
+    lower,
+    to_of,
+    used_to_infinitive,
+    verb_group,
+)
 
 _RELATIVE_TAGS = {"WDT", "WP", "WP$", "WRB"}
 _SUBJECTS = {"nsubj", "nsubjpass", "csubj", "csubjpass"}
@@ -15,6 +25,9 @@ _PLAIN_NOUNS = {"building", "clothing", "evening", "housing", "lightning", "mean
 def relative_clause(sent):
     for verb in sent:
         if verb.dep_ != "relcl" or not is_verb(verb):
+            continue
+        # 'by the time you arrive' and 'such a film that I left' only look like relative clauses.
+        if is_by_the_time(verb.head) or any(lower(t) == "such" for t in verb.head.children):
             continue
         group = verb_group(verb)
         before_verb = [t for t in verb.subtree if t.i < group.tokens[0].i]
@@ -38,7 +51,9 @@ def _with_long_form(token, words):
 @rule("comparative")
 def comparative(sent):
     for token in sent:
-        if token.tag_ in {"JJR", "RBR"}:
+        # 'You had better go' is advice.
+        advice = lower(token) == "better" and token.i > sent.start and lower(token.nbor(-1)) in {"had", "'d"}
+        if token.tag_ in {"JJR", "RBR"} and not advice:
             yield _with_long_form(token, {"more", "less"})
 
 
@@ -86,5 +101,84 @@ def verb_to_infinitive(sent):
         if infinitive.dep_ == "xcomp" and to is not None and verb.pos_ == "VERB":
             # In 'getting harder to find', the infinitive belongs to the adjective.
             has_adjective = any(t.dep_ == "acomp" and t.i < infinitive.i for t in verb.children)
-            if going_to_infinitive(verb) != infinitive and not has_adjective:
+            other_rule = infinitive in {going_to_infinitive(verb), used_to_infinitive(verb), have_to_infinitive(verb)}
+            if not other_rule and not has_adjective:
                 yield [verb, to, infinitive]
+
+
+# After 'as soon as' or 'as well as' nothing is compared.
+_FIXED_AS = {"soon", "well", "long", "far"}
+
+
+@rule("as-as")
+def as_as(sent):
+    for token in sent:
+        if lower(token) != "as" or token.i + 1 >= sent.end:
+            continue
+        quality = token.nbor(1)
+        if quality.pos_ not in {"ADJ", "ADV"} or lower(quality) in _FIXED_AS:
+            continue
+        # A few words can follow the adjective: 'as much money as', 'as good a cook as'.
+        second = next((t for t in sent if quality.i < t.i <= quality.i + 4 and lower(t) == "as"), None)
+        if second is not None:
+            yield [token, quality, second]
+
+
+@rule("too-enough")
+def too_enough(sent):
+    for token in sent:
+        head = token.head
+        if lower(token) == "too" and head.pos_ in {"ADJ", "ADV"} and head.i == token.i + 1:
+            yield [token, head]
+        elif lower(token) == "enough" and head.pos_ in {"ADJ", "ADV", "NOUN"} and abs(head.i - token.i) <= 2:
+            yield [token, head]
+
+
+@rule("make-let")
+def make_let(sent):
+    """'make me laugh': an object and a verb without 'to'."""
+    for verb in sent:
+        head = verb.head
+        if verb.tag_ != "VB" or verb.dep_ not in {"ccomp", "xcomp"} or not is_verb(head):
+            continue
+        if head.lemma_ not in {"make", "let", "help", "have", "see", "hear", "watch"} or head.i > verb.i:
+            continue
+        if any(t.dep_ in {"aux", "auxpass", "mark"} for t in verb.children):
+            continue
+        objects = [t for t in [*verb.children, *head.children] if t.dep_ in {"nsubj", "dobj"} and head.i < t.i < verb.i]
+        # "Let's go" is a suggestion.
+        if objects and lower(objects[0]) != "'s":
+            yield [head, verb]
+
+
+@rule("be-used-to")
+def be_used_to(sent):
+    for token in sent:
+        if is_used_to_something(token):
+            verbs = [t for t in (token.head, *token.children) if t.lemma_ in {"be", "get"} and t.i < token.i]
+            verb = max(verbs, key=lambda t: t.i)
+            yield [verb, token, token.nbor(1)]
+
+
+@rule("quantifier")
+def quantifier(sent):
+    for token in sent:
+        word = lower(token)
+        before = token.nbor(-1) if token.i > sent.start else None
+        article = [before] if before is not None and lower(before) == "a" else []
+        if word in {"lot", "lots", "plenty"} and token.i + 1 < sent.end and lower(token.nbor(1)) == "of":
+            yield [*article, token, token.nbor(1)]
+        elif word in {"some", "any", "much", "many", "few", "several"} and token.dep_ in {"det", "amod"}:
+            yield [*(article if word == "few" else []), token]
+
+
+_REFLEXIVE = {
+    "myself", "yourself", "himself", "herself", "itself", "oneself", "ourselves", "yourselves", "themselves",
+}
+
+
+@rule("reflexive-pronoun")
+def reflexive_pronoun(sent):
+    for token in sent:
+        if lower(token) in _REFLEXIVE:
+            yield [token]

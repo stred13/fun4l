@@ -165,6 +165,17 @@ As a learner, I want to see all my sentences in the graph and choose grammar rul
 - The number and the rules are in the address, so I can go back to the same graph.
 - The limit of 50 nodes in US-5 and US-10 does not apply here.
 
+### US-12 Find rules by category
+
+As a learner, I want more grammar rules, sorted into categories, so that I can find a rule and see what belongs together.
+
+- The app knows the 53 rules of section 6.
+- Every rule has a category, such as *Tenses*, and most have a subcategory, such as *Present*, *Past* or *Future*.
+- The rules page, the rule choice in the graph, the search filter and the list for adding a missing rule are grouped by category and subcategory.
+- The rule page shows the category of the rule.
+- The rules of a sentence are listed in the order of the catalog.
+- After new rules are added to the app, the texts from before wait for a new analysis. One button analyzes them all, and my corrections stay.
+
 ## 4. Data model
 
 | Table | Main columns |
@@ -172,7 +183,7 @@ As a learner, I want to see all my sentences in the graph and choose grammar rul
 | `text` | `id`, `language`, `content`, `note`, `source`, `status` (`PENDING`, `ANALYZED`, `FAILED`), `created_at` |
 | `sentence` | `id`, `text_id`, `position`, `body`, `lemmas`, `note` (copied from the text for search), `tsv` |
 | `sentence_word` | `id`, `sentence_id`, `start_offset`, `end_offset`, `form`, `lemma`, `pos`, `features` |
-| `grammar_rule` | `id` (slug such as `past-perfect`), `language`, `name`, `structure`, `explanation_en`, `explanation_vi`, `level`, `basic` |
+| `grammar_rule` | `id` (slug such as `past-perfect`), `language`, `name`, `structure`, `explanation_en`, `explanation_vi`, `level`, `basic`, `category`, `subcategory` (optional), `position` (order in the catalog) |
 | `sentence_rule` | `id`, `sentence_id`, `rule_id`, `spans` (JSON), `origin` (`AUTO`, `MANUAL`), `removed` |
 | `vocabulary` | `id`, `language`, `lemma`, `pos`, `meaning_en`, `meaning_vi`, `status`; unique on `language, lemma, pos` |
 
@@ -218,34 +229,157 @@ Response, with only one word shown:
 
 spaCy gives word classes, forms and sentence structure. It does not name grammar rules, so each rule is a small detector function over spaCy's output. Keep one function per rule in a registry, so that adding a rule does not change existing ones.
 
+The rules have a category and, in most cases, a subcategory. The headings below are their names in the app, in this order.
+
+#### Tenses: Present
+
 | Rule id | Detection hint (spaCy labels) | Basic |
 | --- | --- | --- |
 | `present-simple` | Main verb `VBZ`/`VBP` without an auxiliary, or *do/does* + base verb | yes |
 | `present-continuous` | *am/is/are* + `VBG`, not *going to* + verb | yes |
-| `past-simple` | Main verb `VBD` without an auxiliary, or *did* + base verb | yes |
-| `past-continuous` | *was/were* + `VBG`, not *going to* + verb | |
 | `present-perfect` | *have/has* + `VBN` | |
 | `present-perfect-continuous` | *have/has been* + `VBG` | |
-| `past-perfect` | *had* + `VBN`, including *had been* + `VBG` | |
-| `future-will` | *will* + base verb | yes |
+
+#### Tenses: Past
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `past-simple` | Main verb `VBD` without an auxiliary, or *did* + base verb | yes |
+| `past-continuous` | *was/were* + `VBG`, not *going to* + verb | |
+| `past-perfect` | *had* + `VBN` | |
+| `past-perfect-continuous` | *had been* + `VBG` | |
+| `used-to` | *used* directly followed by *to* + base verb, not a passive | |
+
+#### Tenses: Future
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `future-will` | *will* + base verb, also in the passive | yes |
 | `be-going-to` | *be going to* + base verb | |
+| `future-continuous` | *will be* + `VBG` | |
+| `future-perfect` | *will have* + `VBN` | |
+| `future-perfect-continuous` | *will have been* + `VBG` | |
+
+#### Modal verbs: Modals
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
 | `modal-verb` | `MD` other than *will* | yes |
-| `passive` | `auxpass` child of a verb | |
+| `modal-perfect` | `MD` other than *will* + *have* + `VBN` | |
+
+#### Modal verbs: Similar to modals
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `have-to` | *have* or *have got* with an `xcomp` with *to* and no object | |
+| `be-able-to` | *able/unable* + *to* + base verb | |
+| `had-better` | *had/'d better* + base verb | |
+| `would-rather` | *would/'d rather* before a verb | |
+
+#### Conditionals and wishes: Conditionals
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
 | `conditional-0` | *if* clause; present in both parts | |
 | `conditional-1` | *if* clause; *will/can/may* in the main part | |
 | `conditional-2` | *if* + past simple; *would/could/might* + base verb | |
 | `conditional-3` | *if* + past perfect; *would/could/might have* + `VBN` | |
+| `conditional-mixed` | *if* clause; only one of the two parts is about the past | |
+| `unless` | *unless* + clause | |
+
+#### Conditionals and wishes: Wishes
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `wish` | *wish* or *if only* + a past form, *would* or *could* | |
+
+#### Passive and causative
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `passive` | `auxpass` child of a verb | |
+| `causative` | *have/get* + object + `VBN` | |
+
+#### Clauses: Relative clauses
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
 | `relative-clause` | `relcl` | |
+
+#### Clauses: Noun clauses
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `indirect-question` | `ccomp` that starts with a question word, *if* or *whether*; the subject is before the verb | |
+| `reported-speech` | A verb of saying with a `ccomp`, without quotation marks | |
+
+#### Clauses: Adverb clauses
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `time-clause` | `advcl` with a time word; *since* only with a perfect tense in the main part; *by the time* | |
+| `reason-clause` | `advcl` with *because*, or *since* without a perfect tense in the main part | |
+| `contrast-clause` | `advcl` with *although*, *though* or *whereas* | |
+| `purpose-clause` | `advcl` with *to*, *in order to*, or *so that* + clause | |
+| `so-such-that` | *so* + adjective or adverb, or *such*, and then *that* + clause | |
+
+#### Comparison: Comparing
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
 | `comparative` | `JJR`/`RBR` | |
 | `superlative` | `JJS`/`RBS` | |
+| `as-as` | *as* + adjective or adverb + *as*, not *as soon as* or *as well as* | |
+
+#### Comparison: Degree
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `too-enough` | *too* before an adjective or adverb; *enough* with an adjective, adverb or noun | |
+
+#### Verb patterns: -ing and infinitive
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
 | `gerund` | `VBG` used as a noun: subject, object or after a preposition | |
 | `verb-to-infinitive` | Verb + `xcomp` with *to*, not *be going to* | |
+| `make-let` | *make, let, help, have, see, hear, watch* + object + base verb without *to* | |
+| `be-used-to` | *be/get used to*, not followed by a base verb | |
+
+#### Verb patterns: Phrasal verbs
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
 | `phrasal-verb` | `prt`, plus split forms such as *call her back* | |
+
+#### Sentence types: Questions
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `wh-question` | Starts with a question word and ends with *?* | yes |
+| `yes-no-question` | Ends with *?*, no question word; the first verb is before the subject | yes |
+| `question-tag` | Comma + helper verb + pronoun + *?* after a statement | |
+
+#### Sentence types: Other
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `imperative` | Main verb is `VB` without a subject; no helper verb except *do* | yes |
+| `there-is` | *there* as `expl` of *be* | yes |
+
+#### Nouns and pronouns
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `quantifier` | *some, any, much, many, few, several* before a noun; *a lot of, lots of, plenty of* | yes |
+| `reflexive-pronoun` | A pronoun that ends in *-self* or *-selves* | |
+
+Where two rules overlap, only the more exact one is used: *used to*, *have to* and *be going to* are not also "verb + to-infinitive", and a question tag does not count as a second tense.
 
 Highlighted words, one span per word:
 
 - Tenses, modals and passive: the verb group (*has*, *lived*).
-- Conditionals: *if* and the verb groups of both parts. Mixed conditionals get no conditional tag.
+- Conditionals: *if* and the verb groups of both parts. Mixed conditionals have their own rule.
 - Relative clauses: the pronoun, if there is one, and the verb group of the clause.
 
 ### Required test sentences
@@ -254,14 +388,14 @@ The detected set must equal the expected set exactly.
 
 | Sentence | Expected rules |
 | --- | --- |
-| If I had known, I would have come earlier. | `conditional-3`, `past-perfect`, `modal-verb`, `comparative` |
+| If I had known, I would have come earlier. | `conditional-3`, `past-perfect`, `modal-verb`, `modal-perfect`, `comparative` |
 | If it rains, we will stay home. | `conditional-1`, `future-will`, `present-simple` |
 | If I had more time, I would learn German. | `conditional-2`, `modal-verb`, `past-simple`, `comparative` |
 | If you heat ice, it melts. | `conditional-0`, `present-simple` |
 | The report that Anna wrote has been sent. | `relative-clause`, `passive`, `present-perfect`, `past-simple` |
 | She has lived in Helsinki since 2019. | `present-perfect` |
 | I have been waiting for two hours. | `present-perfect-continuous` |
-| I was cooking when he called me. | `past-continuous`, `past-simple` |
+| I was cooking when he called me. | `past-continuous`, `past-simple`, `time-clause` |
 | They are building a new school. | `present-continuous` |
 | I am going to visit my parents. | `be-going-to` |
 | This is the best book I have ever read. | `superlative`, `present-perfect`, `relative-clause`, `present-simple` |
@@ -269,7 +403,7 @@ The detected set must equal the expected set exactly.
 | He decided to give up smoking. | `verb-to-infinitive`, `phrasal-verb`, `gerund`, `past-simple` |
 | You should call her back. | `modal-verb`, `phrasal-verb` |
 | The house was built in 1920. | `passive` |
-| I enjoy reading books that make me think. | `gerund`, `relative-clause`, `present-simple` |
+| I enjoy reading books that make me think. | `gerund`, `relative-clause`, `present-simple`, `make-let` |
 | The man who lives next door is a doctor. | `relative-clause`, `present-simple` |
 | Your order will be delivered tomorrow. | `passive`, `future-will` |
 
@@ -279,7 +413,7 @@ Also add, for each rule, at least one new sentence that must match and two simil
 
 ### Catalog content
 
-Write the name, structure, level and both explanations in a seed file at `langrot-backend/src/main/resources/catalog/en.yaml`. Load missing rules at startup, and never overwrite an explanation I edited. Keep each explanation to 2 to 4 short sentences, written for a B1 learner. I will review the Vietnamese.
+Write the name, structure, level and both explanations in a seed file at `langrot-backend/src/main/resources/catalog/en.yaml`. Load missing rules at startup and update the other fields of existing ones, but never overwrite an explanation, because I may have edited it. Keep each explanation to 2 to 4 short sentences, written for a B1 learner. I will review the Vietnamese.
 
 ## 7. Search
 
@@ -333,7 +467,7 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `GET /api/texts/pending`, `POST /api/texts/pending/analyze` | Number of waiting texts, and analyze them in the background |
 | `POST /api/sentences/{id}/rules` | Add a manual tag |
 | `DELETE /api/sentences/{id}/rules/{ruleId}` | Remove a tag |
-| `GET /api/rules`, `GET /api/rules/{id}`, `PATCH /api/rules/{id}` | Catalog with example counts, rule page, edit explanations |
+| `GET /api/rules`, `GET /api/rules/{id}`, `PATCH /api/rules/{id}` | Catalog in the order of its categories with example counts, rule page, edit explanations |
 | `GET /api/rules/{id}/sentences` | Paged examples |
 | `GET /api/graph?sentenceId=`, `?ruleId=` or `?words=`, with `&open=` for each opened node and `&hideBasic=` | Nodes, links and the number of hidden nodes |
 | `GET /api/graph/sentences?limit=`, with `&rule=` for each selected rule | All sentences, or the sentences with these rules |
@@ -347,7 +481,7 @@ Return errors as RFC 9457 problem details.
 
 1. **Texts:** list, "Add text" form with a preview of the analysis, and file import
 2. **Text:** sentences with highlighted words; rules and word details in a side panel
-3. **Rules:** catalog with example counts, and the rule page
+3. **Rules:** catalog by category with example counts, and the rule page
 4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
 5. **Vocabulary:** list with a status filter, and the word page
 
@@ -367,3 +501,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 6 | File import: US-9 | I can import a CSV file with hundreds of rows, and every row is added, updated, skipped or listed as a problem |
 | 7 | Word graph: US-10 | I can choose a word, phrasal verb or collocation and see every sentence with it, in any form |
 | 8 | Sentence overview: US-11 | I can choose the number of sentences and several rules, and see which sentences connect these rules |
+| 9 | More rules in categories: US-12 | Every rule of section 6 has passing test sentences, and the rules are grouped everywhere I choose one |

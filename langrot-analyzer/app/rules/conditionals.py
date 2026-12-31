@@ -1,11 +1,11 @@
-"""The four conditionals. Each match is 'if' and the verb groups of both parts."""
+"""Conditionals and wishes. Each match is 'if' and the verb groups of both parts."""
 
 from collections.abc import Iterator
 
 from spacy.tokens import Span, Token
 
 from app.rules.registry import rule
-from app.rules.verbs import VerbGroup, going_to_infinitive, is_verb, lower, verb_group
+from app.rules.verbs import VerbGroup, going_to_infinitive, has_subject, is_verb, lower, verb_group
 
 
 def _if_sentences(sent: Span) -> Iterator[tuple[Token, VerbGroup, VerbGroup]]:
@@ -76,3 +76,37 @@ def conditional_3(sent):
         lambda condition: condition.shape.startswith("have:past"),
         lambda main: _starts_with(main, {"would", "could", "might"}) and _is_modal_perfect(main),
     )
+
+
+@rule("conditional-mixed")
+def conditional_mixed(sent):
+    """One part is about the past and the other is not."""
+    for if_word, condition, main in _if_sentences(sent):
+        if not condition.is_past or not _starts_with(main, {"would", "could", "might"}):
+            continue
+        if condition.shape.startswith("have:past") != _is_modal_perfect(main):
+            yield [if_word, *condition.tokens, *main.tokens]
+
+
+@rule("unless")
+def unless(sent):
+    for token in sent:
+        if lower(token) == "unless" and is_verb(token.head):
+            yield [token, *verb_group(token.head).tokens]
+
+
+def _is_unreal(group: VerbGroup) -> bool:
+    return group.is_past or _starts_with(group, {"would", "could"})
+
+
+@rule("wish")
+def wish(sent):
+    for token in sent:
+        if token.lemma_ == "wish" and is_verb(token):
+            for verb in token.children:
+                if verb.dep_ == "ccomp" and is_verb(verb) and has_subject(verb) and _is_unreal(verb_group(verb)):
+                    yield [token, *verb_group(verb).tokens]
+        elif lower(token) == "only" and token.i > sent.start and lower(token.nbor(-1)) == "if":
+            verb = token.nbor(-1).head
+            if is_verb(verb) and _is_unreal(verb_group(verb)):
+                yield [token.nbor(-1), token, *verb_group(verb).tokens]

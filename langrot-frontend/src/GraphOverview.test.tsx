@@ -19,7 +19,9 @@ const ruleNode = (id: string, label: string) => ({
   id: `rule-${id}`, type: 'RULE', label, sentenceId: null, textId: null, ruleId: id, highlights: [],
 })
 const link = (id: number, ruleId: string) => ({ sentence: `sentence-${id}`, target: `rule-${ruleId}` })
-const summary = (id: string, name: string) => ({ id, name, structure: '', level: 'B1', basic: false, exampleCount: 2 })
+const summary = (id: string, name: string, category: string, subcategory: string | null) => ({
+  id, name, structure: '', level: 'B1', basic: false, category, subcategory, exampleCount: 2,
+})
 
 const built = sentenceNode(1, 'It was built.')
 const sold = sentenceNode(2, 'It was sold.')
@@ -27,7 +29,7 @@ const rains = sentenceNode(3, 'It rains.')
 const passive = ruleNode('passive', 'Passive')
 const gerund = ruleNode('gerund', 'Gerund')
 const answers = {
-  'GET /rules': [summary('passive', 'Passive'), summary('gerund', 'Gerund')],
+  'GET /rules': [summary('passive', 'Passive', 'Voice', null), summary('gerund', 'Gerund', 'Verb patterns', '-ing')],
   'GET /graph/sentences?limit=50': { nodes: [rains, sold, built], links: [], hidden: 4 },
   'GET /graph/sentences?limit=100': { nodes: [rains, sold, built], links: [], hidden: 0 },
   'GET /graph/sentences?limit=100&rule=passive': {

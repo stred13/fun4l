@@ -10,15 +10,17 @@ public final class RuleViews {
 	private RuleViews() {
 	}
 
-	public record Summary(String id, String name, String structure, String level, boolean basic, long exampleCount) {
+	public record Summary(String id, String name, String structure, String level, boolean basic, String category,
+			String subcategory, long exampleCount) {
 	}
 
 	public record Detail(String id, String name, String structure, String explanationEn, String explanationVi,
-			String level, boolean basic) {
+			String level, boolean basic, String category, String subcategory) {
 
 		static Detail of(GrammarRule rule) {
 			return new Detail(rule.getId(), rule.getName(), rule.getStructure(), rule.getExplanationEn(),
-					rule.getExplanationVi(), rule.getLevel(), rule.isBasic());
+					rule.getExplanationVi(), rule.getLevel(), rule.isBasic(), rule.getCategory(),
+					rule.getSubcategory());
 		}
 
 	}

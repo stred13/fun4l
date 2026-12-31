@@ -32,6 +32,26 @@ public class GrammarRule {
 	/** Basic rules are so common that the graph can hide them. */
 	private boolean basic;
 
+	/** For example Tenses. */
+	private String category;
+
+	/** For example Past, or null if the category has no parts. */
+	private String subcategory;
+
+	/** The order in the catalog. */
+	private int position;
+
+	/** Takes over everything that the learner cannot edit. */
+	void updateFrom(GrammarRule catalog) {
+		name = catalog.name;
+		structure = catalog.structure;
+		level = catalog.level;
+		basic = catalog.basic;
+		category = catalog.category;
+		subcategory = catalog.subcategory;
+		position = catalog.position;
+	}
+
 	void explain(String english, String vietnamese) {
 		explanationEn = english;
 		explanationVi = vietnamese;

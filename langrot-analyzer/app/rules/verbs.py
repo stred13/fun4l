@@ -78,7 +78,8 @@ class VerbGroup:
         if word == "'d":
             # The next word decides: "I'd go", "I'd have gone", but "I'd gone".
             following = self.tokens[i + 1]
-            return "have:past" if following.tag_ in {"VBN", "VBD"} else "would"
+            is_had = following.tag_ in {"VBN", "VBD"} or lower(token.nbor(1)) == "better"
+            return "have:past" if is_had else "would"
         if token.tag_ == "MD":
             return word
         if i > 0:
@@ -108,6 +109,8 @@ class VerbGroup:
 
 
 def _tense(token: Token) -> str:
+    if causative_verb(token) is not None:
+        return "participle"
     if token.tag_ == "VBD":
         return "past"
     if token.tag_ == "VBP":
@@ -166,3 +169,85 @@ def going_to_infinitive(verb: Token) -> Token | None:
 
 def to_of(infinitive: Token) -> Token | None:
     return next((t for t in infinitive.children if t.dep_ == "aux" and t.tag_ == "TO"), None)
+
+
+def used_to_infinitive(verb: Token) -> Token | None:
+    """For 'used' in 'used to live', return 'live'. 'It is used to cut wood' is a passive."""
+    if lower(verb) not in {"used", "use"}:
+        return None
+    if any(shape.split(":")[0] != "do" for shape in verb_group(verb).auxiliary_shapes):
+        return None
+    if lower(verb) == "use" and not verb_group(verb).auxiliaries:
+        return None
+    # In 'He used a pen to write it', something stands between.
+    return next((t for t in _infinitives(verb) if to_of(t).i == verb.i + 1), None)
+
+
+def _infinitives(verb: Token) -> list[Token]:
+    """The verbs with 'to' that follow directly, as in 'has to go'."""
+    return [t for t in verb.children if t.dep_ == "xcomp" and is_verb(t) and to_of(t) is not None]
+
+
+def have_to_infinitive(verb: Token) -> Token | None:
+    """For 'has' in 'has to go' and 'got' in 'has got to go', return 'go'.
+
+    In 'has a lot to do' there is an object.
+    """
+    has_got = lower(verb) == "got" and verb_group(verb).auxiliary_shapes == ["have:present"]
+    if lower(verb) not in _HAVE and not has_got or any(t.dep_ == "dobj" for t in verb.children):
+        return None
+    return next((t for t in _infinitives(verb)), None)
+
+
+def has_subject(verb: Token) -> bool:
+    return any(child.dep_ in _SUBJECT_DEPS for child in verb.children)
+
+
+def is_used_to_something(token: Token) -> bool:
+    """True for 'used' in 'I am used to the cold' and 'She got used to driving'."""
+    if lower(token) != "used" or token.i + 2 >= len(token.doc) or lower(token.nbor(1)) != "to":
+        return False
+    if token.nbor(2).tag_ == "VB":
+        return False
+    verbs = {token.head, *token.children}
+    return any(t.lemma_ in {"be", "get"} and t.i < token.i for t in verbs)
+
+
+def causative_verb(participle: Token) -> Token | None:
+    """For 'cut' in 'have my hair cut', return 'have'."""
+    verb = participle.head
+    if participle.tag_ not in {"VBN", "VBD"} or participle.dep_ not in {"ccomp", "xcomp", "oprd", "acomp"}:
+        return None
+    if not is_verb(verb) or verb.lemma_ not in {"have", "get"} or verb.i > participle.i:
+        return None
+    if any(t.dep_ in {"aux", "auxpass", "mark"} for t in participle.children):
+        return None
+    things = [*participle.children, *verb.children]
+    has_thing = any(t.dep_ in {"nsubj", "nsubjpass", "dobj"} and verb.i < t.i < participle.i for t in things)
+    return verb if has_thing else None
+
+
+_TAG_VERBS = set(
+    "am is are was were do does did have has had can ca could will wo would should must might may shall".split()
+)
+
+
+def ends_with_question_mark(sent: Span) -> bool:
+    return any(t.text == "?" for t in list(sent)[-3:])
+
+
+def question_tag_words(sent: Span) -> list[Token]:
+    """Return the words of a question tag, such as "isn't it" and 'do you', or nothing."""
+    words = [t for t in sent if not t.is_punct and not t.is_space]
+    if not ends_with_question_mark(sent) or len(words) < 4 or words[-1].tag_ not in {"PRP", "EX"}:
+        return []
+    size = 3 if lower(words[-2]) in {"n't", "not"} else 2
+    tag = words[-size:]
+    comma = tag[0].i > sent.start and tag[0].nbor(-1).text == ","
+    has_statement = any(is_verb(t) or t.tag_ == "MD" for t in words[:-size])
+    return tag if lower(tag[0]) in _TAG_VERBS and comma and has_statement else []
+
+
+def is_by_the_time(noun: Token) -> bool:
+    """True for 'time' in 'by the time you arrive'."""
+    return lower(noun) == "time" and noun.i > 1 and [lower(noun.nbor(-2)), lower(noun.nbor(-1))] == ["by", "the"]

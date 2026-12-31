@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type RuleSummary, type Sentence, type Span } from '../api'
+import { RuleOptions } from '../RuleOptions'
 import { ErrorMessage, Loading } from '../ui'
 
 type Props = { sentence: Sentence; onAdded: (ruleId: string) => void; onCancel: () => void }
@@ -34,11 +35,7 @@ export function AddRule({ sentence, onAdded, onCancel }: Props) {
         Rule
         <select autoFocus value={ruleId} onChange={(e) => setRuleId(e.target.value)}>
           <option value="">Choose a rule</option>
-          {missing.map((rule) => (
-            <option key={rule.id} value={rule.id}>
-              {rule.name}
-            </option>
-          ))}
+          <RuleOptions rules={missing} />
         </select>
       </label>
       <fieldset>

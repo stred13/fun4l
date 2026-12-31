@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLoad, type RuleSummary, type SearchResults } from '../api'
 import { STATUS_LABELS, wordClass } from '../grammar-terms'
 import { Link, navigate, useLocation } from '../router'
+import { RuleOptions } from '../RuleOptions'
 import { ErrorMessage, pageFrom, Pager, useTitle } from '../ui'
 
 export function SearchPage() {
@@ -42,11 +43,7 @@ export function SearchPage() {
                 onChange={(e) => navigate(`/search?${address({ ruleId: e.target.value })}`, { replace: true })}
               >
                 <option value="">All rules</option>
-                {rules.data?.map((rule) => (
-                  <option key={rule.id} value={rule.id}>
-                    {rule.name}
-                  </option>
-                ))}
+                <RuleOptions rules={rules.data ?? []} />
               </select>
             </label>
             {results.similarOnly && <p>Nothing matches exactly. These sentences have similar words.</p>}

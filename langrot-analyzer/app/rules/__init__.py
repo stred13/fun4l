@@ -1,4 +1,4 @@
-"""All grammar rules, in the order of the table in docs/SPEC.md, section 6.
+"""All grammar rules of docs/SPEC.md, section 6.
 
 To add a rule, write a detector with @rule in one of these modules.
 """
@@ -9,6 +9,9 @@ from app.rules import modals_and_passive  # noqa: F401  isort: skip
 from app.rules import conditionals  # noqa: F401  isort: skip
 from app.rules import structures  # noqa: F401  isort: skip
 from app.rules import phrasal_verbs  # noqa: F401  isort: skip
+from app.rules import semi_modals  # noqa: F401  isort: skip
+from app.rules import clauses  # noqa: F401  isort: skip
+from app.rules import sentence_types  # noqa: F401  isort: skip
 from app.rules.registry import RULES, detect
 
 __all__ = ["RULES", "detect"]

@@ -12,6 +12,8 @@ const passive = {
   structure: 'be + past participle',
   level: 'B1',
   basic: false,
+  category: 'Passive and causative',
+  subcategory: null,
   explanationEn: 'The action matters.',
   explanationVi: 'Hành động quan trọng.',
 }

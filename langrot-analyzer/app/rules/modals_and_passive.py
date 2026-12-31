@@ -1,7 +1,7 @@
 """Modal verbs and the passive."""
 
 from app.rules.registry import rule
-from app.rules.verbs import is_will, verb_groups
+from app.rules.verbs import causative_verb, is_used_to_something, is_will, verb_groups
 
 
 @rule("modal-verb")
@@ -23,5 +23,21 @@ def passive(sent):
         helpers = [t for t in group.auxiliaries if t.dep_ == "auxpass"]
         # "He's eaten sushi" and "He's been working" can look passive to the model.
         is_active = group.shape == "have:present participle" or not group.shape.endswith(("participle", "to"))
-        if helpers and not is_active:
+        if helpers and not is_active and not is_used_to_something(group.head):
             yield [*helpers, group.head]
+
+
+@rule("modal-perfect")
+def modal_perfect(sent):
+    for group in verb_groups(sent):
+        if group.has_modal and group.auxiliary_shapes[1:2] == ["have"]:
+            yield group.tokens
+
+
+@rule("causative")
+def causative(sent):
+    """'have my hair cut': the subject does not do the action."""
+    for participle in sent:
+        verb = causative_verb(participle)
+        if verb is not None:
+            yield [verb, participle]

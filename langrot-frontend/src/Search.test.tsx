@@ -12,7 +12,7 @@ const results = (sentence: string, more = {}) => ({
   vocabulary: [{ id: 1, lemma: 'market', pos: 'NOUN', meaningEn: null, meaningVi: 'chợ', status: 'KNOWN' }],
   ...more,
 })
-const rules = [{ id: 'passive', name: 'Passive', structure: '', level: 'B1', basic: false, exampleCount: 1 }]
+const rules = [{ id: 'passive', name: 'Passive', structure: '', level: 'B1', basic: false, category: 'Passive', subcategory: null, exampleCount: 1 }]
 const box = () => screen.getByRole('searchbox') as HTMLInputElement
 const pause = (ms: number) => act(() => new Promise((resolve) => setTimeout(resolve, ms)))
 

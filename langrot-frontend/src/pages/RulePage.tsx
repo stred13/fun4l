@@ -13,6 +13,7 @@ export function RulePage({ id }: { id: string }) {
     <>
       <Link href="/rules">← All rules</Link>
       <h1>{rule.name}</h1>
+      <p className="quiet">{[rule.category, rule.subcategory].filter(Boolean).join(' › ')}</p>
       <p>
         <strong>Structure:</strong> {rule.structure} <span className="badge">{rule.level}</span>
       </p>

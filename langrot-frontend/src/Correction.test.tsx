@@ -19,6 +19,8 @@ const catalog = [pastSimple, comparative, phrasalVerb].map((r) => ({
   structure: r.structure,
   level: 'A1',
   basic: false,
+  category: 'Tenses',
+  subcategory: 'Past',
 }))
 
 /** A backend that remembers the corrections. */

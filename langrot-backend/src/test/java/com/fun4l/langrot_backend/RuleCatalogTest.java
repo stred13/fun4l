@@ -3,32 +3,62 @@ package com.fun4l.langrot_backend;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.fun4l.langrot_backend.rule.RuleCatalog;
 
+import static com.fun4l.langrot_backend.FakeAnalyzer.sentence;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.nullValue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 class RuleCatalogTest extends IntegrationTest {
 
 	@Autowired
 	RuleCatalog catalog;
 
-	/** The table in the spec is the source of truth for the ids and for which rules are basic. */
+	/** The tables in the spec are the source of truth for the ids, the categories and which rules are basic. */
 	@Test
-	void hasExactlyTheRulesOfTheSpec() throws IOException {
-		List<String> spec = Files.readAllLines(Path.of("../docs/SPEC.md"))
-			.stream()
-			.filter(line -> line.matches("\\| `[a-z0-9-]+` \\|.*\\|( yes)? \\|"))
-			.map(line -> line.split("`")[1] + (line.endsWith("| yes |") ? " basic" : ""))
-			.toList();
-		assertThat(spec).hasSize(21);
-		assertThat(jdbc.queryForList("SELECT id || CASE WHEN basic THEN ' basic' ELSE '' END FROM grammar_rule",
-				String.class))
-			.containsExactlyInAnyOrderElementsOf(spec);
+	void hasExactlyTheRulesOfTheSpecInTheirCategories() throws IOException {
+		var spec = new ArrayList<String>();
+		String category = "";
+		for (String line : Files.readAllLines(Path.of("../docs/SPEC.md"))) {
+			if (line.startsWith("#### ")) {
+				category = line.substring(5);
+			}
+			else if (line.matches("\\| `[a-z0-9-]+` \\|.*\\|( yes)? \\|")) {
+				spec.add(category + " / " + line.split("`")[1] + (line.endsWith("| yes |") ? " basic" : ""));
+			}
+		}
+		assertThat(spec).hasSize(53);
+		assertThat(jdbc.queryForList("""
+				SELECT category || coalesce(': ' || subcategory, '') || ' / ' || id || CASE WHEN basic THEN ' basic' ELSE '' END
+				FROM grammar_rule ORDER BY position
+				""", String.class)).containsExactlyElementsOf(spec);
+	}
+
+	@Test
+	void theApiReturnsTheCategoriesInOrder() throws Exception {
+		mvc.perform(get("/api/rules"))
+			.andExpect(jsonPath("$[0].id").value("present-simple"))
+			.andExpect(jsonPath("$[0].category").value("Tenses"))
+			.andExpect(jsonPath("$[0].subcategory").value("Present"))
+			.andExpect(jsonPath("$[?(@.id == 'passive')].subcategory").value(contains(nullValue())));
+		mvc.perform(get("/api/rules/past-simple")).andExpect(jsonPath("$.subcategory").value("Past"));
+	}
+
+	@Test
+	void theRulesOfASentenceHaveTheOrderOfTheCatalog() throws Exception {
+		analyzer.returns(sentence("We went home.").rule("quantifier", "home").rule("passive", "went").rule("past-simple", "went"));
+		getText(addText(Map.of("content", "We went home.")))
+			.andExpect(jsonPath("$.sentences[0].rules[*].ruleId").value(contains("past-simple", "passive", "quantifier")));
 	}
 
 	@Test
@@ -40,13 +70,17 @@ class RuleCatalogTest extends IntegrationTest {
 	}
 
 	@Test
-	void addsMissingRulesButKeepsEditedExplanations() {
+	void updatesTheRulesButKeepsEditedExplanations() {
 		String edited = "SELECT explanation_vi FROM grammar_rule WHERE id = 'passive'";
 		String original = jdbc.queryForObject(edited, String.class);
 		try {
 			jdbc.update("UPDATE grammar_rule SET explanation_vi = 'Của tôi' WHERE id = 'passive'");
 			jdbc.update("DELETE FROM grammar_rule WHERE id = 'gerund'");
-			catalog.addMissingRules();
+			jdbc.update("UPDATE grammar_rule SET category = '', position = 0, name = 'Old' WHERE id = 'passive'");
+			catalog.update();
+			assertThat(jdbc.queryForObject("SELECT name || '/' || category FROM grammar_rule WHERE id = 'passive'",
+					String.class))
+				.isEqualTo("Passive/Passive and causative");
 			assertThat(jdbc.queryForObject(edited, String.class)).isEqualTo("Của tôi");
 			assertThat(jdbc.queryForObject("SELECT count(*) FROM grammar_rule WHERE id = 'gerund'", Long.class))
 				.isEqualTo(1);

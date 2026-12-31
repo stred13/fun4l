@@ -1,9 +1,13 @@
 # The English grammar rules. The ids are the ones the analyzer returns.
-# Missing rules are added at startup. Rules that are already in the database are never changed.
+# The order here is the order in the app. Rules with the same category and subcategory stand together.
+# At startup, missing rules are added and the others are updated, except for their explanations,
+# because the learner can edit those.
 # Explanations: 2 to 4 short sentences for a B1 learner.
 
 - id: present-simple
   name: Present simple
+  category: Tenses
+  subcategory: "Present"
   structure: "subject + base verb (+ -s for he/she/it); do/does + base verb"
   level: A1
   basic: true
@@ -16,6 +20,8 @@
 
 - id: present-continuous
   name: Present continuous
+  category: Tenses
+  subcategory: "Present"
   structure: "am/is/are + verb-ing"
   level: A1
   basic: true
@@ -26,8 +32,36 @@
     Dùng cho việc đang xảy ra lúc này hoặc trong thời gian này. Thì này cũng có thể nói về một kế hoạch đã sắp xếp trong tương lai gần.
     Các động từ như know, like và want thường không dùng ở dạng này.
 
+- id: present-perfect
+  name: Present perfect
+  category: Tenses
+  subcategory: "Present"
+  structure: "have/has + past participle"
+  level: B1
+  explanationEn: >-
+    Use it to connect the past with now: an experience, a result, or something that started before and still continues.
+    Do not use it with a finished time such as yesterday. Use for with a length of time and since with a starting point.
+  explanationVi: >-
+    Dùng để nối quá khứ với hiện tại: một trải nghiệm, một kết quả, hoặc một việc bắt đầu trước đây và vẫn tiếp tục.
+    Không dùng với thời gian đã kết thúc như yesterday. Dùng for với khoảng thời gian và since với mốc bắt đầu.
+
+- id: present-perfect-continuous
+  name: Present perfect continuous
+  category: Tenses
+  subcategory: "Present"
+  structure: "have/has been + verb-ing"
+  level: B1
+  explanationEn: >-
+    Use it for an activity that started in the past and is still going on, or has just stopped. It puts the focus on the activity and how long it takes.
+    For example, I have been waiting for two hours.
+  explanationVi: >-
+    Dùng cho hoạt động bắt đầu trong quá khứ và vẫn đang tiếp tục, hoặc vừa mới dừng. Thì này nhấn mạnh hoạt động và thời gian kéo dài của nó.
+    Ví dụ: I have been waiting for two hours.
+
 - id: past-simple
   name: Past simple
+  category: Tenses
+  subcategory: "Past"
   structure: "past form of the verb; did + base verb"
   level: A1
   basic: true
@@ -40,6 +74,8 @@
 
 - id: past-continuous
   name: Past continuous
+  category: Tenses
+  subcategory: "Past"
   structure: "was/were + verb-ing"
   level: A2
   explanationEn: >-
@@ -49,31 +85,11 @@
     Dùng cho hành động đang diễn ra tại một thời điểm trong quá khứ. Thì này thường làm nền cho một hành động ngắn hơn ở thì quá khứ đơn.
     Ví dụ: I was cooking when he called.
 
-- id: present-perfect
-  name: Present perfect
-  structure: "have/has + past participle"
-  level: B1
-  explanationEn: >-
-    Use it to connect the past with now: an experience, a result, or something that started before and still continues.
-    Do not use it with a finished time such as yesterday. Use for with a length of time and since with a starting point.
-  explanationVi: >-
-    Dùng để nối quá khứ với hiện tại: một trải nghiệm, một kết quả, hoặc một việc bắt đầu trước đây và vẫn tiếp tục.
-    Không dùng với thời gian đã kết thúc như yesterday. Dùng for với khoảng thời gian và since với mốc bắt đầu.
-
-- id: present-perfect-continuous
-  name: Present perfect continuous
-  structure: "have/has been + verb-ing"
-  level: B1
-  explanationEn: >-
-    Use it for an activity that started in the past and is still going on, or has just stopped. It puts the focus on the activity and how long it takes.
-    For example, I have been waiting for two hours.
-  explanationVi: >-
-    Dùng cho hoạt động bắt đầu trong quá khứ và vẫn đang tiếp tục, hoặc vừa mới dừng. Thì này nhấn mạnh hoạt động và thời gian kéo dài của nó.
-    Ví dụ: I have been waiting for two hours.
-
 - id: past-perfect
   name: Past perfect
-  structure: "had + past participle; had been + verb-ing"
+  category: Tenses
+  subcategory: "Past"
+  structure: "had + past participle"
   level: B1
   explanationEn: >-
     Use it for something that happened before another moment in the past. It makes the order of two past events clear.
@@ -82,8 +98,36 @@
     Dùng cho việc đã xảy ra trước một thời điểm khác trong quá khứ. Thì này làm rõ thứ tự của hai sự việc trong quá khứ.
     Ví dụ: The train had left when we arrived.
 
+- id: past-perfect-continuous
+  name: "Past perfect continuous"
+  category: Tenses
+  subcategory: "Past"
+  structure: "had been + verb-ing"
+  level: B2
+  explanationEn: >-
+    Use it for an activity that was going on up to a moment in the past. It puts the focus on how long the activity lasted.
+    For example, I had been waiting for an hour when she came.
+  explanationVi: >-
+    Dùng cho hoạt động đã kéo dài cho đến một thời điểm trong quá khứ. Thì này nhấn mạnh hoạt động kéo dài bao lâu.
+    Ví dụ: I had been waiting for an hour when she came.
+
+- id: used-to
+  name: "Used to"
+  category: Tenses
+  subcategory: "Past"
+  structure: "used to + base verb; did + use to + base verb"
+  level: A2
+  explanationEn: >-
+    Use it for a past habit or situation that is no longer true. Questions and negatives use did with use to.
+    For example, I used to live in Hanoi.
+  explanationVi: >-
+    Dùng cho thói quen hoặc tình trạng trong quá khứ mà nay không còn nữa. Câu hỏi và câu phủ định dùng did với use to.
+    Ví dụ: I used to live in Hanoi.
+
 - id: future-will
   name: Future with will
+  category: Tenses
+  subcategory: "Future"
   structure: "will + base verb"
   level: A2
   basic: true
@@ -96,6 +140,8 @@
 
 - id: be-going-to
   name: Be going to
+  category: Tenses
+  subcategory: "Future"
   structure: "am/is/are/was/were going to + base verb"
   level: A2
   explanationEn: >-
@@ -105,8 +151,49 @@
     Dùng cho một kế hoạch đã có sẵn, hoặc việc mà bạn thấy sắp xảy ra. Will thường dùng hơn cho quyết định đưa ra ngay lúc nói.
     Với was hoặc were, cấu trúc này nói về một dự định trước đây.
 
+- id: future-continuous
+  name: "Future continuous"
+  category: Tenses
+  subcategory: "Future"
+  structure: "will be + verb-ing"
+  level: B1
+  explanationEn: >-
+    Use it for an action that will be in progress at a moment in the future. It is also a polite way to talk about plans.
+    For example, this time tomorrow I will be flying to Rome.
+  explanationVi: >-
+    Dùng cho hành động sẽ đang diễn ra tại một thời điểm trong tương lai. Thì này cũng là cách lịch sự để nói về kế hoạch.
+    Ví dụ: This time tomorrow I will be flying to Rome.
+
+- id: future-perfect
+  name: "Future perfect"
+  category: Tenses
+  subcategory: "Future"
+  structure: "will have + past participle"
+  level: B2
+  explanationEn: >-
+    Use it for something that will be finished before a moment in the future. It often goes with by, as in by Friday.
+    For example, I will have finished the book by Friday.
+  explanationVi: >-
+    Dùng cho việc sẽ hoàn thành trước một thời điểm trong tương lai. Thì này thường đi với by, như by Friday.
+    Ví dụ: I will have finished the book by Friday.
+
+- id: future-perfect-continuous
+  name: "Future perfect continuous"
+  category: Tenses
+  subcategory: "Future"
+  structure: "will have been + verb-ing"
+  level: C1
+  explanationEn: >-
+    Use it to say how long an activity will have lasted at a moment in the future. It is not very common.
+    For example, in May I will have been working here for ten years.
+  explanationVi: >-
+    Dùng để nói một hoạt động sẽ kéo dài được bao lâu tính đến một thời điểm trong tương lai. Thì này không quá phổ biến.
+    Ví dụ: In May I will have been working here for ten years.
+
 - id: modal-verb
   name: Modal verb
+  category: Modal verbs
+  subcategory: "Modals"
   structure: "can/could/may/might/must/shall/should/would + base verb"
   level: A2
   basic: true
@@ -117,19 +204,75 @@
     Động từ khuyết thiếu thêm ý nghĩa như khả năng, sự cho phép, lời khuyên, bổn phận hoặc điều có thể xảy ra. Động từ theo sau ở dạng nguyên mẫu, không có to.
     Động từ khuyết thiếu không thêm -s sau he, she hoặc it.
 
-- id: passive
-  name: Passive
-  structure: "be + past participle (+ by ...)"
+- id: modal-perfect
+  name: "Modal perfect"
+  category: Modal verbs
+  subcategory: "Modals"
+  structure: "should/could/would/must/might + have + past participle"
+  level: B2
+  explanationEn: >-
+    Use it to look back at the past. Should have shows regret or criticism, could have shows a missed chance, and must have shows that you are almost sure.
+    For example, you should have told me.
+  explanationVi: >-
+    Dùng để nhìn lại quá khứ. Should have thể hiện sự tiếc nuối hoặc trách móc, could have nói về cơ hội đã bỏ lỡ, còn must have cho thấy bạn gần như chắc chắn.
+    Ví dụ: You should have told me.
+
+- id: have-to
+  name: "Have to"
+  category: Modal verbs
+  subcategory: "Similar to modals"
+  structure: "have/has/had to + base verb; have got to + base verb"
+  level: A2
+  explanationEn: >-
+    Use it for a duty or something that is necessary. Unlike must, it can be used in every tense.
+    Don't have to means that something is not necessary, not that it is forbidden.
+  explanationVi: >-
+    Dùng cho bổn phận hoặc điều cần thiết. Khác với must, cấu trúc này dùng được ở mọi thì.
+    Don't have to nghĩa là không cần thiết, không phải là bị cấm.
+
+- id: be-able-to
+  name: "Be able to"
+  category: Modal verbs
+  subcategory: "Similar to modals"
+  structure: "be able to + base verb"
   level: B1
   explanationEn: >-
-    Use the passive when the action is more important than the person who does it, or when that person is unknown. The form of be shows the tense.
-    Add by to say who did it.
+    Use it to talk about ability, like can. It works in tenses where can has no form, as in I will be able to help you.
+    In the past, it shows that somebody succeeded in doing something.
   explanationVi: >-
-    Dùng câu bị động khi hành động quan trọng hơn người thực hiện, hoặc khi không biết người đó là ai. Dạng của be cho biết thì của câu.
-    Thêm by để nói ai đã làm việc đó.
+    Dùng để nói về khả năng, giống như can. Cấu trúc này dùng được ở những thì mà can không có dạng, như I will be able to help you.
+    Ở quá khứ, nó cho thấy ai đó đã làm được một việc.
+
+- id: had-better
+  name: "Had better"
+  category: Modal verbs
+  subcategory: "Similar to modals"
+  structure: "had better (not) + base verb"
+  level: B1
+  explanationEn: >-
+    Use it for strong advice about a situation now. It often warns that something bad may happen otherwise.
+    It looks like the past, but it is about the present or the future.
+  explanationVi: >-
+    Dùng để đưa ra lời khuyên mạnh cho một tình huống hiện tại. Nó thường ngụ ý rằng nếu không làm thì có thể có chuyện không hay.
+    Hình thức giống quá khứ, nhưng nghĩa nói về hiện tại hoặc tương lai.
+
+- id: would-rather
+  name: "Would rather"
+  category: Modal verbs
+  subcategory: "Similar to modals"
+  structure: "would rather + base verb (+ than ...)"
+  level: B1
+  explanationEn: >-
+    Use it to say what you prefer in a situation. The next verb is in the base form, without to.
+    When you want another person to do something, use the past simple: I'd rather you stayed.
+  explanationVi: >-
+    Dùng để nói bạn thích điều gì hơn trong một tình huống. Động từ theo sau ở dạng nguyên mẫu, không có to.
+    Khi muốn người khác làm gì, dùng thì quá khứ đơn: I'd rather you stayed.
 
 - id: conditional-0
   name: Zero conditional
+  category: Conditionals and wishes
+  subcategory: "Conditionals"
   structure: "if + present simple, present simple"
   level: A2
   explanationEn: >-
@@ -141,6 +284,8 @@
 
 - id: conditional-1
   name: First conditional
+  category: Conditionals and wishes
+  subcategory: "Conditionals"
   structure: "if + present simple, will/can/may + base verb"
   level: B1
   explanationEn: >-
@@ -152,6 +297,8 @@
 
 - id: conditional-2
   name: Second conditional
+  category: Conditionals and wishes
+  subcategory: "Conditionals"
   structure: "if + past simple, would/could/might + base verb"
   level: B1
   explanationEn: >-
@@ -163,6 +310,8 @@
 
 - id: conditional-3
   name: Third conditional
+  category: Conditionals and wishes
+  subcategory: "Conditionals"
   structure: "if + past perfect, would/could/might have + past participle"
   level: B2
   explanationEn: >-
@@ -172,8 +321,73 @@
     Dùng để tưởng tượng một quá khứ khác và kết quả của nó. Cả hai vế đều không thật sự xảy ra, nên câu thường thể hiện sự tiếc nuối.
     Ví dụ: If I had known, I would have come.
 
+- id: conditional-mixed
+  name: "Mixed conditional"
+  category: Conditionals and wishes
+  subcategory: "Conditionals"
+  structure: "if + past perfect, would + base verb; if + past simple, would have + past participle"
+  level: B2
+  explanationEn: >-
+    Use it when the condition and the result are about different times. The most common type joins a past condition with a present result.
+    For example, if I had studied medicine, I would be a doctor now.
+  explanationVi: >-
+    Dùng khi điều kiện và kết quả thuộc về những thời điểm khác nhau. Loại phổ biến nhất nối một điều kiện trong quá khứ với một kết quả ở hiện tại.
+    Ví dụ: If I had studied medicine, I would be a doctor now.
+
+- id: unless
+  name: "Unless"
+  category: Conditionals and wishes
+  subcategory: "Conditionals"
+  structure: "unless + present, will + base verb"
+  level: B1
+  explanationEn: >-
+    Unless means if not. The verb after it is positive, because unless already has a negative meaning.
+    For example, we will be late unless we hurry.
+  explanationVi: >-
+    Unless có nghĩa là nếu không. Động từ theo sau ở dạng khẳng định, vì unless đã mang nghĩa phủ định.
+    Ví dụ: We will be late unless we hurry.
+
+- id: wish
+  name: "Wish and if only"
+  category: Conditionals and wishes
+  subcategory: "Wishes"
+  structure: "wish / if only + past simple, past perfect or would/could"
+  level: B2
+  explanationEn: >-
+    Use it to say that you want something to be different. Use the past simple for the present, and the past perfect for the past.
+    Use would when you want somebody or something to change, as in I wish it would stop raining.
+  explanationVi: >-
+    Dùng để nói rằng bạn muốn một điều gì đó khác đi. Dùng quá khứ đơn cho hiện tại và quá khứ hoàn thành cho quá khứ.
+    Dùng would khi muốn ai đó hoặc điều gì đó thay đổi, như I wish it would stop raining.
+
+- id: passive
+  name: Passive
+  category: Passive and causative
+  structure: "be + past participle (+ by ...)"
+  level: B1
+  explanationEn: >-
+    Use the passive when the action is more important than the person who does it, or when that person is unknown. The form of be shows the tense.
+    Add by to say who did it.
+  explanationVi: >-
+    Dùng câu bị động khi hành động quan trọng hơn người thực hiện, hoặc khi không biết người đó là ai. Dạng của be cho biết thì của câu.
+    Thêm by để nói ai đã làm việc đó.
+
+- id: causative
+  name: "Have something done"
+  category: Passive and causative
+  structure: "have/get + object + past participle"
+  level: B2
+  explanationEn: >-
+    Use it when somebody else does a job for you. The object comes before the past participle.
+    For example, I had my hair cut. It can also describe something bad that happened to you, as in she had her bag stolen.
+  explanationVi: >-
+    Dùng khi người khác làm một việc cho bạn. Tân ngữ đứng trước quá khứ phân từ.
+    Ví dụ: I had my hair cut. Cấu trúc này cũng có thể nói về việc không may xảy ra với bạn, như she had her bag stolen.
+
 - id: relative-clause
   name: Relative clause
+  category: Clauses
+  subcategory: "Relative clauses"
   structure: "noun + who/which/that/whose/where + clause"
   level: B1
   explanationEn: >-
@@ -183,8 +397,101 @@
     Mệnh đề quan hệ bổ sung thông tin cho một danh từ. Dùng who cho người, which cho vật và that cho cả hai.
     Có thể bỏ đại từ khi nó là tân ngữ, như the book I read.
 
+- id: indirect-question
+  name: "Indirect question"
+  category: Clauses
+  subcategory: "Noun clauses"
+  structure: "ask/know/tell ... + question word or if/whether + subject + verb"
+  level: B1
+  explanationEn: >-
+    It is a question inside another sentence. The word order is the same as in a normal sentence, so the subject comes before the verb.
+    Say I don't know where he lives, not where does he live. Use if or whether for yes/no questions.
+  explanationVi: >-
+    Đây là câu hỏi nằm bên trong một câu khác. Trật tự từ giống câu trần thuật, nên chủ ngữ đứng trước động từ.
+    Hãy nói I don't know where he lives, không nói where does he live. Dùng if hoặc whether cho câu hỏi có/không.
+
+- id: reported-speech
+  name: "Reported speech"
+  category: Clauses
+  subcategory: "Noun clauses"
+  structure: "say/tell/promise ... (+ that) + clause"
+  level: B1
+  explanationEn: >-
+    Use it to tell what somebody said without the exact words. When the first verb is in the past, the next verb often moves one step back in time.
+    For example, I am tired becomes she said that she was tired.
+  explanationVi: >-
+    Dùng để kể lại điều ai đó đã nói mà không dùng nguyên văn. Khi động từ đầu ở quá khứ, động từ sau thường lùi lại một thì.
+    Ví dụ, câu I am tired trở thành she said that she was tired.
+
+- id: time-clause
+  name: "Time clause"
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "when/while/before/after/until/since/as soon as + clause"
+  level: A2
+  explanationEn: >-
+    It says when something happens. When it is about the future, the verb after when, until or as soon as stays in the present.
+    For example, call me when you arrive.
+  explanationVi: >-
+    Mệnh đề này cho biết khi nào một việc xảy ra. Khi nói về tương lai, động từ sau when, until hoặc as soon as vẫn ở thì hiện tại.
+    Ví dụ: Call me when you arrive.
+
+- id: reason-clause
+  name: "Reason clause"
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "because/since + clause"
+  level: A2
+  explanationEn: >-
+    It gives the reason for something. Because needs a subject and a verb after it, but because of is followed by a noun.
+    Since can also give a reason, often one that the listener already knows.
+  explanationVi: >-
+    Mệnh đề này nêu lý do của một việc. Sau because cần có chủ ngữ và động từ, còn sau because of là danh từ.
+    Since cũng có thể nêu lý do, thường là lý do mà người nghe đã biết.
+
+- id: contrast-clause
+  name: "Contrast clause"
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "although/though/even though/whereas + clause"
+  level: B1
+  explanationEn: >-
+    It shows a surprising difference between two facts. Even though is stronger than although.
+    Do not use but in the same sentence. For example, although it was cold, we went swimming.
+  explanationVi: >-
+    Mệnh đề này cho thấy sự trái ngược bất ngờ giữa hai sự việc. Even though mạnh hơn although.
+    Không dùng but trong cùng một câu. Ví dụ: Although it was cold, we went swimming.
+
+- id: purpose-clause
+  name: "Purpose"
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "to / in order to + base verb; so that + clause"
+  level: B1
+  explanationEn: >-
+    It says why somebody does something. Use to with a base verb, or in order to in formal English.
+    Use so that with a subject and a verb, often with can or could. Do not use for with a verb here.
+  explanationVi: >-
+    Cấu trúc này cho biết ai đó làm một việc để làm gì. Dùng to với động từ nguyên mẫu, hoặc in order to trong văn phong trang trọng.
+    Dùng so that với chủ ngữ và động từ, thường có can hoặc could. Không dùng for với động từ trong trường hợp này.
+
+- id: so-such-that
+  name: "So ... that, such ... that"
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "so + adjective/adverb + that; such (+ a/an) + noun + that"
+  level: B1
+  explanationEn: >-
+    Use it to show the result of a strong quality. So goes before an adjective or adverb, and such goes before a noun.
+    For example, he was so tired that he fell asleep.
+  explanationVi: >-
+    Dùng để nêu kết quả của một tính chất ở mức độ cao. So đứng trước tính từ hoặc trạng từ, còn such đứng trước danh từ.
+    Ví dụ: He was so tired that he fell asleep.
+
 - id: comparative
   name: Comparative
+  category: Comparison
+  subcategory: "Comparing"
   structure: "adjective/adverb + -er (than); more + adjective/adverb (than)"
   level: A2
   explanationEn: >-
@@ -196,6 +503,8 @@
 
 - id: superlative
   name: Superlative
+  category: Comparison
+  subcategory: "Comparing"
   structure: "the + adjective/adverb + -est; the most + adjective/adverb"
   level: A2
   explanationEn: >-
@@ -205,8 +514,36 @@
     Dùng để nói một đối tượng đứng đầu trong cả nhóm. Từ ngắn thêm -est, còn phần lớn từ dài hơn dùng most.
     Trước tính từ thường cần có the.
 
+- id: as-as
+  name: "As ... as"
+  category: Comparison
+  subcategory: "Comparing"
+  structure: "as + adjective/adverb + as"
+  level: A2
+  explanationEn: >-
+    Use it to say that two things are equal. Not as ... as means that the first one is less.
+    For example, she is as tall as her brother.
+  explanationVi: >-
+    Dùng để nói hai đối tượng ngang bằng nhau. Not as ... as nghĩa là đối tượng thứ nhất kém hơn.
+    Ví dụ: She is as tall as her brother.
+
+- id: too-enough
+  name: "Too and enough"
+  category: Comparison
+  subcategory: "Degree"
+  structure: "too + adjective/adverb; adjective/adverb + enough; enough + noun"
+  level: A2
+  explanationEn: >-
+    Too means more than is good or possible. Enough means as much as you need.
+    Too goes before an adjective, but enough goes after it: too small, big enough. With a noun, enough comes first: enough time.
+  explanationVi: >-
+    Too nghĩa là quá mức tốt hoặc quá mức có thể. Enough nghĩa là đủ mức cần thiết.
+    Too đứng trước tính từ, còn enough đứng sau: too small, big enough. Với danh từ, enough đứng trước: enough time.
+
 - id: gerund
   name: Gerund
+  category: Verb patterns
+  subcategory: "-ing and infinitive"
   structure: "verb-ing used as a noun"
   level: B1
   explanationEn: >-
@@ -218,6 +555,8 @@
 
 - id: verb-to-infinitive
   name: Verb + to-infinitive
+  category: Verb patterns
+  subcategory: "-ing and infinitive"
   structure: "verb (+ object) + to + base verb"
   level: B1
   explanationEn: >-
@@ -227,8 +566,36 @@
     Một số động từ như want, decide và hope theo sau bởi to và động từ nguyên mẫu. Một số có thêm tân ngữ ở giữa, như she asked me to wait.
     Hãy học mẫu câu của từng động từ, vì có những động từ khác cần -ing.
 
+- id: make-let
+  name: "Verb + object + base verb"
+  category: Verb patterns
+  subcategory: "-ing and infinitive"
+  structure: "make/let/help/have/see/hear + object + base verb"
+  level: B1
+  explanationEn: >-
+    After make, let and some other verbs, the second verb has no to. Make means to cause or force, and let means to allow.
+    For example, the film made me cry. Help can be used with or without to.
+  explanationVi: >-
+    Sau make, let và một số động từ khác, động từ thứ hai không có to. Make nghĩa là khiến hoặc bắt buộc, còn let nghĩa là cho phép.
+    Ví dụ: The film made me cry. Help có thể dùng có to hoặc không có to.
+
+- id: be-used-to
+  name: "Be used to, get used to"
+  category: Verb patterns
+  subcategory: "-ing and infinitive"
+  structure: "be/get used to + noun or verb-ing"
+  level: B1
+  explanationEn: >-
+    Be used to means that something is normal for you. Get used to means that it becomes normal.
+    The next verb takes -ing, as in I am used to getting up early. Do not mix it up with used to for past habits.
+  explanationVi: >-
+    Be used to nghĩa là đã quen với điều gì đó. Get used to nghĩa là dần trở nên quen.
+    Động từ theo sau thêm -ing, như I am used to getting up early. Đừng nhầm với used to nói về thói quen trong quá khứ.
+
 - id: phrasal-verb
   name: Phrasal verb
+  category: Verb patterns
+  subcategory: "Phrasal verbs"
   structure: "verb + particle; verb + object + particle"
   level: B1
   explanationEn: >-
@@ -237,3 +604,97 @@
   explanationVi: >-
     Cụm động từ gồm một động từ và một từ nhỏ như up, out hoặc back. Khi đi cùng nhau, chúng thường có nghĩa mới, như give up.
     Nhiều cụm có thể tách ra, và đại từ phải đứng ở giữa: call her back.
+
+- id: wh-question
+  name: "Question with a question word"
+  category: Sentence types
+  subcategory: "Questions"
+  structure: "question word + helper verb + subject + main verb"
+  level: A1
+  basic: true
+  explanationEn: >-
+    It starts with a word such as what, where, when, why or how. The helper verb comes before the subject, as in where do you live.
+    When the question word is the subject, there is no do: who called you?
+  explanationVi: >-
+    Câu hỏi này bắt đầu bằng một từ như what, where, when, why hoặc how. Trợ động từ đứng trước chủ ngữ, như where do you live.
+    Khi từ để hỏi là chủ ngữ thì không dùng do: who called you?
+
+- id: yes-no-question
+  name: "Yes/no question"
+  category: Sentence types
+  subcategory: "Questions"
+  structure: "helper verb or be + subject + main verb"
+  level: A1
+  basic: true
+  explanationEn: >-
+    The answer to this question is yes or no. The helper verb or be comes before the subject.
+    If there is no other helper verb, use do, does or did.
+  explanationVi: >-
+    Câu trả lời cho loại câu hỏi này là có hoặc không. Trợ động từ hoặc be đứng trước chủ ngữ.
+    Nếu không có trợ động từ nào khác, dùng do, does hoặc did.
+
+- id: question-tag
+  name: "Question tag"
+  category: Sentence types
+  subcategory: "Questions"
+  structure: "statement, + helper verb (+ n't) + pronoun"
+  level: B1
+  explanationEn: >-
+    It is a short question at the end of a sentence, used to check something. After a positive sentence the tag is negative, and the other way round.
+    For example, you are tired, aren't you?
+  explanationVi: >-
+    Đây là câu hỏi ngắn ở cuối câu, dùng để xác nhận điều gì đó. Sau câu khẳng định, phần đuôi ở dạng phủ định, và ngược lại.
+    Ví dụ: You are tired, aren't you?
+
+- id: imperative
+  name: "Imperative"
+  category: Sentence types
+  subcategory: "Other"
+  structure: "base verb; don't + base verb"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use it for instructions, orders, advice and invitations. It has no subject, because it speaks to you directly.
+    The negative form starts with don't. Add please to be more polite.
+  explanationVi: >-
+    Dùng cho hướng dẫn, mệnh lệnh, lời khuyên và lời mời. Câu không có chủ ngữ, vì nói trực tiếp với người nghe.
+    Dạng phủ định bắt đầu bằng don't. Thêm please để lịch sự hơn.
+
+- id: there-is
+  name: "There is, there are"
+  category: Sentence types
+  subcategory: "Other"
+  structure: "there + be + noun"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use it to say that something exists or is in a place. Use there is with one thing and there are with more than one.
+    It works in every tense, as in there was and there will be.
+  explanationVi: >-
+    Dùng để nói rằng có một vật hoặc người ở đâu đó. Dùng there is với một đối tượng và there are với nhiều đối tượng.
+    Cấu trúc này dùng được ở mọi thì, như there was và there will be.
+
+- id: quantifier
+  name: "Quantifier"
+  category: Nouns and pronouns
+  structure: "some/any/much/many/several/(a) few/a lot of/plenty of + noun"
+  level: A2
+  basic: true
+  explanationEn: >-
+    It says how much or how many. Use many and few with things you can count, and much with things you cannot count.
+    A lot of works with both. Any is common in questions and negatives.
+  explanationVi: >-
+    Từ chỉ số lượng cho biết bao nhiêu. Dùng many và few với danh từ đếm được, và much với danh từ không đếm được.
+    A lot of dùng được với cả hai. Any thường gặp trong câu hỏi và câu phủ định.
+
+- id: reflexive-pronoun
+  name: "Reflexive pronoun"
+  category: Nouns and pronouns
+  structure: "myself/yourself/himself/herself/itself/ourselves/yourselves/themselves"
+  level: A2
+  explanationEn: >-
+    Use it when the subject and the object are the same person or thing. For example, she cut herself.
+    It can also add emphasis: I made it myself.
+  explanationVi: >-
+    Dùng khi chủ ngữ và tân ngữ là cùng một người hoặc vật. Ví dụ: She cut herself.
+    Đại từ này cũng có thể dùng để nhấn mạnh: I made it myself.

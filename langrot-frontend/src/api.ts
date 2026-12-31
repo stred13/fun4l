@@ -18,7 +18,7 @@ export type Span = { start: number; end: number }
 
 export type Word = Span & { form: string; lemma: string; pos: string; features: string }
 
-type Rule = { id: string; name: string; structure: string; level: string; basic: boolean }
+type Rule = { id: string; name: string; structure: string; level: string; basic: boolean; category: string; subcategory: string | null }
 
 export type RuleSummary = Rule & { exampleCount: number }
 

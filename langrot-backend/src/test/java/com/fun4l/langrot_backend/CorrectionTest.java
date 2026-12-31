@@ -74,7 +74,7 @@ class CorrectionTest extends IntegrationTest {
 	void theCatalogListsTheRulesToAdd() throws Exception {
 		mvc.perform(get("/api/rules"))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$", hasSize(21)))
+			.andExpect(jsonPath("$", hasSize(53)))
 			.andExpect(jsonPath("$[?(@.id == 'passive')].name").value(contains("Passive")));
 	}
 

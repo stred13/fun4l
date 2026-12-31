@@ -1,6 +1,7 @@
 package com.fun4l.langrot_backend.text;
 
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
 
 /** What the API returns about texts. */
@@ -44,7 +45,7 @@ public final class TextViews {
 
 		static PreviewSentence of(Sentence sentence) {
 			return new PreviewSentence(sentence.getBody(), sentence.getWords().stream().map(WordView::of).toList(),
-					sentence.getRules().stream().map(RuleTag::of).toList());
+					rulesOf(sentence));
 		}
 
 	}
@@ -54,9 +55,19 @@ public final class TextViews {
 		static SentenceView of(Sentence sentence) {
 			return new SentenceView(sentence.getId(), sentence.getBody(),
 					sentence.getWords().stream().map(WordView::of).toList(),
-					sentence.getRules().stream().filter(tag -> !tag.isRemoved()).map(RuleTag::of).toList());
+					rulesOf(sentence));
 		}
 
+	}
+
+	/** In the order of the catalog, so that rules of the same category stand together. */
+	private static List<RuleTag> rulesOf(Sentence sentence) {
+		return sentence.getRules()
+			.stream()
+			.filter(tag -> !tag.isRemoved())
+			.sorted(Comparator.comparingInt(tag -> tag.getRule().getPosition()))
+			.map(RuleTag::of)
+			.toList();
 	}
 
 	/** A rule on a sentence. Each match lists the words to highlight together. */
