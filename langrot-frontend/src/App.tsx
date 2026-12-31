@@ -1,15 +1,18 @@
 import type { ReactNode } from 'react'
 import { RulePage } from './pages/RulePage'
 import { RulesPage } from './pages/RulesPage'
+import { SearchPage } from './pages/SearchPage'
 import { TextPage } from './pages/TextPage'
 import { TextsPage } from './pages/TextsPage'
 import { Link, useLocation } from './router'
+import { SearchBox } from './SearchBox'
 
 function screen(pathname: string): ReactNode {
   const [, section, id] = pathname.split('/')
   if (!section || (section === 'texts' && !id)) return <TextsPage />
   if (section === 'texts' && id) return <TextPage key={id} id={id} />
   if (section === 'rules') return id ? <RulePage key={id} id={id} /> : <RulesPage />
+  if (section === 'search') return <SearchPage />
   return (
     <>
       <h1>Page not found</h1>
@@ -39,6 +42,7 @@ export function App() {
           {tab('texts', 'Texts')}
           {tab('rules', 'Rules')}
         </nav>
+        <SearchBox />
       </header>
       <main id="main" tabIndex={-1}>
         {screen(pathname)}

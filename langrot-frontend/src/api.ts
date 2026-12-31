@@ -33,6 +33,14 @@ export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag
 
 export type TextDetail = TextSummary & { sentences: Sentence[] }
 
+export type SearchResults = {
+  sentences: Page<{ id: number; textId: number; text: string; note: string | null }>
+  /** Nothing matched, so the sentences only contain similar words. */
+  similarOnly: boolean
+  rules: { id: string; name: string; structure: string }[]
+  vocabulary: { id: number; lemma: string; pos: string; meaningEn: string | null; meaningVi: string | null }[]
+}
+
 /** Sends a request to the backend. An error has a message that can be shown to the learner. */
 export async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   let response: Response

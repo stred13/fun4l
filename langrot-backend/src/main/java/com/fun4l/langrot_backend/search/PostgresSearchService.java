@@ -23,6 +23,8 @@ class PostgresSearchService implements SearchService {
 
 	private static final int PAGE_SIZE = 20;
 
+	private static final int MAX_COMPARED = 1000;
+
 	/** Jumps from one base form to the next in the index, because a common word has very many rows. */
 	private static final String TERMS = """
 			SELECT f_unaccent(term) AS term, ARRAY(
@@ -40,21 +42,25 @@ class PostgresSearchService implements SearchService {
 			ORDER BY position
 			""";
 
+	/**
+	 * Finds all hits, then sorts them for one page. A newer text has a higher id, so the newest come first without a
+	 * join. The placeholders are: what the score needs, the condition, and the score.
+	 */
 	private static final String SENTENCES = """
 			WITH hit AS MATERIALIZED (
-			  SELECT s.id, s.text_id, s.position, %s AS score
+			  SELECT s.id, s.text_id, s.position, %s AS basis
 			  FROM sentence s
 			  WHERE %s
 			    AND (:ruleId::text IS NULL OR EXISTS (
 			      SELECT FROM sentence_rule r WHERE r.sentence_id = s.id AND r.rule_id = :ruleId AND NOT r.removed))
 			), page AS (
-			  SELECT hit.*, t.created_at FROM hit JOIN text t ON t.id = hit.text_id
-			  ORDER BY score DESC, t.created_at DESC, hit.text_id DESC, hit.position
+			  SELECT id, text_id, position, %s AS score FROM hit
+			  ORDER BY score DESC, text_id DESC, position
 			  LIMIT :limit OFFSET :offset
 			)
 			SELECT (SELECT count(*) FROM hit) AS total, s.id, s.text_id, s.body, s.note
 			FROM (SELECT) AS always LEFT JOIN page ON true LEFT JOIN sentence s ON s.id = page.id
-			ORDER BY page.score DESC, page.created_at DESC, page.text_id DESC, page.position
+			ORDER BY page.score DESC, page.text_id DESC, page.position
 			""";
 
 	private final JdbcClient jdbc;
@@ -116,16 +122,19 @@ class PostgresSearchService implements SearchService {
 
 	private PageView<SentenceHit> matching(String tsQuery, String ruleId, int page) {
 		return sentences("ts_rank(s.tsv, to_tsquery('simple', :query))", "s.tsv @@ to_tsquery('simple', :query)",
-				Map.of("query", tsQuery), ruleId, page);
+				"basis", Map.of("query", tsQuery), ruleId, page);
 	}
 
-	/** Every word must match as usual or look like a word in the sentence. */
+	/**
+	 * Every word must match as usual or look like a word in the sentence. The most similar come first, unless there are
+	 * so many that comparing them all again is slow.
+	 */
 	private PageView<SentenceHit> similar(List<Term> terms, String ruleId, int page) {
 		var scores = new ArrayList<String>();
 		var conditions = new ArrayList<String>();
 		var params = new HashMap<String, Object>();
 		for (int i = 0; i < terms.size(); i++) {
-			scores.add("word_similarity(:word" + i + ", f_unaccent(lower(s.body)))");
+			scores.add("word_similarity(:word" + i + ", basis)");
 			String looksAlike = ":word" + i + " <% f_unaccent(lower(s.body))";
 			params.put("word" + i, terms.get(i).text());
 			if (exists(terms.get(i))) {
@@ -136,7 +145,9 @@ class PostgresSearchService implements SearchService {
 				conditions.add(looksAlike);
 			}
 		}
-		return sentences(String.join(" + ", scores), String.join(" AND ", conditions), params, ruleId, page);
+		String score = "CASE WHEN (SELECT count(*) FROM hit) <= " + MAX_COMPARED + " THEN " + String.join(" + ", scores)
+				+ " ELSE 0 END";
+		return sentences("f_unaccent(lower(s.body))", String.join(" AND ", conditions), score, params, ruleId, page);
 	}
 
 	private boolean exists(Term term) {
@@ -146,11 +157,11 @@ class PostgresSearchService implements SearchService {
 			.single();
 	}
 
-	private PageView<SentenceHit> sentences(String score, String condition, Map<String, ?> params, String ruleId,
-			int page) {
+	private PageView<SentenceHit> sentences(String basis, String condition, String score, Map<String, ?> params,
+			String ruleId, int page) {
 		long[] total = { 0 };
 		var items = new ArrayList<SentenceHit>();
-		jdbc.sql(SENTENCES.formatted(score, condition))
+		jdbc.sql(SENTENCES.formatted(basis, condition, score))
 			.params(params)
 			.param("ruleId", ruleId)
 			.param("limit", PAGE_SIZE)

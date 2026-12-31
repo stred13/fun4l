@@ -34,6 +34,10 @@ section { margin-top: 2rem; }
 .top nav a[aria-current] { border-color: var(--accent); font-weight: 600; }
 .brand { font-weight: 700; text-decoration: none; }
 
+.top form { flex: 1 1 14rem; max-width: 26rem; margin-left: auto; }
+.top input { margin: 0; }
+.filter { max-width: 22rem; margin-bottom: 0.8rem; }
+
 label { display: block; font-weight: 600; margin: 0.6rem 0 0; }
 input, textarea, select { display: block; width: 100%; margin-top: 0.25rem; padding: 0.5rem 0.6rem; font: inherit; font-weight: 400; color: inherit; background: var(--page); border: 1px solid var(--quiet); border-radius: 6px; }
 textarea { resize: vertical; }
