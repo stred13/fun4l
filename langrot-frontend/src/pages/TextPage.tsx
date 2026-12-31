@@ -1,16 +1,24 @@
-import { request, useAction, useLoad, type TextDetail } from '../api'
-import { Link } from '../router'
+import { useState } from 'react'
+import { request, useAction, useLoad, type Sentence, type TextDetail } from '../api'
+import { Link, useLocation } from '../router'
+import { SentenceText, spansOf } from '../SentenceText'
 import { ErrorMessage, formatDate, Loading, StatusNote, useTitle } from '../ui'
+import { GrammarPanel } from './GrammarPanel'
 
 export function TextPage({ id }: { id: string }) {
   useTitle('Text')
   const { data: text, error, setData } = useLoad<TextDetail>(`/texts/${id}`)
   const analysis = useAction()
+  const linkedSentence = Number(useLocation().params.get('sentence'))
+  const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string }>({})
 
   if (!text) return <Loading error={error} />
 
   const analyzeAgain = () =>
     analysis.run(async () => setData(await request<TextDetail>('POST', `/texts/${id}/analyze`)))
+
+  const selectedId = selection.sentenceId ?? linkedSentence
+  const selected = text.sentences.find((sentence) => sentence.id === selectedId) ?? text.sentences[0]
 
   return (
     <>
@@ -27,14 +35,35 @@ export function TextPage({ id }: { id: string }) {
         </button>
       </div>
       <ErrorMessage>{analysis.error}</ErrorMessage>
-      {text.sentences.length > 0 ? (
-        <ol className="sentences">
-          {text.sentences.map((sentence) => (
-            <li key={sentence.id}>
-              <p lang="en">{sentence.text}</p>
-            </li>
-          ))}
-        </ol>
+      {selected ? (
+        <div className="with-panel">
+          <ol className="sentences">
+            {text.sentences.map((sentence) => (
+              <li key={sentence.id} className={sentence === selected ? 'selected' : undefined}>
+                <p>
+                  <SentenceText
+                    text={sentence.text}
+                    highlights={sentence === selected ? highlightsIn(sentence, selection.ruleId) : []}
+                  />
+                </p>
+                <button
+                  aria-pressed={sentence === selected}
+                  aria-label={`Show the grammar of: ${sentence.text}`}
+                  onClick={() => setSelection({ sentenceId: sentence.id })}
+                >
+                  {sentence === selected ? 'Selected' : 'Show grammar'}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <aside className="panel" aria-label="Details">
+            <GrammarPanel
+              sentence={selected}
+              selectedRule={selection.ruleId}
+              onSelectRule={(ruleId) => setSelection({ sentenceId: selected.id, ruleId })}
+            />
+          </aside>
+        </div>
       ) : (
         <>
           {text.status === 'PENDING' && (
@@ -45,4 +74,9 @@ export function TextPage({ id }: { id: string }) {
       )}
     </>
   )
+}
+
+function highlightsIn(sentence: Sentence, ruleId?: string) {
+  const rule = sentence.rules.find((r) => r.ruleId === ruleId)
+  return rule ? spansOf(rule) : []
 }

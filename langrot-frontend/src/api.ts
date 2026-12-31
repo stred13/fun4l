@@ -18,7 +18,10 @@ export type Span = { start: number; end: number }
 
 export type Word = Span & { form: string; lemma: string; pos: string; features: string }
 
-export type Sentence = { id: number; text: string; words: Word[] }
+/** A rule on a sentence. Each match lists the words to highlight together. */
+export type RuleTag = { ruleId: string; name: string; structure: string; origin: 'AUTO' | 'MANUAL'; matches: Span[][] }
+
+export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag[] }
 
 export type TextDetail = TextSummary & { sentences: Sentence[] }
 

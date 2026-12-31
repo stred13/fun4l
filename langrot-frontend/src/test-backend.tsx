@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { vi } from 'vitest'
-import type { Sentence, TextDetail } from './api'
+import type { RuleTag, Sentence, TextDetail } from './api'
 import { App } from './App'
 
 export type Call = { method: string; path: string; body: unknown }
@@ -45,7 +45,14 @@ export function page<T>(items: T[], { page = 0, totalPages = 1 } = {}) {
 }
 
 export function sentence(text: string, more: Partial<Sentence> = {}): Sentence {
-  return { id: 1, text, words: [], ...more }
+  return { id: 1, text, words: [], rules: [], ...more }
+}
+
+/** Finds the words in the sentence, so that a test does not need to count positions. */
+export function rule(name: string, text: string, ...words: string[]): RuleTag {
+  const match = words.map((word) => ({ start: text.indexOf(word), end: text.indexOf(word) + word.length }))
+  const ruleId = name.toLowerCase().replaceAll(' ', '-')
+  return { ruleId, name, structure: `structure of ${name}`, origin: 'AUTO', matches: [match] }
 }
 
 export function text(more: Partial<TextDetail> = {}): TextDetail {
