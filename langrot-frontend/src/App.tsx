@@ -4,6 +4,8 @@ import { RulesPage } from './pages/RulesPage'
 import { SearchPage } from './pages/SearchPage'
 import { TextPage } from './pages/TextPage'
 import { TextsPage } from './pages/TextsPage'
+import { VocabularyPage } from './pages/VocabularyPage'
+import { WordPage } from './pages/WordPage'
 import { Link, useLocation } from './router'
 import { SearchBox } from './SearchBox'
 import { Loading } from './ui'
@@ -16,6 +18,7 @@ function screen(pathname: string): ReactNode {
   if (!section || (section === 'texts' && !id)) return <TextsPage />
   if (section === 'texts' && id) return <TextPage key={id} id={id} />
   if (section === 'rules') return id ? <RulePage key={id} id={id} /> : <RulesPage />
+  if (section === 'vocabulary') return id ? <WordPage key={id} id={id} /> : <VocabularyPage />
   if (section === 'graph') {
     return (
       <Suspense fallback={<Loading />}>
@@ -53,6 +56,7 @@ export function App() {
           {tab('texts', 'Texts')}
           {tab('rules', 'Rules')}
           {tab('graph', 'Graph')}
+          {tab('vocabulary', 'Vocabulary')}
         </nav>
         <SearchBox />
       </header>

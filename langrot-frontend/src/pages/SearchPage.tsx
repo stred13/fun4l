@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLoad, type RuleSummary, type SearchResults } from '../api'
+import { STATUS_LABELS, wordClass } from '../grammar-terms'
 import { Link, navigate, useLocation } from '../router'
 import { ErrorMessage, pageFrom, Pager, useTitle } from '../ui'
 
@@ -84,7 +85,11 @@ export function SearchPage() {
             <ul className="cards">
               {results.vocabulary.map((word) => (
                 <li key={word.id}>
-                  <strong lang="en">{word.lemma}</strong> <span className="quiet small">{word.pos}</span>
+                  <Link href={`/vocabulary/${word.id}`} lang="en">
+                    {word.lemma}
+                  </Link>{' '}
+                  <span className="quiet small">{wordClass(word.pos)}</span>{' '}
+                  <span className="badge">{STATUS_LABELS[word.status]}</span>
                   <p>{[word.meaningEn, word.meaningVi].filter(Boolean).join(' · ')}</p>
                 </li>
               ))}

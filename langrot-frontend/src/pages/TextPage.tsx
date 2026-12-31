@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { request, useAction, useLoad, type Sentence, type TextDetail } from '../api'
+import { request, useAction, useLoad, type Sentence, type TextDetail, type Word } from '../api'
 import { Link, navigate, useLocation } from '../router'
 import { SentenceText, spansOf } from '../SentenceText'
 import { ErrorMessage, formatDate, Loading, StatusNote, useTitle } from '../ui'
 import { EditText } from './EditText'
 import { GrammarPanel } from './GrammarPanel'
+import { WordPanel } from './WordPanel'
 
 export function TextPage({ id }: { id: string }) {
   useTitle('Text')
@@ -13,7 +14,7 @@ export function TextPage({ id }: { id: string }) {
   const deletion = useAction()
   const [editing, setEditing] = useState(false)
   const linkedSentence = Number(useLocation().params.get('sentence'))
-  const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string }>({})
+  const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string; word?: Word }>({})
 
   if (!text) return <Loading error={error} />
 
@@ -30,6 +31,8 @@ export function TextPage({ id }: { id: string }) {
 
   const selectedId = selection.sentenceId ?? linkedSentence
   const selected = text.sentences.find((sentence) => sentence.id === selectedId) ?? text.sentences[0]
+  // The words are new objects after an analysis, so find the selected one again by its place.
+  const word = selected?.words.find((w) => w.start === selection.word?.start && w.form === selection.word.form)
 
   return (
     <>
@@ -72,6 +75,16 @@ export function TextPage({ id }: { id: string }) {
                   <SentenceText
                     text={sentence.text}
                     highlights={sentence === selected ? highlightsIn(sentence, selection.ruleId) : []}
+                    words={sentence.words}
+                    selectedWord={sentence === selected ? word : undefined}
+                    tabStops={sentence === selected}
+                    onSelectWord={(w) =>
+                      setSelection({
+                        sentenceId: sentence.id,
+                        ruleId: sentence === selected ? selection.ruleId : undefined,
+                        word: w === word ? undefined : w,
+                      })
+                    }
                   />
                 </p>
                 <button
@@ -85,12 +98,17 @@ export function TextPage({ id }: { id: string }) {
             ))}
           </ol>
           <aside className="panel" aria-label="Details">
+            {word ? (
+              <WordPanel key={word.start} word={word} />
+            ) : (
+              <p className="quiet small">Select a word in a sentence to see its details.</p>
+            )}
             <GrammarPanel
             key={selected.id}
             sentence={selected}
             onChanged={reload}
               selectedRule={selection.ruleId}
-              onSelectRule={(ruleId) => setSelection({ sentenceId: selected.id, ruleId })}
+              onSelectRule={(ruleId) => setSelection({ sentenceId: selected.id, ruleId, word })}
             />
           </aside>
         </div>

@@ -33,12 +33,24 @@ export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag
 
 export type TextDetail = TextSummary & { hasCorrections: boolean; sentences: Sentence[] }
 
+export type SavedWord = {
+  id: number
+  lemma: string
+  pos: string
+  meaningEn: string | null
+  meaningVi: string | null
+  status: 'LEARNING' | 'KNOWN'
+}
+
+/** The spans are the places of the word in the sentence, in any form. */
+export type WordSentence = { sentenceId: number; textId: number; text: string; note: string | null; spans: Span[] }
+
 export type SearchResults = {
   sentences: Page<{ id: number; textId: number; text: string; note: string | null }>
   /** Nothing matched, so the sentences only contain similar words. */
   similarOnly: boolean
   rules: { id: string; name: string; structure: string }[]
-  vocabulary: { id: number; lemma: string; pos: string; meaningEn: string | null; meaningVi: string | null }[]
+  vocabulary: SavedWord[]
 }
 
 export type GraphNode = {
