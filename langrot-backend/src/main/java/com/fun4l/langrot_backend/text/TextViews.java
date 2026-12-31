@@ -29,11 +29,22 @@ public final class TextViews {
 
 	}
 
-	public record SentenceView(long id, String text, List<WordView> words) {
+	public record SentenceView(long id, String text, List<WordView> words, List<RuleTag> rules) {
 
 		static SentenceView of(Sentence sentence) {
 			return new SentenceView(sentence.getId(), sentence.getBody(),
-					sentence.getWords().stream().map(WordView::of).toList());
+					sentence.getWords().stream().map(WordView::of).toList(),
+					sentence.getRules().stream().map(RuleTag::of).toList());
+		}
+
+	}
+
+	/** A rule on a sentence. Each match lists the words to highlight together. */
+	public record RuleTag(String ruleId, String name, String structure, Origin origin, List<List<Span>> matches) {
+
+		static RuleTag of(SentenceRule tag) {
+			var rule = tag.getRule();
+			return new RuleTag(rule.getId(), rule.getName(), rule.getStructure(), tag.getOrigin(), tag.getSpans());
 		}
 
 	}

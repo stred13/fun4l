@@ -1,5 +1,9 @@
 package com.fun4l.langrot_backend.text;
 
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
@@ -12,6 +16,8 @@ import org.springframework.web.server.ResponseStatusException;
 import com.fun4l.langrot_backend.analyzer.Analysis;
 import com.fun4l.langrot_backend.analyzer.AnalyzerClient;
 import com.fun4l.langrot_backend.analyzer.AnalyzerException;
+import com.fun4l.langrot_backend.rule.GrammarRule;
+import com.fun4l.langrot_backend.rule.GrammarRuleRepository;
 import com.fun4l.langrot_backend.web.PageView;
 
 /** The analyzer is always called outside a transaction, because it can be slow. */
@@ -28,12 +34,15 @@ public class TextService {
 
 	private final TextRepository texts;
 
+	private final GrammarRuleRepository rules;
+
 	private final AnalyzerClient analyzer;
 
 	private final TransactionTemplate transaction;
 
-	TextService(TextRepository texts, AnalyzerClient analyzer, TransactionTemplate transaction) {
+	TextService(TextRepository texts, GrammarRuleRepository rules, AnalyzerClient analyzer, TransactionTemplate transaction) {
 		this.texts = texts;
+		this.rules = rules;
 		this.analyzer = analyzer;
 		this.transaction = transaction;
 	}
@@ -71,7 +80,7 @@ public class TextService {
 				throw new ResponseStatusException(HttpStatus.CONFLICT,
 						"The text was changed during the analysis. Analyze it again.");
 			}
-			current.apply(analysis);
+			current.apply(analysis, catalogFor(analysis));
 			texts.flush();
 			return TextViews.Detail.of(current);
 		});
@@ -85,6 +94,20 @@ public class TextService {
 			log.warn("Text {} was saved without an analysis: {}", id, e.getMessage(), e.getCause());
 			return get(id);
 		}
+	}
+
+	private Map<String, GrammarRule> catalogFor(Analysis analysis) {
+		var ids = analysis.sentences()
+			.stream()
+			.flatMap(sentence -> sentence.rules().stream())
+			.map(Analysis.Rule::id)
+			.collect(Collectors.toSet());
+		var catalog = rules.findAllById(ids).stream().collect(Collectors.toMap(GrammarRule::getId, Function.identity()));
+		ids.removeAll(catalog.keySet());
+		if (!ids.isEmpty()) {
+			log.warn("The analyzer found rules that are not in the catalog: {}", ids);
+		}
+		return catalog;
 	}
 
 	private static String emptyToNull(String value) {

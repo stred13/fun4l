@@ -2,6 +2,7 @@ package com.fun4l.langrot_backend.text;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import jakarta.persistence.CascadeType;
@@ -18,6 +19,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import com.fun4l.langrot_backend.analyzer.Analysis;
+import com.fun4l.langrot_backend.rule.GrammarRule;
 
 @Entity
 @Getter
@@ -45,6 +47,10 @@ public class Sentence {
 	@OrderBy("startOffset")
 	private List<SentenceWord> words = new ArrayList<>();
 
+	@OneToMany(mappedBy = "sentence", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OrderBy("id")
+	private List<SentenceRule> rules = new ArrayList<>();
+
 	Sentence(Text text, int position, String body) {
 		this.text = text;
 		this.position = position;
@@ -52,10 +58,16 @@ public class Sentence {
 		this.note = text.getNote();
 	}
 
-	void apply(Analysis.Sentence result) {
+	void apply(Analysis.Sentence result, Map<String, GrammarRule> catalog) {
 		words.clear();
 		result.words().forEach(word -> words.add(new SentenceWord(this, word)));
 		lemmas = result.words().stream().map(Analysis.Word::lemma).collect(Collectors.joining(" "));
+		for (Analysis.Rule found : result.rules()) {
+			GrammarRule rule = catalog.get(found.id());
+			if (rule != null) {
+				rules.add(new SentenceRule(this, rule, found.matches(), Origin.AUTO));
+			}
+		}
 	}
 
 }

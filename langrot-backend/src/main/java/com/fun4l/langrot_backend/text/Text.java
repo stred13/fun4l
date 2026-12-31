@@ -3,6 +3,7 @@ package com.fun4l.langrot_backend.text;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -18,6 +19,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import com.fun4l.langrot_backend.analyzer.Analysis;
+import com.fun4l.langrot_backend.rule.GrammarRule;
 
 @Entity
 @Getter
@@ -54,11 +56,11 @@ public class Text {
 		this.createdAt = Instant.now();
 	}
 
-	void apply(Analysis analysis) {
+	void apply(Analysis analysis, Map<String, GrammarRule> catalog) {
 		sentences.clear();
 		for (Analysis.Sentence result : analysis.sentences()) {
 			var sentence = new Sentence(this, sentences.size(), result.text());
-			sentence.apply(result);
+			sentence.apply(result, catalog);
 			sentences.add(sentence);
 		}
 		status = TextStatus.ANALYZED;

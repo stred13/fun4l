@@ -46,4 +46,6 @@ tasks.bootJar {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+	// A test compares the rule catalog with the table in the spec.
+	inputs.file("../docs/SPEC.md")
 }

@@ -1,0 +1,35 @@
+package com.fun4l.langrot_backend.rule;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Getter
+@AllArgsConstructor(access = AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class GrammarRule {
+
+	/** A slug such as past-perfect, the same as in the analyzer. */
+	@Id
+	private String id;
+
+	private String language;
+
+	private String name;
+
+	private String structure;
+
+	private String explanationEn;
+
+	private String explanationVi;
+
+	private String level;
+
+	/** Basic rules are so common that the graph can hide them. */
+	private boolean basic;
+
+}

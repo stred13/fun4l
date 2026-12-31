@@ -5,6 +5,7 @@ import java.io.UncheckedIOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -89,6 +90,8 @@ public class FakeAnalyzer {
 
 		private final List<Map<String, Object>> words = new ArrayList<>();
 
+		private final Map<String, List<List<Map<String, Integer>>>> rules = new LinkedHashMap<>();
+
 		private Sentence(String text) {
 			this.text = text;
 		}
@@ -97,6 +100,12 @@ public class FakeAnalyzer {
 			var word = new LinkedHashMap<String, Object>(span(form));
 			word.putAll(Map.of("form", form, "lemma", lemma, "pos", pos, "features", ""));
 			words.add(word);
+			return this;
+		}
+
+		/** Call it again with the same rule for a second match. */
+		Sentence rule(String id, String... words) {
+			rules.computeIfAbsent(id, key -> new ArrayList<>()).add(Arrays.stream(words).map(this::span).toList());
 			return this;
 		}
 
@@ -109,7 +118,11 @@ public class FakeAnalyzer {
 		}
 
 		private Map<String, Object> toJson() {
-			return Map.of("text", text, "words", words, "rules", List.of());
+			return Map.of("text", text, "words", words, "rules",
+					rules.entrySet()
+						.stream()
+						.map(rule -> Map.of("id", rule.getKey(), "matches", rule.getValue()))
+						.toList());
 		}
 
 	}

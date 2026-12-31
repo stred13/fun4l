@@ -1,0 +1,239 @@
+# The English grammar rules. The ids are the ones the analyzer returns.
+# Missing rules are added at startup. Rules that are already in the database are never changed.
+# Explanations: 2 to 4 short sentences for a B1 learner.
+
+- id: present-simple
+  name: Present simple
+  structure: "subject + base verb (+ -s for he/she/it); do/does + base verb"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use it for habits, facts and things that are always true. Add -s or -es after he, she and it.
+    Questions and negatives need do or does.
+  explanationVi: >-
+    Dùng cho thói quen, sự thật và những điều luôn đúng. Thêm -s hoặc -es sau he, she và it.
+    Câu hỏi và câu phủ định cần do hoặc does.
+
+- id: present-continuous
+  name: Present continuous
+  structure: "am/is/are + verb-ing"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use it for something that is happening now or around now. It can also describe a fixed plan for the near future.
+    Verbs such as know, like and want normally do not take this form.
+  explanationVi: >-
+    Dùng cho việc đang xảy ra lúc này hoặc trong thời gian này. Thì này cũng có thể nói về một kế hoạch đã sắp xếp trong tương lai gần.
+    Các động từ như know, like và want thường không dùng ở dạng này.
+
+- id: past-simple
+  name: Past simple
+  structure: "past form of the verb; did + base verb"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use it for an action that finished at a time in the past. Regular verbs end in -ed, but many common verbs are irregular, such as go and went.
+    Questions and negatives use did with the base verb.
+  explanationVi: >-
+    Dùng cho hành động đã kết thúc vào một thời điểm trong quá khứ. Động từ có quy tắc thêm -ed, nhưng nhiều động từ thông dụng là bất quy tắc, như go và went.
+    Câu hỏi và câu phủ định dùng did với động từ nguyên mẫu.
+
+- id: past-continuous
+  name: Past continuous
+  structure: "was/were + verb-ing"
+  level: A2
+  explanationEn: >-
+    Use it for an action that was in progress at a moment in the past. It often sets the scene for a shorter action in the past simple.
+    For example, I was cooking when he called.
+  explanationVi: >-
+    Dùng cho hành động đang diễn ra tại một thời điểm trong quá khứ. Thì này thường làm nền cho một hành động ngắn hơn ở thì quá khứ đơn.
+    Ví dụ: I was cooking when he called.
+
+- id: present-perfect
+  name: Present perfect
+  structure: "have/has + past participle"
+  level: B1
+  explanationEn: >-
+    Use it to connect the past with now: an experience, a result, or something that started before and still continues.
+    Do not use it with a finished time such as yesterday. Use for with a length of time and since with a starting point.
+  explanationVi: >-
+    Dùng để nối quá khứ với hiện tại: một trải nghiệm, một kết quả, hoặc một việc bắt đầu trước đây và vẫn tiếp tục.
+    Không dùng với thời gian đã kết thúc như yesterday. Dùng for với khoảng thời gian và since với mốc bắt đầu.
+
+- id: present-perfect-continuous
+  name: Present perfect continuous
+  structure: "have/has been + verb-ing"
+  level: B1
+  explanationEn: >-
+    Use it for an activity that started in the past and is still going on, or has just stopped. It puts the focus on the activity and how long it takes.
+    For example, I have been waiting for two hours.
+  explanationVi: >-
+    Dùng cho hoạt động bắt đầu trong quá khứ và vẫn đang tiếp tục, hoặc vừa mới dừng. Thì này nhấn mạnh hoạt động và thời gian kéo dài của nó.
+    Ví dụ: I have been waiting for two hours.
+
+- id: past-perfect
+  name: Past perfect
+  structure: "had + past participle; had been + verb-ing"
+  level: B1
+  explanationEn: >-
+    Use it for something that happened before another moment in the past. It makes the order of two past events clear.
+    For example, the train had left when we arrived.
+  explanationVi: >-
+    Dùng cho việc đã xảy ra trước một thời điểm khác trong quá khứ. Thì này làm rõ thứ tự của hai sự việc trong quá khứ.
+    Ví dụ: The train had left when we arrived.
+
+- id: future-will
+  name: Future with will
+  structure: "will + base verb"
+  level: A2
+  basic: true
+  explanationEn: >-
+    Use it for predictions, promises and decisions you make while you are speaking. The verb after will never changes.
+    The negative form is will not or won't.
+  explanationVi: >-
+    Dùng cho dự đoán, lời hứa và quyết định đưa ra ngay lúc nói. Động từ sau will không bao giờ thay đổi.
+    Dạng phủ định là will not hoặc won't.
+
+- id: be-going-to
+  name: Be going to
+  structure: "am/is/are/was/were going to + base verb"
+  level: A2
+  explanationEn: >-
+    Use it for a plan you already have, or for something you can see is about to happen. Will is more common for a decision made at the moment of speaking.
+    With was or were, it describes an earlier plan.
+  explanationVi: >-
+    Dùng cho một kế hoạch đã có sẵn, hoặc việc mà bạn thấy sắp xảy ra. Will thường dùng hơn cho quyết định đưa ra ngay lúc nói.
+    Với was hoặc were, cấu trúc này nói về một dự định trước đây.
+
+- id: modal-verb
+  name: Modal verb
+  structure: "can/could/may/might/must/shall/should/would + base verb"
+  level: A2
+  basic: true
+  explanationEn: >-
+    A modal verb adds a meaning such as ability, permission, advice, duty or possibility. The next verb is in the base form, without to.
+    Modal verbs do not take -s after he, she or it.
+  explanationVi: >-
+    Động từ khuyết thiếu thêm ý nghĩa như khả năng, sự cho phép, lời khuyên, bổn phận hoặc điều có thể xảy ra. Động từ theo sau ở dạng nguyên mẫu, không có to.
+    Động từ khuyết thiếu không thêm -s sau he, she hoặc it.
+
+- id: passive
+  name: Passive
+  structure: "be + past participle (+ by ...)"
+  level: B1
+  explanationEn: >-
+    Use the passive when the action is more important than the person who does it, or when that person is unknown. The form of be shows the tense.
+    Add by to say who did it.
+  explanationVi: >-
+    Dùng câu bị động khi hành động quan trọng hơn người thực hiện, hoặc khi không biết người đó là ai. Dạng của be cho biết thì của câu.
+    Thêm by để nói ai đã làm việc đó.
+
+- id: conditional-0
+  name: Zero conditional
+  structure: "if + present simple, present simple"
+  level: A2
+  explanationEn: >-
+    Use it for things that are always true when the condition happens. Both parts are in the present.
+    You can often replace if with when.
+  explanationVi: >-
+    Dùng cho những điều luôn đúng khi điều kiện xảy ra. Cả hai vế đều ở thì hiện tại.
+    Thường có thể thay if bằng when.
+
+- id: conditional-1
+  name: First conditional
+  structure: "if + present simple, will/can/may + base verb"
+  level: B1
+  explanationEn: >-
+    Use it for a real possibility in the future and its result. The if part stays in the present, although it talks about the future.
+    Do not normally use will after if.
+  explanationVi: >-
+    Dùng cho một khả năng có thật trong tương lai và kết quả của nó. Vế if vẫn ở thì hiện tại, dù nói về tương lai.
+    Thông thường không dùng will sau if.
+
+- id: conditional-2
+  name: Second conditional
+  structure: "if + past simple, would/could/might + base verb"
+  level: B1
+  explanationEn: >-
+    Use it to imagine something that is not true now or is unlikely to happen. The past form shows distance from reality, not past time.
+    With be, you can say were for every person, as in if I were you.
+  explanationVi: >-
+    Dùng để tưởng tượng điều không có thật ở hiện tại hoặc khó xảy ra. Dạng quá khứ cho thấy sự khác xa thực tế, không phải thời gian quá khứ.
+    Với be, có thể dùng were cho mọi ngôi, như if I were you.
+
+- id: conditional-3
+  name: Third conditional
+  structure: "if + past perfect, would/could/might have + past participle"
+  level: B2
+  explanationEn: >-
+    Use it to imagine a different past and its result. Neither part really happened, so it often expresses regret.
+    For example, if I had known, I would have come.
+  explanationVi: >-
+    Dùng để tưởng tượng một quá khứ khác và kết quả của nó. Cả hai vế đều không thật sự xảy ra, nên câu thường thể hiện sự tiếc nuối.
+    Ví dụ: If I had known, I would have come.
+
+- id: relative-clause
+  name: Relative clause
+  structure: "noun + who/which/that/whose/where + clause"
+  level: B1
+  explanationEn: >-
+    A relative clause gives more information about a noun. Use who for people, which for things and that for both.
+    You can leave the pronoun out when it is the object, as in the book I read.
+  explanationVi: >-
+    Mệnh đề quan hệ bổ sung thông tin cho một danh từ. Dùng who cho người, which cho vật và that cho cả hai.
+    Có thể bỏ đại từ khi nó là tân ngữ, như the book I read.
+
+- id: comparative
+  name: Comparative
+  structure: "adjective/adverb + -er (than); more + adjective/adverb (than)"
+  level: A2
+  explanationEn: >-
+    Use it to compare two things. Short words take -er, and most longer words use more.
+    Some are irregular, such as good and better.
+  explanationVi: >-
+    Dùng để so sánh hai đối tượng. Từ ngắn thêm -er, còn phần lớn từ dài hơn dùng more.
+    Một số từ bất quy tắc, như good và better.
+
+- id: superlative
+  name: Superlative
+  structure: "the + adjective/adverb + -est; the most + adjective/adverb"
+  level: A2
+  explanationEn: >-
+    Use it to say that one thing is above all the others in a group. Short words take -est, and most longer words use most.
+    An adjective normally needs the in front of it.
+  explanationVi: >-
+    Dùng để nói một đối tượng đứng đầu trong cả nhóm. Từ ngắn thêm -est, còn phần lớn từ dài hơn dùng most.
+    Trước tính từ thường cần có the.
+
+- id: gerund
+  name: Gerund
+  structure: "verb-ing used as a noun"
+  level: B1
+  explanationEn: >-
+    A gerund is a verb with -ing that works as a noun. It can be the subject, the object of verbs such as enjoy, or come after a preposition.
+    For example, she is good at swimming.
+  explanationVi: >-
+    Danh động từ là động từ thêm -ing và đóng vai trò danh từ. Nó có thể làm chủ ngữ, làm tân ngữ của các động từ như enjoy, hoặc đứng sau giới từ.
+    Ví dụ: She is good at swimming.
+
+- id: verb-to-infinitive
+  name: Verb + to-infinitive
+  structure: "verb (+ object) + to + base verb"
+  level: B1
+  explanationEn: >-
+    Some verbs, such as want, decide and hope, are followed by to and a base verb. Some also take an object first, as in she asked me to wait.
+    Learn which pattern each verb uses, because others need -ing.
+  explanationVi: >-
+    Một số động từ như want, decide và hope theo sau bởi to và động từ nguyên mẫu. Một số có thêm tân ngữ ở giữa, như she asked me to wait.
+    Hãy học mẫu câu của từng động từ, vì có những động từ khác cần -ing.
+
+- id: phrasal-verb
+  name: Phrasal verb
+  structure: "verb + particle; verb + object + particle"
+  level: B1
+  explanationEn: >-
+    A phrasal verb is a verb with a small word such as up, out or back. Together they often have a new meaning, as in give up.
+    Many can be split, and a pronoun must go in the middle: call her back.
+  explanationVi: >-
+    Cụm động từ gồm một động từ và một từ nhỏ như up, out hoặc back. Khi đi cùng nhau, chúng thường có nghĩa mới, như give up.
+    Nhiều cụm có thể tách ra, và đại từ phải đứng ở giữa: call her back.
