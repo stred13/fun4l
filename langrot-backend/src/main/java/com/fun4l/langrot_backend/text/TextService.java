@@ -86,6 +86,31 @@ public class TextService {
 		});
 	}
 
+	/** Null leaves a field as it is, and a blank note or source is cleared. Only new content needs a new analysis. */
+	public TextViews.Detail edit(long id, String content, String note, String source) {
+		boolean newContent = transaction.execute(tx -> {
+			Text text = texts.findForUpdate(id).orElseThrow(() -> notFound(id));
+			if (note != null) {
+				text.setNote(emptyToNull(note));
+			}
+			if (source != null) {
+				text.setSource(emptyToNull(source));
+			}
+			if (content == null || content.equals(text.getContent())) {
+				return false;
+			}
+			text.replaceContent(content);
+			return true;
+		});
+		return newContent ? analyzeIfPossible(id) : get(id);
+	}
+
+	public void delete(long id) {
+		if (texts.deleteText(id) == 0) {
+			throw notFound(id);
+		}
+	}
+
 	private TextViews.Detail analyzeIfPossible(long id) {
 		try {
 			return analyzeAgain(id);

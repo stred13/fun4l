@@ -57,6 +57,26 @@ public class Text {
 		this.createdAt = Instant.now();
 	}
 
+	void setNote(String note) {
+		this.note = note;
+		sentences.forEach(sentence -> sentence.setNote(note));
+	}
+
+	void setSource(String source) {
+		this.source = source;
+	}
+
+	/** The old sentences no longer fit, so they go, together with their corrections. */
+	void replaceContent(String content) {
+		this.content = content;
+		sentences.clear();
+		status = TextStatus.PENDING;
+	}
+
+	boolean hasCorrections() {
+		return sentences.stream().flatMap(sentence -> sentence.getRules().stream()).anyMatch(SentenceRule::isCorrection);
+	}
+
 	void apply(Analysis analysis, Map<String, GrammarRule> catalog) {
 		var earlier = new ArrayList<>(sentences);
 		var current = new ArrayList<Sentence>();

@@ -19,12 +19,14 @@ public final class TextViews {
 
 	}
 
+	/** If the text has corrections, editing its content loses them, so the learner should be warned first. */
 	public record Detail(long id, String language, String content, String note, String source, TextStatus status,
-			Instant createdAt, List<SentenceView> sentences) {
+			Instant createdAt, boolean hasCorrections, List<SentenceView> sentences) {
 
 		static Detail of(Text text) {
 			return new Detail(text.getId(), text.getLanguage(), text.getContent(), text.getNote(), text.getSource(),
-					text.getStatus(), text.getCreatedAt(), text.getSentences().stream().map(SentenceView::of).toList());
+					text.getStatus(), text.getCreatedAt(), text.hasCorrections(),
+					text.getSentences().stream().map(SentenceView::of).toList());
 		}
 
 	}

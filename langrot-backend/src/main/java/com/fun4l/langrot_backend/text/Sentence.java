@@ -58,6 +58,10 @@ public class Sentence {
 		this.note = text.getNote();
 	}
 
+	void setNote(String note) {
+		this.note = note;
+	}
+
 	void apply(Analysis.Sentence result, int position, Map<String, GrammarRule> catalog) {
 		this.position = position;
 		words.clear();

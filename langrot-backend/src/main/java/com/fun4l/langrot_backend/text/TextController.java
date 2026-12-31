@@ -7,13 +7,17 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fun4l.langrot_backend.web.PageView;
@@ -53,6 +57,24 @@ class TextController {
 	@GetMapping("/{id}")
 	TextViews.Detail get(@PathVariable long id) {
 		return texts.get(id);
+	}
+
+	/** Leave a field out to keep it. Send an empty note or source to clear it. */
+	record TextChanges(
+			@Pattern(regexp = "(?s).*\\S.*", message = "must not be blank") @Size(max = 10_000, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
+			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String note,
+			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source) {
+	}
+
+	@PatchMapping("/{id}")
+	TextViews.Detail edit(@PathVariable long id, @Valid @RequestBody TextChanges changes) {
+		return texts.edit(id, changes.content(), changes.note(), changes.source());
+	}
+
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	void delete(@PathVariable long id) {
+		texts.delete(id);
 	}
 
 	@PostMapping("/{id}/analyze")
