@@ -1,5 +1,6 @@
 package com.fun4l.langrot_backend.text;
 
+import java.text.Normalizer;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -49,7 +50,7 @@ public class TextService {
 
 	/** Saves the text even if it cannot be analyzed now. The status shows what happened. */
 	public TextViews.Detail create(String content, String note, String source) {
-		long id = texts.save(new Text(LANGUAGE, content, emptyToNull(note), emptyToNull(source))).getId();
+		long id = texts.save(new Text(LANGUAGE, joinAccents(content), emptyToNull(note), emptyToNull(source))).getId();
 		return analyzeIfPossible(id);
 	}
 
@@ -87,7 +88,8 @@ public class TextService {
 	}
 
 	/** Null leaves a field as it is, and a blank note or source is cleared. Only new content needs a new analysis. */
-	public TextViews.Detail edit(long id, String content, String note, String source) {
+	public TextViews.Detail edit(long id, String newText, String note, String source) {
+		String content = newText == null ? null : joinAccents(newText);
 		boolean newContent = transaction.execute(tx -> {
 			Text text = texts.findForUpdate(id).orElseThrow(() -> notFound(id));
 			if (note != null) {
@@ -136,7 +138,12 @@ public class TextService {
 	}
 
 	private static String emptyToNull(String value) {
-		return value == null || value.isBlank() ? null : value;
+		return value == null || value.isBlank() ? null : joinAccents(value);
+	}
+
+	/** Some keyboards type an accent as a separate character. Search needs one form of each letter. */
+	private static String joinAccents(String value) {
+		return Normalizer.normalize(value, Normalizer.Form.NFC);
 	}
 
 	private static ResponseStatusException notFound(long id) {

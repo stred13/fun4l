@@ -270,6 +270,11 @@ Steps for a query:
 4. Sort by `ts_rank`, then newest first. Return 20 results per page.
 5. If there are no results, use trigram similarity (`<%`) on `body`.
 
+Two details that the measurements showed:
+
+- Let PostgreSQL plan each search with its real words (`plan_cache_mode = force_custom_plan`) and without JIT. Otherwise common words take more than 100 ms.
+- Some keyboards type an accent as a separate character. Texts and notes are saved with joined characters (Unicode NFC), so that `f_unaccent` can remove the accents.
+
 Rules and vocabulary are small tables, so a simple accent-insensitive match on their names and meanings is enough.
 
 ## 8. Backend API

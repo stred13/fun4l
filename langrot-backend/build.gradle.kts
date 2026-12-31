@@ -45,7 +45,19 @@ tasks.bootJar {
 }
 
 tasks.withType<Test> {
-	useJUnitPlatform()
 	// A test compares the rule catalog with the table in the spec.
 	inputs.file("../docs/SPEC.md")
+}
+
+tasks.test {
+	useJUnitPlatform { excludeTags("performance") }
+}
+
+// Measures the search with 100,000 sentences.
+tasks.register<Test>("performanceTest") {
+	testClassesDirs = sourceSets.test.get().output.classesDirs
+	classpath = sourceSets.test.get().runtimeClasspath
+	useJUnitPlatform { includeTags("performance") }
+	testLogging.showStandardStreams = true
+	outputs.upToDateWhen { false }
 }

@@ -15,6 +15,7 @@ Set the project up so that these work, and update this list if they change.
 
 - Everything: `docker compose up --build`
 - Backend tests: `cd langrot-backend && ./gradlew build`
+- Search speed with 100,000 sentences: `cd langrot-backend && ./gradlew performanceTest`
 - Analyzer tests: `docker compose run --build --rm langrot-analyzer-test`
 - Frontend checks: `cd langrot-frontend && npm run lint && npm test && npm run build`
 
