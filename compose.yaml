@@ -1,0 +1,17 @@
+name: langrot
+
+services:
+  langrot-analyzer:
+    build:
+      context: ./langrot-analyzer
+      target: runtime
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  # Runs only on request: docker compose run --build --rm langrot-analyzer-test
+  langrot-analyzer-test:
+    profiles: ["test"]
+    build:
+      context: ./langrot-analyzer
+      target: test
+    network_mode: none

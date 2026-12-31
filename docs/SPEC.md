@@ -1,0 +1,313 @@
+# Grammar Graph: specification, version 1
+
+A personal web app for learning English grammar and vocabulary from my own sentences. I paste text, the app finds the grammar rules and words in each sentence, and I explore my collection by rule, by graph and by search.
+
+## 1. Scope
+
+**In version 1**
+
+- English texts only, one user, runs on my own computer
+- Add a text, see its grammar and vocabulary, correct the analysis
+- Rule pages, a small graph, vocabulary list, fast search
+- Rule explanations in English and Vietnamese
+
+**Not in version 1. Do not build these:**
+
+- Finnish and German (planned next, so store a language code on texts, rules and vocabulary)
+- Login, multiple users, cloud deployment, mobile app
+- Paid services or AI APIs
+- Flashcards, exercises, Anki export, multi-word chunks, dictionary import, PDF or web import
+
+## 2. Technology
+
+| Part | Choice |
+| --- | --- |
+| Backend | Java 25, latest stable Spring Boot 4.x, Maven, Spring Data JPA, Flyway |
+| Analysis service | Python 3.13, FastAPI, spaCy 3.8 with `en_core_web_sm`, pytest |
+| Database and search | PostgreSQL 17 with the `pg_trgm` and `unaccent` extensions |
+| Frontend | React with Vite and TypeScript, plain CSS, Cytoscape.js for the graph |
+| Running it | Docker Compose: `db`, `langrot-analyzer`, `langrot-backend`, `langrot-frontend` |
+
+Rules for the architecture:
+
+- The browser talks only to the backend. The backend talks to the database and the analyzer.
+- The analyzer is stateless: it receives text and returns results. It never touches the database.
+- After installation, everything works without internet.
+- All ports bind to `127.0.0.1`, because there is no login.
+
+Repository layout:
+
+```
+langrot-backend/   Spring Boot
+langrot-analyzer/  FastAPI and spaCy
+langrot-frontend/  React
+docs/SPEC.md       this file
+compose.yaml
+CLAUDE.md
+```
+
+## 3. User stories
+
+### US-1 Add a text
+
+As a learner, I want to paste a sentence or paragraph with my own note, so that I keep it with the reason I saved it.
+
+- The form has the text (required, up to 10,000 characters), a note and a source (both optional).
+- On save, the text is split into sentences, analyzed and shown.
+- Blank text is rejected with a clear message.
+- If the analyzer is unavailable, the text is still saved with status `PENDING`, and I can press "Analyze again".
+
+### US-2 See the grammar in a sentence
+
+As a learner, I want to see every grammar rule in a sentence, so that I understand how it is built.
+
+- All detected rules are listed, not only the first.
+- Selecting a rule highlights its matching words, including words that are not next to each other.
+- If no rule is found, the page says so.
+
+### US-3 Correct the analysis
+
+As a learner, I want to add or remove rules on a sentence, so that my collection stays correct.
+
+- I can remove a wrong rule, or add a missing one from the catalog.
+- Each tag shows whether the app or I added it.
+- "Analyze again" replaces only automatic tags. Rules I added stay, and rules I removed do not come back.
+
+### US-4 Read a rule page
+
+As a learner, I want to open a rule and see all my examples, so that I learn it from sentences I know.
+
+- The page shows the name, structure, and an explanation in English and Vietnamese.
+- It lists my sentences for that rule, newest first, 20 per page, with matching words highlighted.
+- Each example links to its full text and shows my note.
+- I can edit both explanations.
+
+### US-5 Explore the graph
+
+As a learner, I want to see sentences and rules as a graph, so that I notice how rules work together.
+
+- Opening it from a sentence shows that sentence linked to all of its rules.
+- Selecting a rule adds the sentences that use it. Selecting a sentence adds its rules.
+- Rules and sentences look different, and rules sharing a sentence are connected through it.
+- At most 50 nodes are shown. If more exist, the page says how many are hidden.
+- A switch hides basic rules (`basic = true` in the catalog).
+
+### US-6 Collect vocabulary
+
+As a learner, I want to save words with their meanings, so that I remember them in context.
+
+- Selecting a word shows its base form, word class and form in this sentence.
+- I can save it with an English meaning, a Vietnamese meaning, or both.
+- A saved word has a status: `LEARNING` or `KNOWN`.
+- A word's page lists every sentence where it appears in any form, such as *go*, *went* and *gone*.
+
+### US-7 Search
+
+As a learner, I want one search box for my collection, so that I find an example quickly.
+
+- Results appear as I type, after a 200 ms pause and at least 2 characters.
+- Results are grouped: sentences, rules, vocabulary.
+- *go* finds *went* and *gone*; *went* also finds *go*.
+- *mark* finds *market* (beginning of a word).
+- Text and notes are both searched. *dieu kien* finds *điều kiện*.
+- If nothing matches, a small typing mistake such as *markt* still finds *market*.
+- I can filter sentences by rule.
+- The API answers in under 100 ms with 100,000 sentences on my computer.
+
+### US-8 Edit and delete
+
+As a learner, I want to manage my texts, so that my collection stays useful.
+
+- I can edit the note and source without a new analysis.
+- Editing the text itself warns that my corrections on it will be lost, then analyzes it again.
+- Deleting a text asks for confirmation, and removes its sentences and tags. Saved vocabulary stays.
+
+## 4. Data model
+
+| Table | Main columns |
+| --- | --- |
+| `text` | `id`, `language`, `content`, `note`, `source`, `status` (`PENDING`, `ANALYZED`, `FAILED`), `created_at` |
+| `sentence` | `id`, `text_id`, `position`, `body`, `lemmas`, `note` (copied from the text for search), `tsv` |
+| `sentence_word` | `id`, `sentence_id`, `start_offset`, `end_offset`, `form`, `lemma`, `pos`, `features` |
+| `grammar_rule` | `id` (slug such as `past-perfect`), `language`, `name`, `structure`, `explanation_en`, `explanation_vi`, `level`, `basic` |
+| `sentence_rule` | `id`, `sentence_id`, `rule_id`, `spans` (JSON), `origin` (`AUTO`, `MANUAL`), `removed` |
+| `vocabulary` | `id`, `language`, `lemma`, `pos`, `meaning_en`, `meaning_vi`, `status`; unique on `language, lemma, pos` |
+
+- `sentence_rule` is unique on `sentence_id, rule_id`. If a rule matches twice in a sentence, store both places in `spans`.
+- Removing an automatic tag sets `removed = true` instead of deleting the row. That is how it stays removed after a new analysis.
+- The graph is built from `sentence_rule`. It needs no separate storage.
+
+## 5. Analyzer contract
+
+`POST /analyze`
+
+```json
+{ "language": "en", "text": "She has lived in Helsinki since 2019." }
+```
+
+Response, with only one word shown:
+
+```json
+{
+  "sentences": [
+    {
+      "text": "She has lived in Helsinki since 2019.",
+      "words": [
+        { "start": 8, "end": 13, "form": "lived", "lemma": "live", "pos": "VERB", "features": "Tense=Past|VerbForm=Part" }
+      ],
+      "rules": [
+        { "id": "present-perfect", "matches": [ [ { "start": 4, "end": 7 }, { "start": 8, "end": 13 } ] ] }
+      ]
+    }
+  ]
+}
+```
+
+- Offsets are relative to the sentence, and `end` is exclusive.
+- Offsets count UTF-16 code units, as Java and JavaScript do. Python counts differently for characters such as emoji, so the analyzer must convert them.
+- Each match is a list of spans, because the words may be separated.
+- `GET /health` reports whether the model is loaded.
+- An unsupported language returns 422.
+- `words` leaves out punctuation, symbols and emoji.
+- A blank line always ends a sentence. Blank text returns an empty list of sentences.
+
+## 6. Grammar rules
+
+spaCy gives word classes, forms and sentence structure. It does not name grammar rules, so each rule is a small detector function over spaCy's output. Keep one function per rule in a registry, so that adding a rule does not change existing ones.
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `present-simple` | Main verb `VBZ`/`VBP` without an auxiliary, or *do/does* + base verb | yes |
+| `present-continuous` | *am/is/are* + `VBG`, not *going to* + verb | yes |
+| `past-simple` | Main verb `VBD` without an auxiliary, or *did* + base verb | yes |
+| `past-continuous` | *was/were* + `VBG`, not *going to* + verb | |
+| `present-perfect` | *have/has* + `VBN` | |
+| `present-perfect-continuous` | *have/has been* + `VBG` | |
+| `past-perfect` | *had* + `VBN`, including *had been* + `VBG` | |
+| `future-will` | *will* + base verb | yes |
+| `be-going-to` | *be going to* + base verb | |
+| `modal-verb` | `MD` other than *will* | yes |
+| `passive` | `auxpass` child of a verb | |
+| `conditional-0` | *if* clause; present in both parts | |
+| `conditional-1` | *if* clause; *will/can/may* in the main part | |
+| `conditional-2` | *if* + past simple; *would/could/might* + base verb | |
+| `conditional-3` | *if* + past perfect; *would/could/might have* + `VBN` | |
+| `relative-clause` | `relcl` | |
+| `comparative` | `JJR`/`RBR` | |
+| `superlative` | `JJS`/`RBS` | |
+| `gerund` | `VBG` used as a noun: subject, object or after a preposition | |
+| `verb-to-infinitive` | Verb + `xcomp` with *to*, not *be going to* | |
+| `phrasal-verb` | `prt`, plus split forms such as *call her back* | |
+
+Highlighted words, one span per word:
+
+- Tenses, modals and passive: the verb group (*has*, *lived*).
+- Conditionals: *if* and the verb groups of both parts. Mixed conditionals get no conditional tag.
+- Relative clauses: the pronoun, if there is one, and the verb group of the clause.
+
+### Required test sentences
+
+The detected set must equal the expected set exactly.
+
+| Sentence | Expected rules |
+| --- | --- |
+| If I had known, I would have come earlier. | `conditional-3`, `past-perfect`, `modal-verb`, `comparative` |
+| If it rains, we will stay home. | `conditional-1`, `future-will`, `present-simple` |
+| If I had more time, I would learn German. | `conditional-2`, `modal-verb`, `past-simple`, `comparative` |
+| If you heat ice, it melts. | `conditional-0`, `present-simple` |
+| The report that Anna wrote has been sent. | `relative-clause`, `passive`, `present-perfect`, `past-simple` |
+| She has lived in Helsinki since 2019. | `present-perfect` |
+| I have been waiting for two hours. | `present-perfect-continuous` |
+| I was cooking when he called me. | `past-continuous`, `past-simple` |
+| They are building a new school. | `present-continuous` |
+| I am going to visit my parents. | `be-going-to` |
+| This is the best book I have ever read. | `superlative`, `present-perfect`, `relative-clause`, `present-simple` |
+| Learning Finnish is harder than I expected. | `gerund`, `comparative`, `present-simple`, `past-simple` |
+| He decided to give up smoking. | `verb-to-infinitive`, `phrasal-verb`, `gerund`, `past-simple` |
+| You should call her back. | `modal-verb`, `phrasal-verb` |
+| The house was built in 1920. | `passive` |
+| I enjoy reading books that make me think. | `gerund`, `relative-clause`, `present-simple` |
+| The man who lives next door is a doctor. | `relative-clause`, `present-simple` |
+| Your order will be delivered tomorrow. | `passive`, `future-will` |
+
+In a prototype with spaCy 3.8 and `en_core_web_sm`, 14 of these 18 passed. The difficult ones were *I am going to visit*, *Learning Finnish is*, *give up smoking* and *call her back*. Solve them with general patterns, for example a list of common phrasal verbs, and never by matching a test sentence.
+
+Also add, for each rule, at least one new sentence that must match and two similar ones that must not.
+
+### Catalog content
+
+Write the name, structure, level and both explanations in a seed file at `langrot-backend/src/main/resources/catalog/en.yaml`. Load missing rules at startup, and never overwrite an explanation I edited. Keep each explanation to 2 to 4 short sentences, written for a B1 learner. I will review the Vietnamese.
+
+## 7. Search
+
+Use PostgreSQL, not OpenSearch. All search code stays behind a `SearchService` Java interface, so that another engine can replace it later.
+
+PostgreSQL's English stemmer does not connect *went* with *go*. The base forms from spaCy do, so index them as well. This setup was tested on PostgreSQL 16:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
+CREATE FUNCTION f_unaccent(text) RETURNS text
+  LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT
+  AS $$ SELECT public.unaccent('public.unaccent'::regdictionary, $1) $$;
+
+ALTER TABLE sentence ADD COLUMN tsv tsvector GENERATED ALWAYS AS (
+  setweight(to_tsvector('simple', f_unaccent(lower(body))), 'A') ||
+  setweight(to_tsvector('simple', f_unaccent(lower(coalesce(lemmas, '')))), 'B') ||
+  setweight(to_tsvector('simple', f_unaccent(lower(coalesce(note, '')))), 'C')
+) STORED;
+
+CREATE INDEX sentence_tsv_idx ON sentence USING gin (tsv);
+CREATE INDEX sentence_trgm_idx ON sentence USING gin (f_unaccent(lower(body)) gin_trgm_ops);
+```
+
+Steps for a query:
+
+1. Lowercase it, remove accents and split it into terms. Treat all input as plain words, never as `tsquery` syntax.
+2. For each term, look up its base forms in `sentence_word` (*went* gives *go*). Index `sentence_word` for this lookup.
+3. Match each term as a word beginning, or as one of its base forms. All terms must match.
+4. Sort by `ts_rank`, then newest first. Return 20 results per page.
+5. If there are no results, use trigram similarity (`<%`) on `body`.
+
+Rules and vocabulary are small tables, so a simple accent-insensitive match on their names and meanings is enough.
+
+## 8. Backend API
+
+| Method and path | Purpose |
+| --- | --- |
+| `POST /api/texts` | Create and analyze |
+| `GET /api/texts`, `GET /api/texts/{id}` | List, and read with sentences, words and tags |
+| `PATCH /api/texts/{id}`, `DELETE /api/texts/{id}` | Edit, delete |
+| `POST /api/texts/{id}/analyze` | Analyze again |
+| `POST /api/sentences/{id}/rules` | Add a manual tag |
+| `DELETE /api/sentences/{id}/rules/{ruleId}` | Remove a tag |
+| `GET /api/rules`, `GET /api/rules/{id}`, `PATCH /api/rules/{id}` | Catalog with example counts, rule page, edit explanations |
+| `GET /api/rules/{id}/sentences` | Paged examples |
+| `GET /api/graph?sentenceId=` or `?ruleId=` | Nodes, links and the number of hidden nodes |
+| `GET`, `POST /api/vocabulary`; `GET`, `PATCH`, `DELETE /api/vocabulary/{id}` | Vocabulary |
+| `GET /api/search?q=&ruleId=&page=` | Grouped results |
+
+Return errors as RFC 9457 problem details.
+
+## 9. Screens
+
+1. **Texts:** list and "Add text" form
+2. **Text:** sentences with highlighted words; rules and word details in a side panel
+3. **Rules:** catalog with example counts, and the rule page
+4. **Graph:** opened from a sentence or a rule
+5. **Vocabulary:** list with a status filter, and the word page
+
+The search box is in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
+
+## 10. Milestones
+
+Finish one milestone, with its tests passing, before starting the next.
+
+| # | Result | Done when |
+| --- | --- | --- |
+| 1 | Analyzer | All 18 test sentences pass, and `/analyze` returns correct offsets, including for text with an emoji |
+| 2 | Backend core: US-1, US-2, US-3, US-8 | Integration tests on a real PostgreSQL pass, including "corrections survive a new analysis" |
+| 3 | Search API: US-7 | Every search example in US-7 is a passing test, and the time is measured with 100,000 generated sentences |
+| 4 | Frontend: texts, corrections, rule pages, search (US-1 to US-4, US-7, US-8) | I can add a text, correct it and find it again in the browser |
+| 5 | Vocabulary and graph: US-5, US-6 | All acceptance criteria in section 3 are met |
