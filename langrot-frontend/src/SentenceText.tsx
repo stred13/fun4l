@@ -12,14 +12,14 @@ type Props = {
   highlights: Span[]
   /** Makes these words selectable. */
   words?: Word[]
-  selectedWord?: Word
+  selectedWords?: Word[]
   onSelectWord?: (word: Word) => void
   /** Whether the Tab key stops at the words. */
   tabStops?: boolean
 }
 
 /** Shows a sentence with some words highlighted. */
-export function SentenceText({ text, highlights, words = [], selectedWord, onSelectWord, tabStops = true }: Props) {
+export function SentenceText({ text, highlights, words = [], selectedWords = [], onSelectWord, tabStops = true }: Props) {
   const wordAt = new Map(words.map((word) => [word.start, word]))
   const highlighted = new Set(highlights.map((span) => span.start))
   const pieces = [...words, ...highlights.filter((span) => !wordAt.has(span.start))].sort((a, b) => a.start - b.start)
@@ -36,7 +36,7 @@ export function SentenceText({ text, highlights, words = [], selectedWord, onSel
         key={start}
         className="word"
         tabIndex={tabStops ? 0 : -1}
-        aria-pressed={word === selectedWord}
+        aria-pressed={selectedWords.includes(word)}
         onClick={() => onSelectWord?.(word)}
       >
         {form}

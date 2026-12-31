@@ -23,6 +23,9 @@ export function useLocation() {
   return { pathname, params: searchParams }
 }
 
+/** The address of the graph for a word or phrase. */
+export const graphOf = (words: string) => `/graph?${new URLSearchParams({ words: words.trim() })}`
+
 export function Link({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   function follow(event: MouseEvent) {
     // Let the browser open new tabs and windows.

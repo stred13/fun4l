@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type SavedWord, type Word } from '../api'
 import { describeFeatures, STATUS_LABELS, wordClass } from '../grammar-terms'
-import { Link } from '../router'
+import { graphOf, Link } from '../router'
 import { ErrorMessage, Loading } from '../ui'
 import { Meanings } from './Meanings'
 
 /** The details of a word in a sentence, and a form to save it. */
-export function WordPanel({ word }: { word: Word }) {
+export function WordPanel({ word, onMakePhrase }: { word: Word; onMakePhrase: () => void }) {
   const search = new URLSearchParams({ lemma: word.lemma, pos: word.pos })
   const { data, error, reload } = useLoad<Page<SavedWord>>(`/vocabulary?${search}`)
   const saved = data?.items[0]
@@ -25,6 +25,10 @@ export function WordPanel({ word }: { word: Word }) {
           {features && ` (${features})`}
         </dd>
       </dl>
+      <p>
+        <Link href={graphOf(word.lemma)}>Show this word in the graph</Link>
+      </p>
+      <button onClick={onMakePhrase}>Make a phrase with this word</button>
       {!data && <Loading error={error} />}
       {saved && (
         <>
@@ -36,6 +40,24 @@ export function WordPanel({ word }: { word: Word }) {
         </>
       )}
       {data && !saved && <SaveWord word={word} onSaved={reload} />}
+    </section>
+  )
+}
+
+/** Several words that belong together, such as a phrasal verb or a collocation. */
+export function PhrasePanel({ words, onCancel }: { words: Word[]; onCancel: () => void }) {
+  const phrase = words.map((word) => word.lemma).join(' ')
+  return (
+    <section aria-labelledby="phrase">
+      <h2 id="phrase">Phrase</h2>
+      <p>Select the other words of the phrase in the sentence.</p>
+      <p role="status">
+        <strong lang="en">{phrase}</strong>
+      </p>
+      {words.length > 1 && <Link href={graphOf(phrase)}>Show this phrase in the graph</Link>}
+      <div className="actions">
+        <button onClick={onCancel}>Cancel</button>
+      </div>
     </section>
   )
 }

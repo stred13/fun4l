@@ -38,7 +38,7 @@ class GraphTest extends IntegrationTest {
 			.andExpect(jsonPath("$.nodes[*].type").value(contains("SENTENCE", "RULE", "RULE")))
 			.andExpect(jsonPath("$.nodes[0].label").value("It was built."))
 			.andExpect(jsonPath("$.links[*].sentence").value(contains("sentence-" + id, "sentence-" + id)))
-			.andExpect(jsonPath("$.links[*].rule").value(containsInAnyOrder("rule-passive", "rule-past-simple")))
+			.andExpect(jsonPath("$.links[*].target").value(containsInAnyOrder("rule-passive", "rule-past-simple")))
 			.andExpect(jsonPath("$.hidden").value(0));
 	}
 

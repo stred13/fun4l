@@ -2,6 +2,8 @@ package com.fun4l.langrot_backend.graph;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -16,25 +18,33 @@ class GraphController {
 
 	private final GraphService graph;
 
-	GraphController(GraphService graph) {
+	private final PhraseSearch phrases;
+
+	GraphController(GraphService graph, PhraseSearch phrases) {
 		this.graph = graph;
+		this.phrases = phrases;
 	}
 
 	/**
-	 * Give either a sentence or a rule to start from. The answer also has the neighbors of the nodes in "open", which are
+	 * Give a sentence, a rule, or a word or phrase to start from. The answer also has the neighbors of the nodes in "open", which are
 	 * node ids from an earlier answer.
 	 */
 	@GetMapping("/api/graph")
 	Graph graph(@RequestParam(required = false) Long sentenceId, @RequestParam(required = false) String ruleId,
+			@RequestParam(required = false) @Size(max = 100) String words,
 			@RequestParam(defaultValue = "") @Size(max = GraphService.MAX_NODES) List<@Pattern(
 					regexp = "sentence-\\d{1,18}|rule-.+") String> open,
 			@RequestParam(defaultValue = "false") boolean hideBasic) {
-		if ((sentenceId == null) == (ruleId == null)) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Give either sentenceId or ruleId.");
+		if (Stream.of(sentenceId, ruleId, words).filter(Objects::nonNull).count() != 1) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Give one of sentenceId, ruleId and words.");
+		}
+		List<NodeId> others = open.stream().map(NodeId::parse).toList();
+		if (words != null) {
+			return graph.build(phrases.find(words), others, hideBasic);
 		}
 		var opened = new ArrayList<NodeId>();
 		opened.add(sentenceId != null ? NodeId.sentence(sentenceId) : NodeId.rule(ruleId));
-		open.stream().map(NodeId::parse).forEach(opened::add);
+		opened.addAll(others);
 		return graph.build(opened, hideBasic);
 	}
 

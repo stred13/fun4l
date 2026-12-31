@@ -1,5 +1,6 @@
 package com.fun4l.langrot_backend.graph;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -38,26 +39,46 @@ public class GraphService {
 	 * another one never pushes out a node that was already shown.
 	 */
 	Graph build(List<NodeId> opened, boolean hideBasic) {
-		NodeId start = opened.getFirst();
-		Set<NodeId> all = new LinkedHashSet<>(existing(opened, hideBasic, start));
+		return build(opened.getFirst(), PhraseSearch.Found.NOTHING, opened, hideBasic);
+	}
+
+	/** Starts from a word or phrase, which is linked to every sentence that has it. */
+	Graph build(PhraseSearch.Found phrase, List<NodeId> others, boolean hideBasic) {
+		NodeId start = NodeId.word(phrase.label());
+		var opened = new ArrayList<NodeId>();
+		opened.add(start);
+		opened.addAll(others);
+		return build(start, phrase, opened, hideBasic);
+	}
+
+	private Graph build(NodeId start, PhraseSearch.Found phrase, List<NodeId> opened, boolean hideBasic) {
+		Set<NodeId> all = new LinkedHashSet<>(existing(opened, hideBasic, start, phrase));
 		if (!all.contains(start)) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no " + start + ".");
 		}
 		for (NodeId node : List.copyOf(all)) {
-			all.addAll(node.type() == Type.SENTENCE ? rulesOf(node, hideBasic, start) : sentencesOf(node));
+			all.addAll(switch (node.type()) {
+				case SENTENCE -> rulesOf(node, hideBasic, start);
+				case RULE -> sentencesOf(node);
+				case WORD -> phrase.sentences().keySet().stream().map(NodeId::sentence).toList();
+			});
 		}
 		List<NodeId> shown = all.stream().limit(MAX_NODES).toList();
-		Map<NodeId, Node> nodes = load(shown);
-		return new Graph(shown.stream().map(nodes::get).filter(Objects::nonNull).toList(), links(shown),
+		Map<NodeId, Node> nodes = load(shown, phrase);
+		var links = new ArrayList<>(ruleLinks(shown));
+		shown.stream()
+			.filter(id -> id.type() == Type.SENTENCE && phrase.sentences().containsKey(Long.valueOf(id.key())))
+			.forEach(id -> links.add(new Link(id.toString(), start.toString())));
+		return new Graph(shown.stream().map(nodes::get).filter(Objects::nonNull).toList(), links,
 				all.size() - shown.size());
 	}
 
-	private List<NodeId> existing(List<NodeId> ids, boolean hideBasic, NodeId start) {
-		Map<NodeId, Node> found = load(ids);
+	private List<NodeId> existing(List<NodeId> ids, boolean hideBasic, NodeId start, PhraseSearch.Found phrase) {
+		Map<NodeId, Node> found = load(ids, phrase);
 		Set<String> basic = hideBasic ? Set.copyOf(basicRules()) : Set.of();
 		return ids.stream()
 			.filter(found::containsKey)
-			.filter(id -> id.equals(start) || id.type() == Type.SENTENCE || !basic.contains(id.key()))
+			.filter(id -> id.equals(start) || id.type() != Type.RULE || !basic.contains(id.key()))
 			.toList();
 	}
 
@@ -90,26 +111,29 @@ public class GraphService {
 				""").param("id", rule.key()).query(Long.class).list().stream().map(NodeId::sentence).toList();
 	}
 
-	private Map<NodeId, Node> load(Collection<NodeId> ids) {
+	private Map<NodeId, Node> load(Collection<NodeId> ids, PhraseSearch.Found phrase) {
 		var nodes = new HashMap<NodeId, Node>();
+		ids.stream()
+			.filter(id -> id.type() == Type.WORD)
+			.forEach(id -> nodes.put(id, new Node(id.toString(), Type.WORD, id.key(), null, null, null, List.of())));
 		jdbc.sql("SELECT id, text_id, body FROM sentence WHERE id = ANY(:ids::bigint[])")
 			.param("ids", array(ids, Type.SENTENCE))
 			.query(row -> {
 				var id = NodeId.sentence(row.getLong("id"));
 				nodes.put(id, new Node(id.toString(), Type.SENTENCE, row.getString("body"), row.getLong("id"),
-						row.getLong("text_id"), null));
+						row.getLong("text_id"), null, phrase.sentences().getOrDefault(row.getLong("id"), List.of())));
 			});
 		jdbc.sql("SELECT id, name FROM grammar_rule WHERE id = ANY(:ids::text[])")
 			.param("ids", array(ids, Type.RULE))
 			.query(row -> {
 				var id = NodeId.rule(row.getString("id"));
-				nodes.put(id, new Node(id.toString(), Type.RULE, row.getString("name"), null, null, id.key()));
+				nodes.put(id, new Node(id.toString(), Type.RULE, row.getString("name"), null, null, id.key(), List.of()));
 			});
 		return nodes;
 	}
 
-	/** Every link between two shown nodes, also when neither of them was opened. */
-	private List<Link> links(Collection<NodeId> shown) {
+	/** Every link between a shown sentence and a shown rule, also when neither of them was opened. */
+	private List<Link> ruleLinks(Collection<NodeId> shown) {
 		return jdbc.sql("""
 				SELECT sentence_id, rule_id FROM sentence_rule
 				WHERE sentence_id = ANY(:sentences::bigint[]) AND rule_id = ANY(:rules::text[]) AND NOT removed

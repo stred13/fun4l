@@ -5,7 +5,7 @@ import { SentenceText, spansOf } from '../SentenceText'
 import { ErrorMessage, formatDate, Loading, StatusNote, useTitle } from '../ui'
 import { EditText } from './EditText'
 import { GrammarPanel } from './GrammarPanel'
-import { WordPanel } from './WordPanel'
+import { PhrasePanel, WordPanel } from './WordPanel'
 
 export function TextPage({ id }: { id: string }) {
   useTitle('Text')
@@ -14,7 +14,7 @@ export function TextPage({ id }: { id: string }) {
   const deletion = useAction()
   const [editing, setEditing] = useState(false)
   const linkedSentence = Number(useLocation().params.get('sentence'))
-  const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string; word?: Word }>({})
+  const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string; words?: Word[]; phrase?: boolean }>({})
 
   if (!text) return <Loading error={error} />
 
@@ -32,7 +32,18 @@ export function TextPage({ id }: { id: string }) {
   const selectedId = selection.sentenceId ?? linkedSentence
   const selected = text.sentences.find((sentence) => sentence.id === selectedId) ?? text.sentences[0]
   // The words are new objects after an analysis, so find the selected one again by its place.
-  const word = selected?.words.find((w) => w.start === selection.word?.start && w.form === selection.word.form)
+  const words = (selected?.words ?? []).filter((w) =>
+    selection.words?.some((old) => old.start === w.start && old.form === w.form),
+  )
+  const [word] = words
+
+  function selectWord(sentence: Sentence, clicked: Word) {
+    if (sentence !== selected) return setSelection({ sentenceId: sentence.id, words: [clicked] })
+    const others = words.filter((w) => w !== clicked)
+    const removed = others.length < words.length
+    const next = removed ? (selection.phrase ? others : []) : selection.phrase ? [...words, clicked] : [clicked]
+    setSelection({ ...selection, sentenceId: sentence.id, words: next, phrase: selection.phrase && next.length > 0 })
+  }
 
   return (
     <>
@@ -76,15 +87,9 @@ export function TextPage({ id }: { id: string }) {
                     text={sentence.text}
                     highlights={sentence === selected ? highlightsIn(sentence, selection.ruleId) : []}
                     words={sentence.words}
-                    selectedWord={sentence === selected ? word : undefined}
+                    selectedWords={sentence === selected ? words : []}
                     tabStops={sentence === selected}
-                    onSelectWord={(w) =>
-                      setSelection({
-                        sentenceId: sentence.id,
-                        ruleId: sentence === selected ? selection.ruleId : undefined,
-                        word: w === word ? undefined : w,
-                      })
-                    }
+                    onSelectWord={(w) => selectWord(sentence, w)}
                   />
                 </p>
                 <button
@@ -98,8 +103,14 @@ export function TextPage({ id }: { id: string }) {
             ))}
           </ol>
           <aside className="panel" aria-label="Details">
-            {word ? (
-              <WordPanel key={word.start} word={word} />
+            {word && selection.phrase ? (
+              <PhrasePanel words={words} onCancel={() => setSelection({ ...selection, words: [], phrase: false })} />
+            ) : word ? (
+              <WordPanel
+                key={word.start}
+                word={word}
+                onMakePhrase={() => setSelection({ ...selection, phrase: true })}
+              />
             ) : (
               <p className="quiet small">Select a word in a sentence to see its details.</p>
             )}
@@ -108,7 +119,7 @@ export function TextPage({ id }: { id: string }) {
             sentence={selected}
             onChanged={reload}
               selectedRule={selection.ruleId}
-              onSelectRule={(ruleId) => setSelection({ sentenceId: selected.id, ruleId, word })}
+              onSelectRule={(ruleId) => setSelection({ ...selection, sentenceId: selected.id, ruleId })}
             />
           </aside>
         </div>

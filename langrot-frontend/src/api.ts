@@ -65,14 +65,17 @@ export type SearchResults = {
 
 export type GraphNode = {
   id: string
-  type: 'SENTENCE' | 'RULE'
+  type: 'SENTENCE' | 'RULE' | 'WORD'
   label: string
   sentenceId: number | null
   textId: number | null
   ruleId: string | null
+  /** The places of the searched word in a sentence. */
+  highlights: Span[]
 }
 
-export type Graph = { nodes: GraphNode[]; links: { sentence: string; rule: string }[]; hidden: number }
+/** The target of a link is a rule or a word in the sentence. */
+export type Graph = { nodes: GraphNode[]; links: { sentence: string; target: string }[]; hidden: number }
 
 /** Sends a request to the backend. An error has a message that can be shown to the learner. */
 export async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {

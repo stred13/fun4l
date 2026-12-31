@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type SavedWord, type WordSentence } from '../api'
 import { STATUS_LABELS, wordClass } from '../grammar-terms'
-import { Link, navigate, useLocation } from '../router'
+import { graphOf, Link, navigate, useLocation } from '../router'
 import { SentenceText } from '../SentenceText'
 import { ErrorMessage, Loading, pageFrom, Pager, useTitle } from '../ui'
 import { Meanings } from './Meanings'
@@ -31,6 +31,9 @@ export function WordPage({ id }: { id: string }) {
       <h1 lang="en">{word.lemma}</h1>
       <p>
         {wordClass(word.pos)} <span className="badge">{STATUS_LABELS[word.status]}</span>
+      </p>
+      <p>
+        <Link href={graphOf(word.lemma)}>Show in the graph</Link>
       </p>
       {editing ? (
         <EditMeanings

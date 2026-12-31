@@ -7,15 +7,15 @@ import { fakeBackend, open, rule, sentence, text } from './test-backend'
 // US-5. jsdom cannot draw, so a list of the nodes and links takes the place of the picture.
 vi.mock('./GraphCanvas', () => ({
   GraphCanvas: ({ graph }: { graph: Graph }) => (
-    <div data-testid="picture">{graph.links.map((l) => `${l.sentence} ${l.rule}`).join(', ')}</div>
+    <div data-testid="picture">{graph.links.map((l) => `${l.sentence} ${l.target}`).join(', ')}</div>
   ),
 }))
 
 const sentenceNode = (id: number, label: string) =>
-  ({ id: `sentence-${id}`, type: 'SENTENCE', label, sentenceId: id, textId: 10 + id, ruleId: null }) as const
+  ({ id: `sentence-${id}`, type: 'SENTENCE', label, sentenceId: id, textId: 10 + id, ruleId: null, highlights: [] }) as const
 const ruleNode = (id: string, label: string) =>
-  ({ id: `rule-${id}`, type: 'RULE', label, sentenceId: null, textId: null, ruleId: id }) as const
-const link = (id: number, ruleId: string) => ({ sentence: `sentence-${id}`, rule: `rule-${ruleId}` })
+  ({ id: `rule-${id}`, type: 'RULE', label, sentenceId: null, textId: null, ruleId: id, highlights: [] }) as const
+const link = (id: number, ruleId: string) => ({ sentence: `sentence-${id}`, target: `rule-${ruleId}` })
 
 const start = {
   nodes: [sentenceNode(1, 'It was built.'), ruleNode('passive', 'Passive'), ruleNode('past-simple', 'Past simple')],
@@ -70,5 +70,5 @@ test('a switch hides basic rules', async () => {
 
 test('says where to open the graph from', async () => {
   open('/graph')
-  await screen.findByText(/Open the graph from a sentence/)
+  await screen.findByText(/open the graph from a sentence/)
 })

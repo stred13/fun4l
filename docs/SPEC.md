@@ -10,6 +10,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - Add a text, see its grammar and vocabulary, correct the analysis
 - Rule pages, a small graph, vocabulary list, fast search
 - Import many texts at once from a CSV file
+- A graph of all sentences with a word, phrasal verb or collocation that I choose
 - Rule explanations in English and Vietnamese
 
 **Not in version 1. Do not build these:**
@@ -17,7 +18,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - Finnish and German (planned next, so store a language code on texts, rules and vocabulary)
 - Login, multiple users, cloud deployment, mobile app
 - Paid services or AI APIs
-- Flashcards, exercises, Anki export, multi-word chunks, dictionary import, PDF or web import
+- Flashcards, exercises, Anki export, finding collocations automatically, dictionary import, PDF or web import
 
 ## 2. Technology
 
@@ -136,6 +137,19 @@ As a learner, I want to import a CSV or text file, so that I can add many texts 
 - The result says how many texts were added, updated and skipped. A row with a problem is listed with its number and the reason, and does not stop the other rows.
 - If the analyzer is unavailable, the texts are still saved with status `PENDING`, and one button analyzes all waiting texts.
 
+### US-10 See a word or phrase in the graph
+
+As a learner, I want to choose a word, a phrasal verb or a collocation and see all my sentences with it as a graph, so that I learn how it is used.
+
+- On the graph page I can type a word or phrase, such as *went*, *give up* or *make a decision*.
+- In a text I can select one word, or several words that belong together, and open them in the graph. A phrasal verb that the app found and a saved word have a link to the graph too.
+- The graph shows the word or phrase linked to every sentence that has it, in any form and tense: *give up* finds *gave up*, *has given it up* and *giving up*.
+- The words of a phrase may be separated by up to 4 other words, and may change places: *make a decision* finds *the decision was made*. A preposition or particle must come after the word before it, so *give up* does not find *up to now he gave*.
+- *a*, *an* and *the* in a phrase are ignored.
+- The word is highlighted in the list of sentences, and looks different from sentences and rules in the picture.
+- Selecting a sentence adds its rules, and the limit of 50 nodes and the switch for basic rules work as in US-5.
+- If no sentence has the word or phrase, the page says so.
+
 ## 4. Data model
 
 | Table | Main columns |
@@ -149,7 +163,7 @@ As a learner, I want to import a CSV or text file, so that I can add many texts 
 
 - `sentence_rule` is unique on `sentence_id, rule_id`. If a rule matches twice in a sentence, store both places in `spans`.
 - Removing an automatic tag sets `removed = true` instead of deleting the row. That is how it stays removed after a new analysis.
-- The graph is built from `sentence_rule`. It needs no separate storage.
+- The graph is built from `sentence_rule` and `sentence_word`. It needs no separate storage.
 
 ## 5. Analyzer contract
 
@@ -305,7 +319,7 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `DELETE /api/sentences/{id}/rules/{ruleId}` | Remove a tag |
 | `GET /api/rules`, `GET /api/rules/{id}`, `PATCH /api/rules/{id}` | Catalog with example counts, rule page, edit explanations |
 | `GET /api/rules/{id}/sentences` | Paged examples |
-| `GET /api/graph?sentenceId=` or `?ruleId=`, with `&open=` for each opened node and `&hideBasic=` | Nodes, links and the number of hidden nodes |
+| `GET /api/graph?sentenceId=`, `?ruleId=` or `?words=`, with `&open=` for each opened node and `&hideBasic=` | Nodes, links and the number of hidden nodes |
 | `GET`, `POST /api/vocabulary`; `GET`, `PATCH`, `DELETE /api/vocabulary/{id}` | Vocabulary |
 | `GET /api/vocabulary/{id}/sentences` | Paged sentences with the word in any form |
 | `GET /api/search?q=&ruleId=&page=` | Grouped results |
@@ -317,7 +331,7 @@ Return errors as RFC 9457 problem details.
 1. **Texts:** list, "Add text" form and file import
 2. **Text:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog with example counts, and the rule page
-4. **Graph:** opened from a sentence or a rule
+4. **Graph:** opened from a sentence, a rule, or a word or phrase
 5. **Vocabulary:** list with a status filter, and the word page
 
 The search box is in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
@@ -334,3 +348,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 4 | Frontend: texts, corrections, rule pages, search (US-1 to US-4, US-7, US-8) | I can add a text, correct it and find it again in the browser |
 | 5 | Vocabulary and graph: US-5, US-6 | All acceptance criteria of US-1 to US-8 are met |
 | 6 | File import: US-9 | I can import a CSV file with hundreds of rows, and every row is added, updated, skipped or listed as a problem |
+| 7 | Word graph: US-10 | I can choose a word, phrasal verb or collocation and see every sentence with it, in any form |

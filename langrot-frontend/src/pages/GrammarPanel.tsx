@@ -1,11 +1,17 @@
 import { useState } from 'react'
-import { request, useAction, type Sentence } from '../api'
-import { Link } from '../router'
+import { request, useAction, type RuleTag, type Sentence } from '../api'
+import { graphOf, Link } from '../router'
 import { spansOf } from '../SentenceText'
 import { ErrorMessage } from '../ui'
 import { AddRule } from './AddRule'
 
 type Props = { sentence: Sentence; selectedRule?: string; onSelectRule: (ruleId?: string) => void; onChanged: () => void }
+
+/** The base forms of each match, for example "give up". */
+function phrasesOf(sentence: Sentence, rule: RuleTag) {
+  const lemmas = new Map(sentence.words.map((word) => [word.start, word.lemma]))
+  return [...new Set(rule.matches.map((match) => match.flatMap((span) => lemmas.get(span.start) ?? []).join(' ')))]
+}
 
 /** The rules of one sentence. */
 export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }: Props) {
@@ -59,6 +65,13 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }
                       <Link href={`/rules/${rule.ruleId}`}>Read about this rule</Link>
                     </p>
                   )}
+                  {selected &&
+                    rule.ruleId === 'phrasal-verb' &&
+                    phrasesOf(sentence, rule).map((phrase) => (
+                      <p key={phrase} className="small">
+                        <Link href={graphOf(phrase)}>Show “{phrase}” in the graph</Link>
+                      </p>
+                    ))}
                   {selected && (
                     <p className="small">
                       {words.length > 0 ? `Matching words: ${words.join(', ')}` : 'No words are marked for this rule.'}

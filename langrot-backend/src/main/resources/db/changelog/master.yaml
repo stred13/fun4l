@@ -15,3 +15,6 @@ databaseChangeLog:
   - include:
       file: 005-find-same-text.sql
       relativeToChangelogFile: true
+  - include:
+      file: 006-find-base-forms.sql
+      relativeToChangelogFile: true

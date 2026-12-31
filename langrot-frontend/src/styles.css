@@ -74,11 +74,14 @@ fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0.8rem 0 0
 legend { font-weight: 600; }
 .word-choice { display: inline-block; font-weight: 400; margin: 0.2rem 0.9rem 0 0; }
 .graph { height: min(70vh, 44rem); min-height: 22rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.word-form { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; margin-bottom: 1rem; }
+.word-form label { flex: 0 1 24rem; }
+.node.of-word::before { background: var(--ink); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .switch { display: inline-block; font-weight: 400; margin: 0.4rem 0; }
 .node-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
 .node { width: 100%; text-align: left; overflow-wrap: anywhere; padding: 0.25rem 0.6rem; }
 .node::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.5rem; background: var(--accent); border-radius: 2px; }
-.node.sentence::before { background: var(--mark); border: 2px solid var(--mark-line); border-radius: 50%; }
+.node.of-sentence::before { background: var(--mark); border: 2px solid var(--mark-line); border-radius: 50%; }
 .node[aria-pressed='true'] { font-weight: 650; border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
 .word { font: inherit; padding: 0; color: inherit; background: none; border: 0; border-radius: 3px; cursor: pointer; }
 .word:hover { text-decoration: underline dotted; text-underline-offset: 0.25em; }

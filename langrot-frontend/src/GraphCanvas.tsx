@@ -30,7 +30,7 @@ function styleFor(container: HTMLElement): StylesheetJson {
       },
     },
     {
-      // Rules are boxes with their name inside. Sentences are circles with the text below.
+      // Rules are boxes with their name inside. Sentences are circles with the text below. A word is a hexagon.
       selector: 'node[type = "RULE"]',
       style: {
         shape: 'round-rectangle',
@@ -58,8 +58,23 @@ function styleFor(container: HTMLElement): StylesheetJson {
         'text-background-padding': '2px',
       },
     },
+    {
+      selector: 'node[type = "WORD"]',
+      style: {
+        shape: 'hexagon',
+        width: 'label',
+        height: 'label',
+        padding: '20px',
+        'background-color': color('--ink'),
+        color: color('--surface'),
+        'font-size': 16,
+        'font-weight': 'bold',
+        'text-valign': 'center',
+      },
+    },
     { selector: 'edge', style: { width: 1.5, 'line-color': color('--quiet'), opacity: 0.6 } },
     { selector: 'node.selected', style: { 'border-width': 5, 'border-color': color('--ink') } },
+    { selector: 'node[type = "WORD"].selected', style: { 'border-color': color('--mark-line') } },
   ]
 }
 
@@ -92,7 +107,7 @@ export function GraphCanvas({ graph, selected, onSelect }: Props) {
     const core = cy.current!
     const nodes = graph.nodes.map((node) => ({ data: { id: node.id, type: node.type, label: shorten(node.label) } }))
     const links = graph.links.map((link) => ({
-      data: { id: `${link.sentence}>${link.rule}`, source: link.sentence, target: link.rule },
+      data: { id: `${link.sentence}>${link.target}`, source: link.sentence, target: link.target },
     }))
     const wanted = new Set([...nodes, ...links].map((element) => element.data.id))
     const first = core.elements().empty()
