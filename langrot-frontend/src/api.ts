@@ -36,6 +36,9 @@ export type TextDetail = TextSummary & { hasCorrections: boolean; sentences: Sen
 /** The analysis of a text that is not saved. */
 export type TextPreview = { sentences: Omit<Sentence, 'id'>[] }
 
+/** The text of a PDF file, which is not saved. */
+export type PdfText = { text: string; pages: number }
+
 export type ImportResult = {
   added: number
   updated: number

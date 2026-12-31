@@ -10,6 +10,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - Add a text, see its grammar and vocabulary, correct the analysis
 - Rule pages, a small graph, vocabulary list, fast search
 - Import many texts at once from a CSV file
+- Read the text of a PDF file
 - A graph of all sentences with a word, phrasal verb or collocation that I choose
 - Rule explanations in English and Vietnamese
 
@@ -18,7 +19,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - Finnish and German (planned next, so store a language code on texts, rules and vocabulary)
 - Login, multiple users, cloud deployment, mobile app
 - Paid services or AI APIs
-- Flashcards, exercises, Anki export, finding collocations automatically, dictionary import, PDF or web import
+- Flashcards, exercises, Anki export, finding collocations automatically, dictionary import, web import, reading Word files or scanned pages
 
 ## 2. Technology
 
@@ -26,6 +27,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 | --- | --- |
 | Backend | Java, stable Spring Boot, Gradle, Spring Data JPA, Liquibase |
 | Analysis service | Python 3.13, FastAPI, spaCy 3.8 with `en_core_web_sm`, pytest |
+| Reading PDF files | Apache PDFBox, in the backend |
 | Database and search | PostgreSQL with the `pg_trgm` and `unaccent` extensions |
 | Frontend | React with Vite and TypeScript, plain CSS, Cytoscape.js for the graph |
 | Running it | Docker Compose: `db`, `langrot-analyzer`, `langrot-backend`, `langrot-frontend` |
@@ -175,6 +177,18 @@ As a learner, I want more grammar rules, sorted into categories, so that I can f
 - The rule page shows the category of the rule.
 - The rules of a sentence are listed in the order of the catalog.
 - After new rules are added to the app, the texts from before wait for a new analysis. One button analyzes them all, and my corrections stay.
+
+### US-13 Read a PDF file
+
+As a learner, I want to choose a PDF file and get its text, so that I can learn from what I read without copying it by hand.
+
+- In the "Add text" form I can choose a PDF file of up to 20 MB. The app puts all of its text into the text field and says how many pages it read. If the field already has a text, the app asks before it replaces it.
+- Nothing is saved yet. I can correct the text or remove parts, then press "Analyze" or "Save".
+- Lines that belong together are joined, words that were split at the end of a line are put together, and page numbers are left out.
+- If the source field is empty, it gets the name of the file.
+- Text from a PDF can have up to 500,000 characters. If it has more than 10,000, "Save" splits it into several texts, at the end of a paragraph or sentence if possible. They are analyzed in the background, and their source says which part they are.
+- "Analyze" shows the first 10,000 characters of a longer text, and says so.
+- A file that is not a PDF, is damaged, has a password, or has only pictures (such as a scan) is refused with a clear message.
 
 ## 4. Data model
 
@@ -464,6 +478,8 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `PATCH /api/texts/{id}`, `DELETE /api/texts/{id}` | Edit, delete |
 | `POST /api/texts/{id}/analyze` | Analyze again |
 | `POST /api/texts/import` | Import a file (`file`, and `duplicates` = `SKIP`, `UPDATE` or `ADD`) |
+| `POST /api/texts/read-pdf` | Read the text of a PDF file (`file`) without saving it |
+| `POST /api/texts/parts` | Save a long text as several texts, and analyze them in the background |
 | `GET /api/texts/pending`, `POST /api/texts/pending/analyze` | Number of waiting texts, and analyze them in the background |
 | `POST /api/sentences/{id}/rules` | Add a manual tag |
 | `DELETE /api/sentences/{id}/rules/{ruleId}` | Remove a tag |
@@ -479,7 +495,7 @@ Return errors as RFC 9457 problem details.
 
 ## 9. Screens
 
-1. **Texts:** list, "Add text" form with a preview of the analysis, and file import
+1. **Texts:** list, "Add text" form with a PDF reader and a preview of the analysis, and file import
 2. **Text:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog by category with example counts, and the rule page
 4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
@@ -502,3 +518,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 7 | Word graph: US-10 | I can choose a word, phrasal verb or collocation and see every sentence with it, in any form |
 | 8 | Sentence overview: US-11 | I can choose the number of sentences and several rules, and see which sentences connect these rules |
 | 9 | More rules in categories: US-12 | Every rule of section 6 has passing test sentences, and the rules are grouped everywhere I choose one |
+| 10 | PDF reader: US-13 | I can choose a PDF, correct its text, and save it, also if it is longer than one text can be |

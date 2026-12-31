@@ -39,7 +39,7 @@ class ApiErrors extends ResponseEntityExceptionHandler {
 	@Override
 	protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException e,
 			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-		e.getBody().setDetail("The file is too large. The limit is 5 MB.");
+		e.getBody().setDetail("The file is too large. The limit is 20 MB.");
 		return super.handleMaxUploadSizeExceededException(e, headers, status, request);
 	}
 

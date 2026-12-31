@@ -27,9 +27,9 @@ import com.fun4l.langrot_backend.web.PageView;
 class TextController {
 
 	/** PostgreSQL cannot store the NUL character. */
-	private static final String NO_NUL = "[^\\x00]*";
+	static final String NO_NUL = "[^\\x00]*";
 
-	private static final String NO_NUL_MESSAGE = "must not contain a NUL character";
+	static final String NO_NUL_MESSAGE = "must not contain a NUL character";
 
 	private final TextService texts;
 

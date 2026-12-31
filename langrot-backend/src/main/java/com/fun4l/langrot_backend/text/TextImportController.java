@@ -11,12 +11,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.fun4l.langrot_backend.text.TextImportService.Duplicates;
 
 @RestController
 @RequestMapping("/api/texts")
 class TextImportController {
+
+	private static final long MAX_BYTES = 5L * 1024 * 1024;
 
 	private final TextImportService imports;
 
@@ -31,6 +34,9 @@ class TextImportController {
 	@PostMapping(path = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	TextImportService.Result importFile(@RequestParam MultipartFile file,
 			@RequestParam(defaultValue = "SKIP") Duplicates duplicates) throws IOException {
+		if (file.getSize() > MAX_BYTES) {
+			throw new ResponseStatusException(HttpStatus.CONTENT_TOO_LARGE, "The file is too large. The limit is 5 MB.");
+		}
 		var result = imports.importFile(file.getBytes(), duplicates);
 		pending.start();
 		return result;

@@ -1,9 +1,12 @@
 package com.fun4l.langrot_backend.text;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,6 +65,22 @@ public class TextService {
 	public TextViews.Detail create(String content, String note, String source) {
 		long id = texts.save(new Text(LANGUAGE, joinAccents(content), emptyToNull(note), emptyToNull(source))).getId();
 		return analyzeIfPossible(id);
+	}
+
+	/** Saves a long text as several texts without analyzing them. Returns how many. */
+	public int createParts(String content, String note, String source) {
+		List<String> parts = LongText.split(joinAccents(content), MAX_LENGTH);
+		var saved = new ArrayList<Text>();
+		// The newest text is the first in the list, so the first part is saved last.
+		for (int i = parts.size(); i > 0; i--) {
+			String part = parts.size() == 1 ? "" : "part " + i + " of " + parts.size();
+			String partSource = Stream.of(source == null ? "" : source.strip(), part)
+				.filter(text -> !text.isEmpty())
+				.collect(Collectors.joining(", "));
+			saved.add(new Text(LANGUAGE, parts.get(i - 1), emptyToNull(note), emptyToNull(partSource)));
+		}
+		texts.saveAll(saved);
+		return saved.size();
 	}
 
 	public PageView<TextViews.Summary> list(int page) {

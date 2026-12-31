@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { request, useAction, useLoad, type ImportResult, type Pending } from '../api'
+import { request, useAction, type ImportResult, type Pending } from '../api'
 import { ErrorMessage } from '../ui'
 
 const MAX_BYTES = 5 * 1024 * 1024
@@ -12,13 +12,14 @@ const DUPLICATES = [
 
 const count = (n: number) => `${n.toLocaleString('en')} ${n === 1 ? 'text' : 'texts'}`
 
+type Props = { pending?: Pending; reloadPending: () => void; onChanged: () => void }
+
 /** Imports a CSV file and shows how many texts still wait for their analysis. */
-export function ImportTexts({ onChanged }: { onChanged: () => void }) {
+export function ImportTexts({ pending, reloadPending, onChanged }: Props) {
   const [file, setFile] = useState<File>()
   const [duplicates, setDuplicates] = useState('SKIP')
   const [result, setResult] = useState<ImportResult>()
   const { busy, error, run, setError } = useAction()
-  const pending = useLoad<Pending>('/texts/pending')
 
   function start(event: FormEvent) {
     event.preventDefault()
@@ -31,7 +32,7 @@ export function ImportTexts({ onChanged }: { onChanged: () => void }) {
     void run(async () => {
       setResult(await request<ImportResult>('POST', '/texts/import', form))
       onChanged()
-      pending.reload()
+      reloadPending()
     })
   }
 
@@ -70,7 +71,7 @@ export function ImportTexts({ onChanged }: { onChanged: () => void }) {
         </form>
         <div role="status">{result && <Result result={result} />}</div>
       </details>
-      <WaitingTexts state={pending.data} reload={pending.reload} onChanged={onChanged} />
+      <WaitingTexts state={pending} reload={reloadPending} onChanged={onChanged} />
     </>
   )
 }
