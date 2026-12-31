@@ -7,7 +7,7 @@ import { GrammarPanel } from './GrammarPanel'
 
 export function TextPage({ id }: { id: string }) {
   useTitle('Text')
-  const { data: text, error, setData } = useLoad<TextDetail>(`/texts/${id}`)
+  const { data: text, error, setData, reload } = useLoad<TextDetail>(`/texts/${id}`)
   const analysis = useAction()
   const linkedSentence = Number(useLocation().params.get('sentence'))
   const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string }>({})
@@ -58,7 +58,9 @@ export function TextPage({ id }: { id: string }) {
           </ol>
           <aside className="panel" aria-label="Details">
             <GrammarPanel
-              sentence={selected}
+            key={selected.id}
+            sentence={selected}
+            onChanged={reload}
               selectedRule={selection.ruleId}
               onSelectRule={(ruleId) => setSelection({ sentenceId: selected.id, ruleId })}
             />

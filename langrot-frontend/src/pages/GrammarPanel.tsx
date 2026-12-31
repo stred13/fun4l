@@ -1,10 +1,23 @@
-import type { Sentence } from '../api'
+import { useState } from 'react'
+import { request, useAction, type Sentence } from '../api'
 import { spansOf } from '../SentenceText'
+import { ErrorMessage } from '../ui'
+import { AddRule } from './AddRule'
 
-type Props = { sentence: Sentence; selectedRule?: string; onSelectRule: (ruleId?: string) => void }
+type Props = { sentence: Sentence; selectedRule?: string; onSelectRule: (ruleId?: string) => void; onChanged: () => void }
 
 /** The rules of one sentence. */
-export function GrammarPanel({ sentence, selectedRule, onSelectRule }: Props) {
+export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }: Props) {
+  const [adding, setAdding] = useState(false)
+  const removal = useAction()
+
+  const remove = (ruleId: string) =>
+    removal.run(async () => {
+      await request('DELETE', `/sentences/${sentence.id}/rules/${ruleId}`)
+      if (ruleId === selectedRule) onSelectRule(undefined)
+      onChanged()
+    })
+
   return (
     <section aria-labelledby="grammar">
       <h2 id="grammar">Grammar in this sentence</h2>
@@ -27,6 +40,16 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule }: Props) {
                     <strong>{rule.name}</strong>
                     <span className="small">{rule.structure}</span>
                   </button>
+                  <p className="tag-row small">
+                    <span className="quiet">{rule.origin === 'AUTO' ? 'Found by the app' : 'Added by you'}</span>
+                    <button
+                      aria-label={`Remove ${rule.name}`}
+                      disabled={removal.busy}
+                      onClick={() => remove(rule.ruleId)}
+                    >
+                      Remove
+                    </button>
+                  </p>
                   {selected && (
                     <p className="small">
                       {words.length > 0 ? `Matching words: ${words.join(', ')}` : 'No words are marked for this rule.'}
@@ -37,6 +60,22 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule }: Props) {
             })}
           </ul>
         </>
+      )}
+      <ErrorMessage>{removal.error}</ErrorMessage>
+      {adding ? (
+        <AddRule
+          sentence={sentence}
+          onCancel={() => setAdding(false)}
+          onAdded={(ruleId) => {
+            setAdding(false)
+            onSelectRule(ruleId)
+            onChanged()
+          }}
+        />
+      ) : (
+        <div className="actions">
+          <button onClick={() => setAdding(true)}>Add a missing rule</button>
+        </div>
       )}
     </section>
   )

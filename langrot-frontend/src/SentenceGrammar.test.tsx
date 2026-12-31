@@ -25,8 +25,8 @@ const panel = () => within(screen.getByRole('complementary', { name: 'Details' }
 test('lists all rules and highlights words that are not next to each other', async () => {
   fakeBackend({ 'GET /texts/1': analyzed })
   open('/texts/1')
-  const pastPerfect = await screen.findByRole('button', { name: /Past perfect/ })
-  screen.getByRole('button', { name: /Third conditional/ })
+  const pastPerfect = await screen.findByRole('button', { name: /^Past perfect/ })
+  screen.getByRole('button', { name: /^Third conditional/ })
   expect(marked()).toEqual([])
 
   await userEvent.click(pastPerfect)
@@ -34,7 +34,7 @@ test('lists all rules and highlights words that are not next to each other', asy
   expect(pastPerfect.getAttribute('aria-pressed')).toBe('true')
   panel().getByText('Matching words: had, known')
 
-  await userEvent.click(screen.getByRole('button', { name: /Third conditional/ }))
+  await userEvent.click(screen.getByRole('button', { name: /^Third conditional/ }))
   expect(marked()).toEqual(['If', 'had', 'known', 'would', 'have', 'come'])
 })
 
@@ -51,7 +51,7 @@ test('works with the keyboard and opens the sentence of a link', async () => {
   await screen.findByText('No grammar rule was found in this sentence.')
   screen.getByRole('button', { name: /If I had/ }).focus()
   await userEvent.keyboard('{Enter}')
-  panel().getByRole('button', { name: /Past perfect/ }).focus()
+  panel().getByRole('button', { name: /^Past perfect/ }).focus()
   await userEvent.keyboard(' ')
   expect(marked()).toEqual(['had', 'known'])
 })

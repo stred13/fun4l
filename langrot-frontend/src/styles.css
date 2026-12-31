@@ -63,6 +63,11 @@ mark { color: inherit; background: var(--mark); border-bottom: 3px solid var(--m
 .rules { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 .choice { display: grid; overflow-wrap: anywhere; width: 100%; text-align: left; }
 .choice[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.tag-row { display: flex; justify-content: space-between; align-items: center; margin: 0.2rem 0 0; }
+.tag-row button { padding: 0.1rem 0.6rem; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0.8rem 0 0; padding: 0.4rem 0.7rem 0.6rem; }
+legend { font-weight: 600; }
+.word-choice { display: inline-block; font-weight: 400; margin: 0.2rem 0.9rem 0 0; }
 .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .plain-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.15rem; }
 .note { border-left: 3px solid var(--line); padding-left: 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }

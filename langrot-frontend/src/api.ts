@@ -18,6 +18,8 @@ export type Span = { start: number; end: number }
 
 export type Word = Span & { form: string; lemma: string; pos: string; features: string }
 
+export type RuleSummary = { id: string; name: string; structure: string; level: string; basic: boolean }
+
 /** A rule on a sentence. Each match lists the words to highlight together. */
 export type RuleTag = { ruleId: string; name: string; structure: string; origin: 'AUTO' | 'MANUAL'; matches: Span[][] }
 
