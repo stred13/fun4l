@@ -1,3 +1,26 @@
 spring:
   application:
     name: langrot-backend
+  datasource:
+    # The database in compose.yaml. It listens only on this computer.
+    url: jdbc:postgresql://127.0.0.1:5432/langrot
+    username: langrot
+    password: langrot
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 100
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+  liquibase:
+    change-log: classpath:db/changelog/master.yaml
+
+langrot:
+  analyzer:
+    url: http://127.0.0.1:8000
+    connect-timeout: 2s
+    read-timeout: 30s

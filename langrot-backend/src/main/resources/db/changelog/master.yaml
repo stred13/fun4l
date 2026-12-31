@@ -1,0 +1,5 @@
+# Add a new file for every change. Never edit a changeset that has already run.
+databaseChangeLog:
+  - include:
+      file: 001-texts.sql
+      relativeToChangelogFile: true

@@ -22,9 +22,9 @@ A personal web app for learning English grammar and vocabulary from my own sente
 
 | Part | Choice |
 | --- | --- |
-| Backend | Java 25, latest stable Spring Boot 4.x, Maven, Spring Data JPA, Flyway |
+| Backend | Java, stable Spring Boot, Gradle, Spring Data JPA, Liquibase |
 | Analysis service | Python 3.13, FastAPI, spaCy 3.8 with `en_core_web_sm`, pytest |
-| Database and search | PostgreSQL 17 with the `pg_trgm` and `unaccent` extensions |
+| Database and search | PostgreSQL with the `pg_trgm` and `unaccent` extensions |
 | Frontend | React with Vite and TypeScript, plain CSS, Cytoscape.js for the graph |
 | Running it | Docker Compose: `db`, `langrot-analyzer`, `langrot-backend`, `langrot-frontend` |
 

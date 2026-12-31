@@ -4,7 +4,7 @@ Personal web app for learning English grammar and vocabulary from my own sentenc
 
 ## Structure
 
-- `langrot-backend/`: Java, Spring Boot, Maven. Owns all data and logic.
+- `langrot-backend/`: Java, Spring Boot, Gradle. Owns all data and logic.
 - `langrot-analyzer/`: Python, FastAPI, spaCy. Stateless text analysis.
 - `langrot-frontend/`: React, Vite, TypeScript.
 - PostgreSQL stores the data and also does the search.
@@ -14,7 +14,7 @@ Personal web app for learning English grammar and vocabulary from my own sentenc
 Set the project up so that these work, and update this list if they change.
 
 - Everything: `docker compose up --build`
-- Backend tests: `cd langrot-backend && ./mvnw verify` (from milestone 2; until then this folder holds the old Gradle app)
+- Backend tests: `cd langrot-backend && ./gradlew build`
 - Analyzer tests: `docker compose run --build --rm langrot-analyzer-test`
 - Frontend checks: `cd langrot-frontend && npm run lint && npm test && npm run build`
 
@@ -31,5 +31,5 @@ Set the project up so that these work, and update this list if they change.
 - Text offsets are UTF-16 code units, relative to the sentence.
 - "Analyze again" must keep manual tags and keep removed tags removed.
 - Never make a grammar test pass by matching its exact sentence.
-- Database changes go in a new Flyway migration. Never edit one that has already run.
+- Database changes go in a new Liquibase changeset. Never edit one that has already run.
 - Backend integration tests use a real PostgreSQL (Testcontainers), because search depends on its extensions.

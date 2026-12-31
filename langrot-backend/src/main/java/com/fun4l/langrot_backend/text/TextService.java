@@ -1,0 +1,98 @@
+package com.fun4l.langrot_backend.text;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.fun4l.langrot_backend.analyzer.Analysis;
+import com.fun4l.langrot_backend.analyzer.AnalyzerClient;
+import com.fun4l.langrot_backend.analyzer.AnalyzerException;
+import com.fun4l.langrot_backend.web.PageView;
+
+/** The analyzer is always called outside a transaction, because it can be slow. */
+@Service
+public class TextService {
+
+	private static final Logger log = LoggerFactory.getLogger(TextService.class);
+
+	private static final String LANGUAGE = "en";
+
+	private static final int PAGE_SIZE = 20;
+
+	private static final Sort NEWEST_FIRST = Sort.by(Sort.Direction.DESC, "createdAt", "id");
+
+	private final TextRepository texts;
+
+	private final AnalyzerClient analyzer;
+
+	private final TransactionTemplate transaction;
+
+	TextService(TextRepository texts, AnalyzerClient analyzer, TransactionTemplate transaction) {
+		this.texts = texts;
+		this.analyzer = analyzer;
+		this.transaction = transaction;
+	}
+
+	/** Saves the text even if it cannot be analyzed now. The status shows what happened. */
+	public TextViews.Detail create(String content, String note, String source) {
+		long id = texts.save(new Text(LANGUAGE, content, emptyToNull(note), emptyToNull(source))).getId();
+		return analyzeIfPossible(id);
+	}
+
+	public PageView<TextViews.Summary> list(int page) {
+		return PageView.of(texts.findAll(PageRequest.of(page, PAGE_SIZE, NEWEST_FIRST)).map(TextViews.Summary::of));
+	}
+
+	public TextViews.Detail get(long id) {
+		return transaction.execute(tx -> TextViews.Detail.of(texts.findById(id).orElseThrow(() -> notFound(id))));
+	}
+
+	public TextViews.Detail analyzeAgain(long id) {
+		Text text = texts.findById(id).orElseThrow(() -> notFound(id));
+		Analysis analysis;
+		try {
+			analysis = analyzer.analyze(text.getLanguage(), text.getContent());
+		}
+		catch (AnalyzerException.Unavailable e) {
+			throw e;
+		}
+		catch (AnalyzerException e) {
+			transaction.executeWithoutResult(tx -> texts.findForUpdate(id).ifPresent(Text::analysisFailed));
+			throw e;
+		}
+		return transaction.execute(tx -> {
+			Text current = texts.findForUpdate(id).orElseThrow(() -> notFound(id));
+			if (!current.getContent().equals(text.getContent())) {
+				throw new ResponseStatusException(HttpStatus.CONFLICT,
+						"The text was changed during the analysis. Analyze it again.");
+			}
+			current.apply(analysis);
+			texts.flush();
+			return TextViews.Detail.of(current);
+		});
+	}
+
+	private TextViews.Detail analyzeIfPossible(long id) {
+		try {
+			return analyzeAgain(id);
+		}
+		catch (AnalyzerException e) {
+			log.warn("Text {} was saved without an analysis: {}", id, e.getMessage(), e.getCause());
+			return get(id);
+		}
+	}
+
+	private static String emptyToNull(String value) {
+		return value == null || value.isBlank() ? null : value;
+	}
+
+	private static ResponseStatusException notFound(long id) {
+		return new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no text with id " + id + ".");
+	}
+
+}
