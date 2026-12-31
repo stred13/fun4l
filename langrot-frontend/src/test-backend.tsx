@@ -18,11 +18,12 @@ export class Problem {
 /** Replaces the backend. The keys look like "GET /texts/1". Returns the list of calls. */
 export function fakeBackend(answers: Record<string, Answer>) {
   const calls: Call[] = []
+  answers = { 'GET /texts/pending': { pending: 0, running: false }, ...answers }
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
     const call = {
       method: init.method!,
       path: url.replace(/^\/api/, ''),
-      body: init.body ? JSON.parse(init.body as string) : undefined,
+      body: init.body instanceof FormData ? init.body : init.body ? JSON.parse(init.body as string) : undefined,
     }
     calls.push(call)
     const key = `${call.method} ${call.path}`

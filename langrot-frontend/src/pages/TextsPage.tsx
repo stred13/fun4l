@@ -2,16 +2,18 @@ import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type TextDetail, type TextSummary } from '../api'
 import { Link, navigate, useLocation } from '../router'
 import { ErrorMessage, formatDate, Loading, pageFrom, Pager, StatusNote, useTitle } from '../ui'
+import { ImportTexts } from './ImportTexts'
 import { problemWith, TextFields } from './TextFields'
 
 export function TextsPage() {
   useTitle('Texts')
   const page = pageFrom(useLocation().params)
-  const { data, error } = useLoad<Page<TextSummary>>(`/texts?page=${page}`)
+  const { data, error, reload } = useLoad<Page<TextSummary>>(`/texts?page=${page}`)
   return (
     <>
       <h1>Texts</h1>
       <AddText />
+      <ImportTexts onChanged={reload} />
       <section aria-labelledby="your-texts">
         <h2 id="your-texts">Your texts</h2>
         {!data && <Loading error={error} />}

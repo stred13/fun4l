@@ -33,6 +33,16 @@ export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag
 
 export type TextDetail = TextSummary & { hasCorrections: boolean; sentences: Sentence[] }
 
+export type ImportResult = {
+  added: number
+  updated: number
+  skipped: number
+  problems: { row: number; message: string }[]
+}
+
+/** Texts that are saved but not analyzed yet. */
+export type Pending = { pending: number; running: boolean }
+
 export type SavedWord = {
   id: number
   lemma: string
@@ -71,8 +81,9 @@ export async function request<T>(method: string, path: string, body?: unknown, s
     response = await fetch('/api' + path, {
       method,
       signal,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      // The browser sets the content type of a form with a file.
+      headers: body === undefined || body instanceof FormData ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined || body instanceof FormData ? body : JSON.stringify(body),
     })
   } catch (error) {
     if (signal?.aborted) throw error

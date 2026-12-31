@@ -9,6 +9,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - English texts only, one user, runs on my own computer
 - Add a text, see its grammar and vocabulary, correct the analysis
 - Rule pages, a small graph, vocabulary list, fast search
+- Import many texts at once from a CSV file
 - Rule explanations in English and Vietnamese
 
 **Not in version 1. Do not build these:**
@@ -121,6 +122,19 @@ As a learner, I want to manage my texts, so that my collection stays useful.
 - I can edit the note and source without a new analysis.
 - Editing the text itself warns that my corrections on it will be lost, then analyzes it again.
 - Deleting a text asks for confirmation, and removes its sentences and tags. Saved vocabulary stays.
+
+### US-9 Import texts from a file
+
+As a learner, I want to import a CSV or text file, so that I can add many texts at once.
+
+- I can choose a `.csv` or `.txt` file of up to 5 MB. Both have the CSV format with three columns: text, note, source. The note and source may be empty or missing.
+- A first row with the column names `text,note,source` is optional and is not imported.
+- A sentence with commas needs no quotes. A comma with a space after it belongs to the sentence, and so does the comma in 1,000. A comma without a space is between two columns. If a row then still has more than three columns, its last two commas are the ones between the columns.
+- Files from spreadsheet programs, with double quotes around text that has a comma, a quote or a line break, work too. If the column names are written with spaces (`text, note, source`), a comma with a space is between two columns. Files with semicolons or tabs between all three columns also work.
+- Before the import I choose what happens to a text that I already have: skip it (the default), update it, or add it again. An update replaces the note and source, but an empty cell keeps the saved value. It does not touch my corrections.
+- All rows are imported with one click, and analyzed in the background. I see how many are still waiting.
+- The result says how many texts were added, updated and skipped. A row with a problem is listed with its number and the reason, and does not stop the other rows.
+- If the analyzer is unavailable, the texts are still saved with status `PENDING`, and one button analyzes all waiting texts.
 
 ## 4. Data model
 
@@ -285,6 +299,8 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `GET /api/texts`, `GET /api/texts/{id}` | List, and read with sentences, words and tags |
 | `PATCH /api/texts/{id}`, `DELETE /api/texts/{id}` | Edit, delete |
 | `POST /api/texts/{id}/analyze` | Analyze again |
+| `POST /api/texts/import` | Import a file (`file`, and `duplicates` = `SKIP`, `UPDATE` or `ADD`) |
+| `GET /api/texts/pending`, `POST /api/texts/pending/analyze` | Number of waiting texts, and analyze them in the background |
 | `POST /api/sentences/{id}/rules` | Add a manual tag |
 | `DELETE /api/sentences/{id}/rules/{ruleId}` | Remove a tag |
 | `GET /api/rules`, `GET /api/rules/{id}`, `PATCH /api/rules/{id}` | Catalog with example counts, rule page, edit explanations |
@@ -298,7 +314,7 @@ Return errors as RFC 9457 problem details.
 
 ## 9. Screens
 
-1. **Texts:** list and "Add text" form
+1. **Texts:** list, "Add text" form and file import
 2. **Text:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog with example counts, and the rule page
 4. **Graph:** opened from a sentence or a rule
@@ -316,4 +332,5 @@ Finish one milestone, with its tests passing, before starting the next.
 | 2 | Backend core: US-1, US-2, US-3, US-8 | Integration tests on a real PostgreSQL pass, including "corrections survive a new analysis" |
 | 3 | Search API: US-7 | Every search example in US-7 is a passing test, and the time is measured with 100,000 generated sentences |
 | 4 | Frontend: texts, corrections, rule pages, search (US-1 to US-4, US-7, US-8) | I can add a text, correct it and find it again in the browser |
-| 5 | Vocabulary and graph: US-5, US-6 | All acceptance criteria in section 3 are met |
+| 5 | Vocabulary and graph: US-5, US-6 | All acceptance criteria of US-1 to US-8 are met |
+| 6 | File import: US-9 | I can import a CSV file with hundreds of rows, and every row is added, updated, skipped or listed as a problem |

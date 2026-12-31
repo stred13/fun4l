@@ -1,0 +1,87 @@
+import { screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { expect, test } from 'vitest'
+import { fakeBackend, open, page, Problem, text } from './test-backend'
+
+// US-9
+
+const file = new File(['It rains.,weather,film'], 'texts.csv', { type: 'text/csv' })
+const nothing = { added: 0, updated: 0, skipped: 0, problems: [] }
+
+async function importFile() {
+  await userEvent.click(screen.getByText('Import a file'))
+  await userEvent.upload(screen.getByLabelText('File'), file)
+  await userEvent.click(screen.getByRole('button', { name: 'Import all' }))
+}
+
+test('imports a file, shows the result and follows the analysis', async () => {
+  let imported = false
+  let polls = 0
+  const calls = fakeBackend({
+    'GET /texts?page=0': () => page(imported ? [text({ content: 'Imported text' })] : []),
+    'GET /texts/pending': () => (imported && polls++ === 0 ? { pending: 2, running: true } : { pending: 0, running: false }),
+    'POST /texts/import': () => {
+      imported = true
+      return { added: 2, updated: 1, skipped: 3, problems: [{ row: 5, message: 'The text is empty.' }] }
+    },
+  })
+  open('/')
+  await importFile()
+  await screen.findByText(/2 texts added, 1 updated, 3 skipped/)
+  screen.getByText('Row 5: The text is empty.')
+  await screen.findByRole('link', { name: 'Imported text' })
+  await screen.findByText(/Analyzing in the background: 2 texts left/)
+  await waitFor(() => expect(screen.queryByText(/Analyzing in the background/)).toBeNull(), { timeout: 3000 })
+
+  const form = calls.find((call) => call.method === 'POST')?.body as FormData
+  expect((form.get('file') as File).name).toBe('texts.csv')
+  expect(form.get('duplicates')).toBe('SKIP')
+})
+
+test('sends the choice for texts that I already have', async () => {
+  const calls = fakeBackend({ 'GET /texts?page=0': page([]), 'POST /texts/import': nothing })
+  open('/')
+  await userEvent.click(screen.getByText('Import a file'))
+  await userEvent.click(screen.getByLabelText(/^Update its note/))
+  await userEvent.upload(screen.getByLabelText('File'), file)
+  await userEvent.click(screen.getByRole('button', { name: 'Import all' }))
+  await screen.findByText(/Import finished/)
+  await userEvent.click(screen.getByLabelText(/^Add it again/))
+  await userEvent.click(screen.getByRole('button', { name: 'Import all' }))
+  await waitFor(() =>
+    expect(
+      calls.filter((call) => call.method === 'POST').map((call) => (call.body as FormData).get('duplicates')),
+    ).toEqual(['UPDATE', 'ADD']),
+  )
+})
+
+test('explains what is wrong with a file', async () => {
+  const calls = fakeBackend({
+    'GET /texts?page=0': page([]),
+    'POST /texts/import': new Problem(400, 'The file is not saved as UTF-8.'),
+  })
+  open('/')
+  await userEvent.click(screen.getByText('Import a file'))
+  await userEvent.click(screen.getByRole('button', { name: 'Import all' }))
+  expect((await screen.findByRole('alert')).textContent).toBe('Choose a file first.')
+  expect(calls.some((call) => call.method === 'POST')).toBe(false)
+  await userEvent.upload(screen.getByLabelText('File'), file)
+  await userEvent.click(screen.getByRole('button', { name: 'Import all' }))
+  await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('The file is not saved as UTF-8.'))
+})
+
+test('one button analyzes all waiting texts', async () => {
+  let started = false
+  fakeBackend({
+    'GET /texts?page=0': page([]),
+    'GET /texts/pending': () => ({ pending: started ? 0 : 4, running: false }),
+    'POST /texts/pending/analyze': () => {
+      started = true
+      return { pending: 4, running: true }
+    },
+  })
+  open('/')
+  await screen.findByText('4 texts not analyzed yet.')
+  await userEvent.click(screen.getByRole('button', { name: 'Analyze all' }))
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Analyze all' })).toBeNull())
+})

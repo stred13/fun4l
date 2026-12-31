@@ -1,5 +1,6 @@
 package com.fun4l.langrot_backend.text;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.persistence.LockModeType;
@@ -15,6 +16,11 @@ public interface TextRepository extends JpaRepository<Text, Long> {
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select t from Text t where t.id = :id")
 	Optional<Text> findForUpdate(long id);
+
+	@Query("select t.id from Text t where t.status = com.fun4l.langrot_backend.text.TextStatus.PENDING order by t.id")
+	List<Long> findPendingIds();
+
+	long countByStatus(TextStatus status);
 
 	/** The database also deletes the sentences, words and rules of the text. */
 	@Transactional

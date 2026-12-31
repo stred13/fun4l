@@ -27,7 +27,9 @@ public class TextService {
 
 	private static final Logger log = LoggerFactory.getLogger(TextService.class);
 
-	private static final String LANGUAGE = "en";
+	static final String LANGUAGE = "en";
+
+	static final int MAX_LENGTH = 10_000;
 
 	private static final int PAGE_SIZE = 20;
 
@@ -137,12 +139,12 @@ public class TextService {
 		return catalog;
 	}
 
-	private static String emptyToNull(String value) {
+	static String emptyToNull(String value) {
 		return value == null || value.isBlank() ? null : joinAccents(value);
 	}
 
 	/** Some keyboards type an accent as a separate character. Search needs one form of each letter. */
-	private static String joinAccents(String value) {
+	static String joinAccents(String value) {
 		return Normalizer.normalize(value, Normalizer.Form.NFC);
 	}
 

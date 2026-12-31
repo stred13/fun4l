@@ -38,7 +38,7 @@ class TextController {
 	}
 
 	record NewText(
-			@NotBlank(message = "must not be blank") @Size(max = 10_000, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
+			@NotBlank(message = "must not be blank") @Size(max = TextService.MAX_LENGTH, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String note,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source) {
 	}
@@ -61,7 +61,7 @@ class TextController {
 
 	/** Leave a field out to keep it. Send an empty note or source to clear it. */
 	record TextChanges(
-			@Pattern(regexp = "(?s).*\\S.*", message = "must not be blank") @Size(max = 10_000, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
+			@Pattern(regexp = "(?s).*\\S.*", message = "must not be blank") @Size(max = TextService.MAX_LENGTH, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String note,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source) {
 	}
