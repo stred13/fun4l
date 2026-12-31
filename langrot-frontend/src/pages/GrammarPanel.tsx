@@ -5,7 +5,14 @@ import { spansOf } from '../SentenceText'
 import { ErrorMessage } from '../ui'
 import { AddRule } from './AddRule'
 
-type Props = { sentence: Sentence; selectedRule?: string; onSelectRule: (ruleId?: string) => void; onChanged: () => void }
+type Props = {
+  sentence: Sentence
+  selectedRule?: string
+  onSelectRule: (ruleId?: string) => void
+  onChanged?: () => void
+  /** The sentence is not saved, so it cannot be corrected, and a link would lose the text in the form. */
+  preview?: boolean
+}
 
 /** The base forms of each match, for example "give up". */
 function phrasesOf(sentence: Sentence, rule: RuleTag) {
@@ -14,7 +21,7 @@ function phrasesOf(sentence: Sentence, rule: RuleTag) {
 }
 
 /** The rules of one sentence. */
-export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }: Props) {
+export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged, preview = false }: Props) {
   const [adding, setAdding] = useState(false)
   const removal = useAction()
 
@@ -22,7 +29,7 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }
     removal.run(async () => {
       await request('DELETE', `/sentences/${sentence.id}/rules/${ruleId}`)
       if (ruleId === selectedRule) onSelectRule(undefined)
-      onChanged()
+      onChanged?.()
     })
 
   return (
@@ -33,9 +40,11 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }
       ) : (
         <>
           <p className="quiet small">Select a rule to highlight its words.</p>
-          <p>
-            <Link href={`/graph?sentence=${sentence.id}`}>Show in the graph</Link>
-          </p>
+          {!preview && (
+            <p>
+              <Link href={`/graph?sentence=${sentence.id}`}>Show in the graph</Link>
+            </p>
+          )}
           <ul className="rules">
             {sentence.rules.map((rule) => {
               const selected = rule.ruleId === selectedRule
@@ -50,22 +59,25 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }
                     <strong>{rule.name}</strong>
                     <span className="small">{rule.structure}</span>
                   </button>
-                  <p className="tag-row small">
-                    <span className="quiet">{rule.origin === 'AUTO' ? 'Found by the app' : 'Added by you'}</span>
-                    <button
-                      aria-label={`Remove ${rule.name}`}
-                      disabled={removal.busy}
-                      onClick={() => remove(rule.ruleId)}
-                    >
-                      Remove
-                    </button>
-                  </p>
-                  {selected && (
+                  {!preview && (
+                    <p className="tag-row small">
+                      <span className="quiet">{rule.origin === 'AUTO' ? 'Found by the app' : 'Added by you'}</span>
+                      <button
+                        aria-label={`Remove ${rule.name}`}
+                        disabled={removal.busy}
+                        onClick={() => remove(rule.ruleId)}
+                      >
+                        Remove
+                      </button>
+                    </p>
+                  )}
+                  {selected && !preview && (
                     <p className="small">
                       <Link href={`/rules/${rule.ruleId}`}>Read about this rule</Link>
                     </p>
                   )}
                   {selected &&
+                    !preview &&
                     rule.ruleId === 'phrasal-verb' &&
                     phrasesOf(sentence, rule).map((phrase) => (
                       <p key={phrase} className="small">
@@ -84,14 +96,14 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }
         </>
       )}
       <ErrorMessage>{removal.error}</ErrorMessage>
-      {adding ? (
+      {preview ? null : adding ? (
         <AddRule
           sentence={sentence}
           onCancel={() => setAdding(false)}
           onAdded={(ruleId) => {
             setAdding(false)
             onSelectRule(ruleId)
-            onChanged()
+            onChanged?.()
           }}
         />
       ) : (

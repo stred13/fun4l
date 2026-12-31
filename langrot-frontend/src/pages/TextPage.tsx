@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { request, useAction, useLoad, type Sentence, type TextDetail, type Word } from '../api'
 import { Link, navigate, useLocation } from '../router'
-import { SentenceText, spansOf } from '../SentenceText'
+import { highlightsIn, SentenceText } from '../SentenceText'
 import { ErrorMessage, formatDate, Loading, StatusNote, useTitle } from '../ui'
 import { EditText } from './EditText'
 import { GrammarPanel } from './GrammarPanel'
@@ -115,9 +115,9 @@ export function TextPage({ id }: { id: string }) {
               <p className="quiet small">Select a word in a sentence to see its details.</p>
             )}
             <GrammarPanel
-            key={selected.id}
-            sentence={selected}
-            onChanged={reload}
+              key={selected.id}
+              sentence={selected}
+              onChanged={reload}
               selectedRule={selection.ruleId}
               onSelectRule={(ruleId) => setSelection({ ...selection, sentenceId: selected.id, ruleId })}
             />
@@ -133,9 +133,4 @@ export function TextPage({ id }: { id: string }) {
       )}
     </>
   )
-}
-
-function highlightsIn(sentence: Sentence, ruleId?: string) {
-  const rule = sentence.rules.find((r) => r.ruleId === ruleId)
-  return rule ? spansOf(rule) : []
 }

@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { request, useAction, useLoad, type Page, type TextDetail, type TextSummary } from '../api'
+import { request, useAction, useLoad, type Page, type TextDetail, type TextPreview, type TextSummary } from '../api'
 import { Link, navigate, useLocation } from '../router'
 import { ErrorMessage, formatDate, Loading, pageFrom, Pager, StatusNote, useTitle } from '../ui'
 import { ImportTexts } from './ImportTexts'
+import { PreviewSentences } from './PreviewSentences'
 import { problemWith, TextFields } from './TextFields'
 
 export function TextsPage() {
@@ -40,12 +41,27 @@ export function TextsPage() {
 
 function AddText() {
   const [values, setValues] = useState({ content: '', note: '', source: '' })
+  const [analyzed, setAnalyzed] = useState<{ content: string; preview: TextPreview }>()
+  const [action, setAction] = useState<'analyze' | 'save'>()
   const { busy, error, run, setError } = useAction()
+  // A result for an older version of the text would be misleading.
+  const preview = analyzed?.content === values.content ? analyzed.preview : undefined
+
+  function analyze() {
+    const { content } = values
+    const problem = problemWith(content)
+    if (problem) return setError(problem)
+    setAction('analyze')
+    void run(async () => {
+      setAnalyzed({ content, preview: await request<TextPreview>('POST', '/texts/preview', { content }) })
+    })
+  }
 
   function save(event: FormEvent) {
     event.preventDefault()
     const problem = problemWith(values.content)
     if (problem) return setError(problem)
+    setAction('save')
     void run(async () => {
       const text = await request<TextDetail>('POST', '/texts', values)
       navigate(`/texts/${text.id}`)
@@ -53,13 +69,22 @@ function AddText() {
   }
 
   return (
-    <form className="panel" onSubmit={save} aria-labelledby="add-text">
-      <h2 id="add-text">Add text</h2>
-      <TextFields values={values} onChange={setValues} />
-      <ErrorMessage>{error}</ErrorMessage>
-      <button className="primary" disabled={busy}>
-        {busy ? 'Saving…' : 'Save and analyze'}
-      </button>
-    </form>
+    <>
+      <form className="panel" onSubmit={save} aria-labelledby="add-text">
+        <h2 id="add-text">Add text</h2>
+        <TextFields values={values} onChange={setValues} />
+        <ErrorMessage>{error}</ErrorMessage>
+        <div className="actions">
+          <button type="button" onClick={analyze} disabled={busy}>
+            {busy && action === 'analyze' ? 'Analyzing…' : 'Analyze'}
+          </button>
+          <button className="primary" disabled={busy}>
+            {busy && action === 'save' ? 'Saving…' : 'Save'}
+          </button>
+        </div>
+        <p className="quiet small">“Analyze” only shows the grammar. “Save” analyzes the text and keeps it.</p>
+      </form>
+      {preview && <PreviewSentences key={analyzed?.content} preview={preview} />}
+    </>
   )
 }

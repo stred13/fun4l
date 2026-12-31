@@ -31,6 +31,24 @@ public final class TextViews {
 
 	}
 
+	/** The analysis of a text that is not saved, so its sentences have no ids. */
+	public record Preview(List<PreviewSentence> sentences) {
+
+		static Preview of(Text text) {
+			return new Preview(text.getSentences().stream().map(PreviewSentence::of).toList());
+		}
+
+	}
+
+	public record PreviewSentence(String text, List<WordView> words, List<RuleTag> rules) {
+
+		static PreviewSentence of(Sentence sentence) {
+			return new PreviewSentence(sentence.getBody(), sentence.getWords().stream().map(WordView::of).toList(),
+					sentence.getRules().stream().map(RuleTag::of).toList());
+		}
+
+	}
+
 	public record SentenceView(long id, String text, List<WordView> words, List<RuleTag> rules) {
 
 		static SentenceView of(Sentence sentence) {

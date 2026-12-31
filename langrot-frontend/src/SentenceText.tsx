@@ -1,10 +1,16 @@
 import type { ReactNode } from 'react'
-import type { RuleTag, Span, Word } from './api'
+import type { RuleTag, Sentence, Span, Word } from './api'
 
 /** The words of a rule in the order of the sentence, each one once. */
 export function spansOf(rule: Pick<RuleTag, 'matches'>): Span[] {
   const byStart = new Map(rule.matches.flat().map((span) => [span.start, span]))
   return [...byStart.values()].sort((a, b) => a.start - b.start)
+}
+
+/** The words to highlight for the selected rule of a sentence. */
+export function highlightsIn(sentence: Pick<Sentence, 'rules'>, ruleId?: string) {
+  const rule = sentence.rules.find((r) => r.ruleId === ruleId)
+  return rule ? spansOf(rule) : []
 }
 
 type Props = {

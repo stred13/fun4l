@@ -33,6 +33,9 @@ export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag
 
 export type TextDetail = TextSummary & { hasCorrections: boolean; sentences: Sentence[] }
 
+/** The analysis of a text that is not saved. */
+export type TextPreview = { sentences: Omit<Sentence, 'id'>[] }
+
 export type ImportResult = {
   added: number
   updated: number

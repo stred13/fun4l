@@ -49,6 +49,12 @@ class TextController {
 		return ResponseEntity.created(URI.create("/api/texts/" + text.id())).body(text);
 	}
 
+	/** The note and source are not needed here. */
+	@PostMapping("/preview")
+	TextViews.Preview preview(@Valid @RequestBody NewText request) {
+		return texts.preview(request.content());
+	}
+
 	@GetMapping
 	PageView<TextViews.Summary> list(@RequestParam(defaultValue = "0") @Min(0) int page) {
 		return texts.list(page);

@@ -55,9 +55,11 @@ CLAUDE.md
 As a learner, I want to paste a sentence or paragraph with my own note, so that I keep it with the reason I saved it.
 
 - The form has the text (required, up to 10,000 characters), a note and a source (both optional).
-- On save, the text is split into sentences, analyzed and shown.
+- "Analyze" and "Save" are two buttons.
+- "Analyze" shows the sentences with their rules and words below the form, but saves nothing. I can change the text and analyze it again. When the text changes, the old result disappears.
+- "Save" analyzes the text and saves it, also if I did not press "Analyze" before. Then the saved text is shown, split into sentences.
 - Blank text is rejected with a clear message.
-- If the analyzer is unavailable, the text is still saved with status `PENDING`, and I can press "Analyze again".
+- If the analyzer is unavailable, "Analyze" says so. "Save" still saves the text with status `PENDING`, and I can press "Analyze again".
 
 ### US-2 See the grammar in a sentence
 
@@ -310,6 +312,7 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | Method and path | Purpose |
 | --- | --- |
 | `POST /api/texts` | Create and analyze |
+| `POST /api/texts/preview` | Analyze a text without saving it |
 | `GET /api/texts`, `GET /api/texts/{id}` | List, and read with sentences, words and tags |
 | `PATCH /api/texts/{id}`, `DELETE /api/texts/{id}` | Edit, delete |
 | `POST /api/texts/{id}/analyze` | Analyze again |
@@ -328,7 +331,7 @@ Return errors as RFC 9457 problem details.
 
 ## 9. Screens
 
-1. **Texts:** list, "Add text" form and file import
+1. **Texts:** list, "Add text" form with a preview of the analysis, and file import
 2. **Text:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog with example counts, and the rule page
 4. **Graph:** opened from a sentence, a rule, or a word or phrase

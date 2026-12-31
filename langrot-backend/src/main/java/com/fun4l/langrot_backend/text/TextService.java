@@ -50,6 +50,14 @@ public class TextService {
 		this.transaction = transaction;
 	}
 
+	/** Shows what saving the text would find. Nothing is saved. */
+	public TextViews.Preview preview(String content) {
+		var text = new Text(LANGUAGE, joinAccents(content), null, null);
+		Analysis analysis = analyzer.analyze(text.getLanguage(), text.getContent());
+		text.apply(analysis, catalogFor(analysis));
+		return TextViews.Preview.of(text);
+	}
+
 	/** Saves the text even if it cannot be analyzed now. The status shows what happened. */
 	public TextViews.Detail create(String content, String note, String source) {
 		long id = texts.save(new Text(LANGUAGE, joinAccents(content), emptyToNull(note), emptyToNull(source))).getId();

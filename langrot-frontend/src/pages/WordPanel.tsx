@@ -10,21 +10,10 @@ export function WordPanel({ word, onMakePhrase }: { word: Word; onMakePhrase: ()
   const search = new URLSearchParams({ lemma: word.lemma, pos: word.pos })
   const { data, error, reload } = useLoad<Page<SavedWord>>(`/vocabulary?${search}`)
   const saved = data?.items[0]
-  const features = describeFeatures(word.features)
   return (
     <section aria-labelledby="word">
       <h2 id="word">Word</h2>
-      <dl>
-        <dt>Base form</dt>
-        <dd lang="en">{word.lemma}</dd>
-        <dt>Word class</dt>
-        <dd>{wordClass(word.pos)}</dd>
-        <dt>In this sentence</dt>
-        <dd>
-          <span lang="en">{word.form}</span>
-          {features && ` (${features})`}
-        </dd>
-      </dl>
+      <WordDetails word={word} />
       <p>
         <Link href={graphOf(word.lemma)}>Show this word in the graph</Link>
       </p>
@@ -41,6 +30,23 @@ export function WordPanel({ word, onMakePhrase }: { word: Word; onMakePhrase: ()
       )}
       {data && !saved && <SaveWord word={word} onSaved={reload} />}
     </section>
+  )
+}
+
+export function WordDetails({ word }: { word: Word }) {
+  const features = describeFeatures(word.features)
+  return (
+    <dl>
+      <dt>Base form</dt>
+      <dd lang="en">{word.lemma}</dd>
+      <dt>Word class</dt>
+      <dd>{wordClass(word.pos)}</dd>
+      <dt>In this sentence</dt>
+      <dd>
+        <span lang="en">{word.form}</span>
+        {features && ` (${features})`}
+      </dd>
+    </dl>
   )
 }
 

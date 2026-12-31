@@ -48,6 +48,39 @@ class AddTextTest extends IntegrationTest {
 	}
 
 	@Test
+	void analyzesATextWithoutSavingIt() throws Exception {
+		analyzer.returns(sentence("We went home.").word("went", "go", "VERB").rule("past-simple", "went"),
+				sentence("It rains."));
+		String[] parts = { "$.sentences[*].text", "$.sentences[*].words", "$.sentences[*].rules" };
+
+		var preview = send(post("/api/texts/preview"), Map.of("content", "We went home. It rains."))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.sentences[*].text").value(contains("We went home.", "It rains.")))
+			.andExpect(jsonPath("$.sentences[0].words[0].lemma").value("go"))
+			.andExpect(jsonPath("$.sentences[0].rules[*].ruleId").value(contains("past-simple")))
+			.andExpect(jsonPath("$.sentences[0].rules[0].matches[0][0].start").value(3));
+		assertThat(jdbc.queryForObject("SELECT count(*) FROM text", Long.class)).isZero();
+		assertThat(jdbc.queryForObject("SELECT count(*) FROM sentence", Long.class)).isZero();
+
+		var saved = getText(addText(Map.of("content", "We went home. It rains.")));
+		for (String part : parts) {
+			assertThat(this.<Object>read(preview, part)).isEqualTo(read(saved, part));
+		}
+	}
+
+	@Test
+	void aPreviewExplainsWhatIsWrong() throws Exception {
+		send(post("/api/texts/preview"), Map.of("content", " ")).andExpect(status().isBadRequest())
+			.andExpect(jsonPath("$.detail").value("content must not be blank"));
+		send(post("/api/texts/preview"), Map.of("content", "a".repeat(10_001))).andExpect(status().isBadRequest());
+		analyzer.fails(500);
+		send(post("/api/texts/preview"), Map.of("content", "Hi.")).andExpect(status().isBadGateway());
+		analyzer.stop();
+		send(post("/api/texts/preview"), Map.of("content", "Hi.")).andExpect(status().isServiceUnavailable());
+		assertThat(jdbc.queryForObject("SELECT count(*) FROM text", Long.class)).isZero();
+	}
+
+	@Test
 	void noteAndSourceAreOptional() throws Exception {
 		send(post("/api/texts"), Map.of("content", "Hi.", "note", " ")).andExpect(status().isCreated())
 			.andExpect(header().exists("Location"))
