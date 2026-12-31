@@ -32,4 +32,9 @@ public class GrammarRule {
 	/** Basic rules are so common that the graph can hide them. */
 	private boolean basic;
 
+	void explain(String english, String vietnamese) {
+		explanationEn = english;
+		explanationVi = vietnamese;
+	}
+
 }

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { RulePage } from './pages/RulePage'
+import { RulesPage } from './pages/RulesPage'
 import { TextPage } from './pages/TextPage'
 import { TextsPage } from './pages/TextsPage'
 import { Link, useLocation } from './router'
@@ -7,6 +9,7 @@ function screen(pathname: string): ReactNode {
   const [, section, id] = pathname.split('/')
   if (!section || (section === 'texts' && !id)) return <TextsPage />
   if (section === 'texts' && id) return <TextPage key={id} id={id} />
+  if (section === 'rules') return id ? <RulePage key={id} id={id} /> : <RulesPage />
   return (
     <>
       <h1>Page not found</h1>
@@ -32,7 +35,10 @@ export function App() {
         <Link className="brand" href="/texts">
           Grammar Graph
         </Link>
-        <nav aria-label="Main">{tab('texts', 'Texts')}</nav>
+        <nav aria-label="Main">
+          {tab('texts', 'Texts')}
+          {tab('rules', 'Rules')}
+        </nav>
       </header>
       <main id="main" tabIndex={-1}>
         {screen(pathname)}

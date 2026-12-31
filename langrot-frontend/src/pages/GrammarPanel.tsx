@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { request, useAction, type Sentence } from '../api'
+import { Link } from '../router'
 import { spansOf } from '../SentenceText'
 import { ErrorMessage } from '../ui'
 import { AddRule } from './AddRule'
@@ -50,6 +51,11 @@ export function GrammarPanel({ sentence, selectedRule, onSelectRule, onChanged }
                       Remove
                     </button>
                   </p>
+                  {selected && (
+                    <p className="small">
+                      <Link href={`/rules/${rule.ruleId}`}>Read about this rule</Link>
+                    </p>
+                  )}
                   {selected && (
                     <p className="small">
                       {words.length > 0 ? `Matching words: ${words.join(', ')}` : 'No words are marked for this rule.'}

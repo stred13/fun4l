@@ -46,6 +46,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
 .two-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+.actions .primary { margin-top: 0; }
 .cards, .sentences { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
 .cards > li, .sentences > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 1rem; overflow-wrap: anywhere; min-width: 0; }
 .sentences > li > p:first-child { font-size: 1.15rem; margin: 0; }
@@ -68,6 +69,14 @@ mark { color: inherit; background: var(--mark); border-bottom: 3px solid var(--m
 fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0.8rem 0 0; padding: 0.4rem 0.7rem 0.6rem; }
 legend { font-weight: 600; }
 .word-choice { display: inline-block; font-weight: 400; margin: 0.2rem 0.9rem 0 0; }
+.multiline { white-space: pre-wrap; }
+.panel .two-columns section { margin-top: 0; }
+.example { font-size: 1.15rem; }
+.table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.55rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child > * { border-bottom: 0; }
+th.number, td.number { text-align: right; font-variant-numeric: tabular-nums; }
 .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .plain-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.15rem; }
 .note { border-left: 3px solid var(--line); padding-left: 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
