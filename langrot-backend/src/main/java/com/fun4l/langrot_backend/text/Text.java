@@ -2,6 +2,7 @@ package com.fun4l.langrot_backend.text;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -57,13 +58,32 @@ public class Text {
 	}
 
 	void apply(Analysis analysis, Map<String, GrammarRule> catalog) {
-		sentences.clear();
+		var earlier = new ArrayList<>(sentences);
+		var current = new ArrayList<Sentence>();
 		for (Analysis.Sentence result : analysis.sentences()) {
-			var sentence = new Sentence(this, sentences.size(), result.text());
-			sentence.apply(result, catalog);
-			sentences.add(sentence);
+			Sentence sentence = takeSameSentence(earlier, result.text());
+			if (sentence == null) {
+				sentence = new Sentence(this, result.text());
+				sentences.add(sentence);
+			}
+			sentence.apply(result, current.size(), catalog);
+			current.add(sentence);
 		}
+		sentences.removeAll(earlier);
+		sentences.sort(Comparator.comparingInt(Sentence::getPosition));
 		status = TextStatus.ANALYZED;
+	}
+
+	/** The corrections belong to a sentence, so a sentence that is still there must keep its row. */
+	private static Sentence takeSameSentence(List<Sentence> earlier, String body) {
+		for (var sentences = earlier.iterator(); sentences.hasNext();) {
+			Sentence sentence = sentences.next();
+			if (sentence.getBody().equals(body)) {
+				sentences.remove();
+				return sentence;
+			}
+		}
+		return null;
 	}
 
 	/** A text that was analyzed before keeps its earlier result. */

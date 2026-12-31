@@ -51,4 +51,25 @@ public class SentenceRule {
 		this.origin = origin;
 	}
 
+	/** A new analysis must not change a correction. */
+	boolean isCorrection() {
+		return origin == Origin.MANUAL || removed;
+	}
+
+	void setSpans(List<List<Span>> spans) {
+		this.spans = spans;
+	}
+
+	void remove() {
+		removed = true;
+	}
+
+	void addBack(List<List<Span>> matches) {
+		removed = false;
+		origin = Origin.MANUAL;
+		if (!matches.isEmpty()) {
+			spans = matches;
+		}
+	}
+
 }

@@ -34,7 +34,7 @@ public final class TextViews {
 		static SentenceView of(Sentence sentence) {
 			return new SentenceView(sentence.getId(), sentence.getBody(),
 					sentence.getWords().stream().map(WordView::of).toList(),
-					sentence.getRules().stream().map(RuleTag::of).toList());
+					sentence.getRules().stream().filter(tag -> !tag.isRemoved()).map(RuleTag::of).toList());
 		}
 
 	}
