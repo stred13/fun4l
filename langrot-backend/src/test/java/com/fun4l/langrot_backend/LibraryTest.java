@@ -236,6 +236,18 @@ class LibraryTest extends IntegrationTest {
 		mvc.perform(get("/api/library/items?type=MOVIE")).andExpect(status().isBadRequest());
 	}
 
+	/** US-16 */
+	@Test
+	void savesAnItemIntoACollection() throws Exception {
+		tatoebaHas("", "1|The train was sold.");
+		load("tatoeba");
+		int trains = read(send(post("/api/collections"), Map.of("name", "Trains")), "$.id");
+		int itemId = read(mvc.perform(get("/api/library/items")), "$.items[0].id");
+		int textId = read(mvc.perform(post("/api/library/items/{id}/save?collectionId={c}", itemId, trains)), "$.textId");
+		getText(textId).andExpect(jsonPath("$.collection.name").value("Trains"));
+		mvc.perform(delete("/api/collections/{id}", trains)).andExpect(status().isNoContent());
+	}
+
 	@Test
 	void showsTwentyItemsPerPage() throws Exception {
 		var rows = new String[45];

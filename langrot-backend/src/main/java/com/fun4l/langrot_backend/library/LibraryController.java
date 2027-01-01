@@ -52,8 +52,8 @@ class LibraryController {
 	}
 
 	@PostMapping("/items/{id}/save")
-	Saved save(@PathVariable long id) {
-		return new Saved(library.saveToTexts(id));
+	Saved save(@PathVariable long id, @RequestParam(required = false) Long collectionId) {
+		return new Saved(library.saveToTexts(id, collectionId));
 	}
 
 }

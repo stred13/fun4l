@@ -33,11 +33,12 @@ class TextImportController {
 	/** Saves the rows at once and analyzes them in the background. */
 	@PostMapping(path = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	TextImportService.Result importFile(@RequestParam MultipartFile file,
-			@RequestParam(defaultValue = "SKIP") Duplicates duplicates) throws IOException {
+			@RequestParam(defaultValue = "SKIP") Duplicates duplicates,
+			@RequestParam(required = false) Long collectionId) throws IOException {
 		if (file.getSize() > MAX_BYTES) {
 			throw new ResponseStatusException(HttpStatus.CONTENT_TOO_LARGE, "The file is too large. The limit is 5 MB.");
 		}
-		var result = imports.importFile(file.getBytes(), duplicates);
+		var result = imports.importFile(file.getBytes(), duplicates, collectionId);
 		pending.start();
 		return result;
 	}

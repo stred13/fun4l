@@ -15,6 +15,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - Rule explanations in English and Vietnamese
 - A library of English sentences and conversations from open sources, sorted by topic
 - A dataset of phrasal verbs and collocations, which are found in my texts
+- Collections of texts
 
 **Not in version 1. Do not build these:**
 
@@ -220,11 +221,24 @@ As a learner, I want the app to know phrasal verbs and collocations and to find 
 - The phrases page lists all phrases, 20 per page, with a search and filters for the kind and for my own ones. The page of a phrase lists my sentences that have it.
 - The app suggests new collocations: a verb or adjective with a noun that stand together in at least 3 of my sentences, and much more often than by chance. I see examples, and can add a suggestion with a definition or ignore it. Suggestions are only guesses, so they are kept apart from the phrases.
 
+### US-16 Sort texts into collections
+
+As a learner, I want to put my texts into collections, so that texts about the same thing stay together.
+
+- Every text is in exactly one collection. There is always a default collection, and the texts from before are in it.
+- The front page shows all collections with their number of texts, the default one first. I can create as many as I like. Two collections cannot have the same name.
+- A collection shows its texts, 20 per page. Texts that I add, read from a PDF or import there go into this collection. An imported text that I already have in any collection counts as a duplicate and stays where it is.
+- When I save an item from the library, it goes into the default collection, or into another one that I choose.
+- I can move a text to another collection when I edit it. Its analysis and my corrections stay.
+- I can rename every collection, and delete every one except the default. If it has texts, the app asks each time: keep them in the default collection, or delete them too, after another confirmation.
+- Search, rules, phrases, vocabulary and the graph use the texts of all collections.
+
 ## 4. Data model
 
 | Table | Main columns |
 | --- | --- |
-| `text` | `id`, `language`, `content`, `note`, `source`, `status` (`PENDING`, `ANALYZED`, `FAILED`), `created_at` |
+| `text` | `id`, `language`, `content`, `note`, `source`, `status` (`PENDING`, `ANALYZED`, `FAILED`), `created_at`, `collection_id` |
+| `collection` | `id`, `name` (unique, without regard to upper and lower case), `is_default` (true for exactly one) |
 | `sentence` | `id`, `text_id`, `position`, `body`, `lemmas`, `note` (copied from the text for search), `tsv` |
 | `sentence_word` | `id`, `sentence_id`, `start_offset`, `end_offset`, `form`, `lemma`, `pos`, `features` |
 | `grammar_rule` | `id` (slug such as `past-perfect`), `language`, `name`, `structure`, `explanation_en`, `explanation_vi`, `level`, `basic`, `category`, `subcategory` (optional), `position` (order in the catalog) |
@@ -510,9 +524,11 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 
 | Method and path | Purpose |
 | --- | --- |
-| `POST /api/texts` | Create and analyze |
+| `GET`, `POST /api/collections`; `GET`, `PATCH /api/collections/{id}` | Collections, create, rename |
+| `DELETE /api/collections/{id}?texts=` | Delete a collection, and `MOVE` or `DELETE` its texts |
+| `POST /api/texts` | Create and analyze. Every request that saves texts takes an optional `collectionId` |
 | `POST /api/texts/preview` | Analyze a text without saving it |
-| `GET /api/texts`, `GET /api/texts/{id}` | List, and read with sentences, words and tags |
+| `GET /api/texts?collectionId=&page=`, `GET /api/texts/{id}` | List, and read with sentences, words and tags |
 | `PATCH /api/texts/{id}`, `DELETE /api/texts/{id}` | Edit, delete |
 | `POST /api/texts/{id}/analyze` | Analyze again |
 | `POST /api/texts/import` | Import a file (`file`, and `duplicates` = `SKIP`, `UPDATE` or `ADD`) |
@@ -541,7 +557,7 @@ Return errors as RFC 9457 problem details.
 
 ## 9. Screens
 
-1. **Texts:** list, "Add text" form with a PDF reader and a preview of the analysis, and file import
+1. **Collections:** the front page with all collections; and the page of one, with its texts, "Add text" form with a PDF reader and a preview of the analysis, and file import
 2. **Text:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog by category with example counts, and the rule page
 4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
@@ -569,3 +585,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 10 | PDF reader: US-13 | I can choose a PDF, correct its text, and save it, also if it is longer than one text can be |
 | 11 | Library: US-14 | I can download both sources, find a conversation about travel, and save it to my texts |
 | 12 | Phrases: US-15 | I can see the phrasal verbs and collocations in a text with their meanings, and add my own |
+| 13 | Collections: US-16 | I can sort my texts into collections from the front page |

@@ -44,15 +44,18 @@ public class Text {
 
 	private Instant createdAt;
 
+	private Long collectionId;
+
 	@OneToMany(mappedBy = "text", cascade = CascadeType.ALL, orphanRemoval = true)
 	@OrderBy("position")
 	private List<Sentence> sentences = new ArrayList<>();
 
-	public Text(String language, String content, String note, String source) {
+	public Text(String language, String content, String note, String source, Long collectionId) {
 		this.language = language;
 		this.content = content;
 		this.note = note;
 		this.source = source;
+		this.collectionId = collectionId;
 		this.status = TextStatus.PENDING;
 		this.createdAt = Instant.now();
 	}
@@ -64,6 +67,10 @@ public class Text {
 
 	void setSource(String source) {
 		this.source = source;
+	}
+
+	void setCollectionId(Long collectionId) {
+		this.collectionId = collectionId;
 	}
 
 	/** The old sentences no longer fit, so they go, together with their corrections. */

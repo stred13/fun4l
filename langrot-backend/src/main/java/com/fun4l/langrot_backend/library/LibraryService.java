@@ -229,14 +229,14 @@ class LibraryService {
 	}
 
 	/** Returns the id of the learner's text. Saving twice gives the same text, also after a double click. */
-	long saveToTexts(long itemId) {
+	long saveToTexts(long itemId, Long collectionId) {
 		// Not the lock of the downloads, because the analysis of a text can take a while.
 		synchronized (saving) {
-			return save(itemId);
+			return save(itemId, collectionId);
 		}
 	}
 
-	private long save(long itemId) {
+	private long save(long itemId, Long collectionId) {
 		Row item = jdbc.sql("SELECT id, type, topic, content, source, external_id, text_id FROM library_item WHERE id = :id")
 			.param("id", itemId)
 			.query(Row.class)
@@ -248,7 +248,7 @@ class LibraryService {
 		}
 		LibrarySource source = sources.get(item.source());
 		String credit = source.name() + " " + item.externalId() + ", " + source.licence();
-		long textId = texts.create(item.content(), null, credit).id();
+		long textId = texts.create(item.content(), null, credit, collectionId).id();
 		jdbc.sql("UPDATE library_item SET text_id = (SELECT id FROM text WHERE id = :textId) WHERE id = :id")
 			.param("textId", textId)
 			.param("id", itemId)

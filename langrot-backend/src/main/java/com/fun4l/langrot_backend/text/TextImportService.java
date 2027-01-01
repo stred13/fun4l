@@ -13,6 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.fun4l.langrot_backend.collection.CollectionService;
+
 /** Saves the texts of a file. They are analyzed later, because that takes longer than a request may. */
 @Service
 public class TextImportService {
@@ -23,9 +25,12 @@ public class TextImportService {
 
 	private final JdbcClient jdbc;
 
-	TextImportService(TextRepository texts, JdbcClient jdbc) {
+	private final CollectionService collections;
+
+	TextImportService(TextRepository texts, JdbcClient jdbc, CollectionService collections) {
 		this.texts = texts;
 		this.jdbc = jdbc;
+		this.collections = collections;
 	}
 
 	/** What to do with a text that is already saved. */
@@ -41,8 +46,10 @@ public class TextImportService {
 	public record Problem(int row, String message) {
 	}
 
+	/** New texts go into the collection, or into the default one if it is null. Texts that I already have stay where they are. */
 	@Transactional
-	public Result importFile(byte[] file, Duplicates duplicates) {
+	public Result importFile(byte[] file, Duplicates duplicates, Long collectionId) {
+		long collection = collections.idOrDefault(collectionId);
 		List<CsvFile.Row> rows = CsvFile.read(file);
 		if (!rows.isEmpty() && isHeader(rows.getFirst())) {
 			rows = rows.subList(1, rows.size());
@@ -68,7 +75,7 @@ public class TextImportService {
 			String source = TextService.emptyToNull(row.cell(2).strip());
 			List<Text> same = saved.getOrDefault(hash(content), List.of());
 			if (same.isEmpty()) {
-				var text = new Text(TextService.LANGUAGE, content, note, source);
+				var text = new Text(TextService.LANGUAGE, content, note, source, collection);
 				added.add(text);
 				if (duplicates != Duplicates.ADD) {
 					saved.put(hash(content), List.of(text));

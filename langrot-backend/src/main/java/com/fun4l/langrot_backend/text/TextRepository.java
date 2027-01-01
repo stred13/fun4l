@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
@@ -16,6 +18,8 @@ public interface TextRepository extends JpaRepository<Text, Long> {
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select t from Text t where t.id = :id")
 	Optional<Text> findForUpdate(long id);
+
+	Page<Text> findByCollectionId(long collectionId, Pageable page);
 
 	@Query("select t.id from Text t where t.status = com.fun4l.langrot_backend.text.TextStatus.PENDING order by t.id")
 	List<Long> findPendingIds();

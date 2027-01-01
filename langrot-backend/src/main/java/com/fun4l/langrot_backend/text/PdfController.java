@@ -41,7 +41,8 @@ class PdfController {
 	record LongTextRequest(
 			@NotBlank(message = "must not be blank") @Size(max = PdfReader.MAX_LENGTH, message = "must have at most 500,000 characters") @Pattern(regexp = TextController.NO_NUL, message = TextController.NO_NUL_MESSAGE) String content,
 			@Pattern(regexp = TextController.NO_NUL, message = TextController.NO_NUL_MESSAGE) String note,
-			@Pattern(regexp = TextController.NO_NUL, message = TextController.NO_NUL_MESSAGE) String source) {
+			@Pattern(regexp = TextController.NO_NUL, message = TextController.NO_NUL_MESSAGE) String source,
+			Long collectionId) {
 	}
 
 	record Saved(int parts) {
@@ -50,7 +51,7 @@ class PdfController {
 	@PostMapping("/parts")
 	@ResponseStatus(HttpStatus.CREATED)
 	Saved saveParts(@Valid @RequestBody LongTextRequest request) {
-		int parts = texts.createParts(request.content(), request.note(), request.source());
+		int parts = texts.createParts(request.content(), request.note(), request.source(), request.collectionId());
 		pending.start();
 		return new Saved(parts);
 	}

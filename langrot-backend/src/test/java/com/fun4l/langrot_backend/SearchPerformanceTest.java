@@ -26,7 +26,7 @@ class SearchPerformanceTest extends IntegrationTest {
 			FROM (SELECT n, (SELECT string_agg(substr('bcdfghklmnprstvw', 1 + (random() * 15)::int, 1) || substr('aeiou', 1 + (random() * 4)::int, 1), '')
 			      FROM generate_series(1, 2 + n % 3)) AS w FROM generate_series(1, 20000) n) r LEFT JOIN common c USING (n);
 			CREATE UNIQUE INDEX ON word (n);
-			INSERT INTO text SELECT g, 'en', 'x', CASE WHEN g % 10 = 0 THEN 'câu điều kiện' END, NULL, 'ANALYZED', now() - g * interval '1 minute' FROM generate_series(1000001, 1020000) g;
+			INSERT INTO text SELECT g, 'en', 'x', CASE WHEN g % 10 = 0 THEN 'câu điều kiện' END, NULL, 'ANALYZED', now() - g * interval '1 minute', (SELECT id FROM collection WHERE is_default) FROM generate_series(1000001, 1020000) g;
 			CREATE TEMP TABLE pick AS
 			SELECT s, p, w.form, w.lemma FROM (SELECT s, p, floor(power(20000, random()))::int AS n
 			  FROM generate_series(1000001, 1100000) s, generate_series(1, 12) p) x JOIN word w USING (n);

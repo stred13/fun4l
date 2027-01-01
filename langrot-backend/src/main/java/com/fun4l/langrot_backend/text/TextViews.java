@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
 
+import com.fun4l.langrot_backend.collection.CollectionService;
 import com.fun4l.langrot_backend.phrase.PhraseFinder;
 
 /** What the API returns about texts. */
@@ -24,14 +25,18 @@ public final class TextViews {
 
 	/** If the text has corrections, editing its content loses them, so the learner should be warned first. */
 	public record Detail(long id, String language, String content, String note, String source, TextStatus status,
-			Instant createdAt, boolean hasCorrections, List<SentenceView> sentences) {
+			Instant createdAt, boolean hasCorrections, CollectionName collection, List<SentenceView> sentences) {
 
-		static Detail of(Text text, PhraseFinder phrases) {
+		static Detail of(Text text, CollectionService.Collection collection, PhraseFinder phrases) {
 			return new Detail(text.getId(), text.getLanguage(), text.getContent(), text.getNote(), text.getSource(),
 					text.getStatus(), text.getCreatedAt(), text.hasCorrections(),
+					new CollectionName(collection.id(), collection.name()),
 					text.getSentences().stream().map(sentence -> SentenceView.of(sentence, phrases)).toList());
 		}
 
+	}
+
+	public record CollectionName(long id, String name) {
 	}
 
 	/** The analysis of a text that is not saved, so its sentences have no ids. */

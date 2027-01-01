@@ -40,24 +40,25 @@ class TextController {
 	record NewText(
 			@NotBlank(message = "must not be blank") @Size(max = TextService.MAX_LENGTH, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String note,
-			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source) {
+			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source, Long collectionId) {
 	}
 
 	@PostMapping
 	ResponseEntity<TextViews.Detail> create(@Valid @RequestBody NewText request) {
-		var text = texts.create(request.content(), request.note(), request.source());
+		var text = texts.create(request.content(), request.note(), request.source(), request.collectionId());
 		return ResponseEntity.created(URI.create("/api/texts/" + text.id())).body(text);
 	}
 
-	/** The note and source are not needed here. */
+	/** Only the content is needed here. */
 	@PostMapping("/preview")
 	TextViews.Preview preview(@Valid @RequestBody NewText request) {
 		return texts.preview(request.content());
 	}
 
 	@GetMapping
-	PageView<TextViews.Summary> list(@RequestParam(defaultValue = "0") @Min(0) int page) {
-		return texts.list(page);
+	PageView<TextViews.Summary> list(@RequestParam(required = false) Long collectionId,
+			@RequestParam(defaultValue = "0") @Min(0) int page) {
+		return texts.list(collectionId, page);
 	}
 
 	@GetMapping("/{id}")
@@ -69,12 +70,12 @@ class TextController {
 	record TextChanges(
 			@Pattern(regexp = "(?s).*\\S.*", message = "must not be blank") @Size(max = TextService.MAX_LENGTH, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String note,
-			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source) {
+			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source, Long collectionId) {
 	}
 
 	@PatchMapping("/{id}")
 	TextViews.Detail edit(@PathVariable long id, @Valid @RequestBody TextChanges changes) {
-		return texts.edit(id, changes.content(), changes.note(), changes.source());
+		return texts.edit(id, changes.content(), changes.note(), changes.source(), changes.collectionId());
 	}
 
 	@DeleteMapping("/{id}")

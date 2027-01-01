@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.fun4l.langrot_backend.analyzer.Analysis;
 import com.fun4l.langrot_backend.analyzer.AnalyzerClient;
 import com.fun4l.langrot_backend.analyzer.AnalyzerException;
+import com.fun4l.langrot_backend.collection.CollectionService;
 import com.fun4l.langrot_backend.phrase.PhraseFinder;
 import com.fun4l.langrot_backend.rule.GrammarRule;
 import com.fun4l.langrot_backend.rule.GrammarRuleRepository;
@@ -47,33 +48,44 @@ public class TextService {
 
 	private final PhraseFinder phrases;
 
+	private final CollectionService collections;
+
 	private final TransactionTemplate transaction;
 
 	TextService(TextRepository texts, GrammarRuleRepository rules, AnalyzerClient analyzer, PhraseFinder phrases,
-			TransactionTemplate transaction) {
+			CollectionService collections, TransactionTemplate transaction) {
 		this.texts = texts;
 		this.rules = rules;
 		this.analyzer = analyzer;
 		this.phrases = phrases;
+		this.collections = collections;
 		this.transaction = transaction;
 	}
 
 	/** Shows what saving the text would find. Nothing is saved. */
 	public TextViews.Preview preview(String content) {
-		var text = new Text(LANGUAGE, joinAccents(content), null, null);
+		var text = new Text(LANGUAGE, joinAccents(content), null, null, null);
 		Analysis analysis = analyzer.analyze(text.getLanguage(), text.getContent());
 		text.apply(analysis, catalogFor(analysis));
 		return TextViews.Preview.of(text, phrases);
 	}
 
-	/** Saves the text even if it cannot be analyzed now. The status shows what happened. */
-	public TextViews.Detail create(String content, String note, String source) {
-		long id = texts.save(new Text(LANGUAGE, joinAccents(content), emptyToNull(note), emptyToNull(source))).getId();
+	/**
+	 * Saves the text even if it cannot be analyzed now. The status shows what happened.
+	 *
+	 * @param collectionId null for the default collection
+	 */
+	public TextViews.Detail create(String content, String note, String source, Long collectionId) {
+		long id = texts
+			.save(new Text(LANGUAGE, joinAccents(content), emptyToNull(note), emptyToNull(source),
+					collections.idOrDefault(collectionId)))
+			.getId();
 		return analyzeIfPossible(id);
 	}
 
 	/** Saves a long text as several texts without analyzing them. Returns how many. */
-	public int createParts(String content, String note, String source) {
+	public int createParts(String content, String note, String source, Long collectionId) {
+		long collection = collections.idOrDefault(collectionId);
 		List<String> parts = LongText.split(joinAccents(content), MAX_LENGTH);
 		var saved = new ArrayList<Text>();
 		// The newest text is the first in the list, so the first part is saved last.
@@ -82,18 +94,25 @@ public class TextService {
 			String partSource = Stream.of(source == null ? "" : source.strip(), part)
 				.filter(text -> !text.isEmpty())
 				.collect(Collectors.joining(", "));
-			saved.add(new Text(LANGUAGE, parts.get(i - 1), emptyToNull(note), emptyToNull(partSource)));
+			saved.add(new Text(LANGUAGE, parts.get(i - 1), emptyToNull(note), emptyToNull(partSource), collection));
 		}
 		texts.saveAll(saved);
 		return saved.size();
 	}
 
-	public PageView<TextViews.Summary> list(int page) {
-		return PageView.of(texts.findAll(PageRequest.of(page, PAGE_SIZE, NEWEST_FIRST)).map(TextViews.Summary::of));
+	/** @param collectionId null for the texts of all collections */
+	public PageView<TextViews.Summary> list(Long collectionId, int page) {
+		var request = PageRequest.of(page, PAGE_SIZE, NEWEST_FIRST);
+		var found = collectionId == null ? texts.findAll(request) : texts.findByCollectionId(collectionId, request);
+		return PageView.of(found.map(TextViews.Summary::of));
 	}
 
 	public TextViews.Detail get(long id) {
-		return transaction.execute(tx -> TextViews.Detail.of(texts.findById(id).orElseThrow(() -> notFound(id)), phrases));
+		return transaction.execute(tx -> detailOf(texts.findById(id).orElseThrow(() -> notFound(id))));
+	}
+
+	private TextViews.Detail detailOf(Text text) {
+		return TextViews.Detail.of(text, collections.get(text.getCollectionId()), phrases);
 	}
 
 	public TextViews.Detail analyzeAgain(long id) {
@@ -117,12 +136,12 @@ public class TextService {
 			}
 			current.apply(analysis, catalogFor(analysis));
 			texts.flush();
-			return TextViews.Detail.of(current, phrases);
+			return detailOf(current);
 		});
 	}
 
 	/** Null leaves a field as it is, and a blank note or source is cleared. Only new content needs a new analysis. */
-	public TextViews.Detail edit(long id, String newText, String note, String source) {
+	public TextViews.Detail edit(long id, String newText, String note, String source, Long collectionId) {
 		String content = newText == null ? null : joinAccents(newText);
 		boolean newContent = transaction.execute(tx -> {
 			Text text = texts.findForUpdate(id).orElseThrow(() -> notFound(id));
@@ -131,6 +150,9 @@ public class TextService {
 			}
 			if (source != null) {
 				text.setSource(emptyToNull(source));
+			}
+			if (collectionId != null) {
+				text.setCollectionId(collections.idOrDefault(collectionId));
 			}
 			if (content == null || content.equals(text.getContent())) {
 				return false;
