@@ -28,6 +28,7 @@ const opened = {
   hidden: 3,
 }
 const answers = {
+  'GET /texts/11': text(),
   'GET /graph?sentenceId=1': start,
   'GET /graph?sentenceId=1&open=rule-passive': opened,
   'GET /graph?sentenceId=1&hideBasic=true': { ...start, nodes: start.nodes.slice(0, 2), links: [link(1, 'passive')] },

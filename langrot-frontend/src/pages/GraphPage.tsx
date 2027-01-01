@@ -4,6 +4,7 @@ import { GraphCanvas } from '../GraphCanvas'
 import { graphOf, Link, navigate, useLocation } from '../router'
 import { SentenceText } from '../SentenceText'
 import { ErrorMessage, Loading, useTitle } from '../ui'
+import { FullContext } from './FullContext'
 import { GraphOverview } from './GraphOverview'
 import { NodeList } from './NodeList'
 
@@ -99,7 +100,12 @@ export default function GraphPage() {
               </p>
               {node.type === 'RULE' && <Link href={`/rules/${node.ruleId}`}>Open the rule page</Link>}
               {node.type === 'SENTENCE' && (
-                <Link href={`/texts/${node.textId}?sentence=${node.sentenceId}`}>Open the full text</Link>
+                <>
+                  <FullContext textId={node.textId!} sentenceId={node.sentenceId!} />
+                  <p>
+                    <Link href={`/texts/${node.textId}?sentence=${node.sentenceId}`}>Open the full text</Link>
+                  </p>
+                </>
               )}
             </section>
           )}

@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import type { Graph } from './api'
-import { fakeBackend, open } from './test-backend'
+import { fakeBackend, open, text } from './test-backend'
 
 // US-11
 
@@ -29,6 +29,7 @@ const rains = sentenceNode(3, 'It rains.')
 const passive = ruleNode('passive', 'Passive')
 const gerund = ruleNode('gerund', 'Gerund')
 const answers = {
+  'GET /texts/11': text(),
   'GET /rules': [summary('passive', 'Passive', 'Voice', null), summary('gerund', 'Gerund', 'Verb patterns', '-ing')],
   'GET /graph/sentences?limit=50': { nodes: [rains, sold, built], links: [], hidden: 4 },
   'GET /graph/sentences?limit=100': { nodes: [rains, sold, built], links: [], hidden: 0 },

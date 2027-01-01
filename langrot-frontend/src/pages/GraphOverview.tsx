@@ -4,6 +4,7 @@ import { GraphCanvas } from '../GraphCanvas'
 import { Link, navigate, useLocation } from '../router'
 import { groupRules, type RuleCategory } from '../rule-groups'
 import { ErrorMessage, Loading } from '../ui'
+import { FullContext } from './FullContext'
 import { NodeList } from './NodeList'
 
 const COUNTS = [10, 25, 50, 100, 200, 500]
@@ -152,6 +153,7 @@ function Sentences({ graph, withRules, selected, onSelect }: Props) {
               {node?.type === 'SENTENCE' && (
                 <>
                   {rulesOfNode.length > 0 && <p>Uses: {rulesOfNode.join(', ')}</p>}
+                  <FullContext textId={node.textId!} sentenceId={node.sentenceId!} />
                   <p>
                     <Link href={`/texts/${node.textId}?sentence=${node.sentenceId}`}>Open the full text</Link>
                   </p>

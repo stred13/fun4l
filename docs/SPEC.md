@@ -97,6 +97,7 @@ As a learner, I want to see sentences and rules as a graph, so that I notice how
 - Rules and sentences look different, and rules sharing a sentence are connected through it.
 - At most 50 nodes are shown. If more exist, the page says how many are hidden.
 - A switch hides basic rules (`basic = true` in the catalog).
+- If a selected sentence belongs to a text with more sentences, I can show its full context: the whole text, with this sentence marked. This works in every graph (US-5, US-10 and US-11).
 
 ### US-6 Collect vocabulary
 
