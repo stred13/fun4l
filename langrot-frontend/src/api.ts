@@ -143,6 +143,8 @@ export type LibraryItem = {
   rules: { id: string; name: string }[]
   /** My text, if I saved the item. */
   textId: number | null
+  /** The places of the phrase that I searched. */
+  highlights: Span[]
 }
 
 /** Sends a request to the backend. An error has a message that can be shown to the learner. */

@@ -23,7 +23,7 @@ const library = (more: Partial<Library> = {}): Library => ({
 })
 const train: LibraryItem = {
   id: 1, type: 'SENTENCE', topic: 'travel', content: 'The train was missed.', source: 'Tatoeba',
-  sourceUrl: 'https://tatoeba.org/en/sentences/show/5', rules: [{ id: 'passive', name: 'Passive' }], textId: null,
+  sourceUrl: 'https://tatoeba.org/en/sentences/show/5', rules: [{ id: 'passive', name: 'Passive' }], textId: null, highlights: [],
 }
 const talk: LibraryItem = {
   ...train, id: 2, type: 'CONVERSATION', topic: 'health', content: 'Are you ill?\n\nYes, I am.', source: 'DailyDialog', rules: [],
@@ -115,6 +115,23 @@ test('continues an analysis that stopped', async () => {
   open('/library')
   await userEvent.click(await screen.findByRole('button', { name: 'Continue the analysis' }))
   await vi.waitFor(() => expect(screen.queryByText(/not analyzed yet/)).toBeNull())
+})
+
+// US-15
+test('searches a phrase together with the other filters and highlights it in its turn', async () => {
+  const content = 'Smoking?\n\nI gave it up.'
+  const found = { ...talk, content, highlights: [{ start: 12, end: 16 }, { start: 20, end: 22 }] }
+  fakeBackend({
+    'GET /library': library(),
+    'GET /rules': rules,
+    'GET /library/items?topic=health': page([talk]),
+    'GET /library/items?phrase=give+up&topic=health': page([found]),
+  })
+  open('/library?topic=health')
+  await userEvent.type(await screen.findByLabelText('Word or phrase'), 'give up{Enter}')
+  await screen.findByText('Smoking?')
+  expect([...document.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['gave', 'up'])
+  expect(window.location.search).toBe('?topic=health&phrase=give+up')
 })
 
 // US-16

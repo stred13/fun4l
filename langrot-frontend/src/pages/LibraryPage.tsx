@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import {
   request,
   useAction,
@@ -10,9 +10,10 @@ import {
   type Page,
   type RuleSummary,
 } from '../api'
-import { Link, navigate, useLocation } from '../router'
+import { navigate, useLocation } from '../router'
 import { RuleOptions } from '../RuleOptions'
 import { ErrorMessage, Loading, pageFrom, Pager, useTitle } from '../ui'
+import { LibraryItemCard } from './LibraryItemCard'
 
 const KINDS = { SENTENCE: 'sentences', CONVERSATION: 'conversations' }
 const POLL_MS = 2000
@@ -39,7 +40,7 @@ export function LibraryPage() {
   return (
     <>
       <h1>Library</h1>
-      <p>Find English sentences and conversations by topic or grammar rule, and save the good ones to your texts.</p>
+      <p>Find English sentences and conversations by topic, grammar rule or phrase, and save the good ones to your texts.</p>
       {library ? (
         <>
           <ErrorMessage>{error}</ErrorMessage>
@@ -82,12 +83,12 @@ function Sources({ library, onChanged }: { library: Library; onChanged: (library
         <div className="actions">
           {analyzing ? (
             <p>
-              Finding the grammar rules in the background: {items} left. You can already browse. The rule filter finds
+              Analyzing in the background: {items} left. You can already browse. The filters for rules and phrases find
               more when this is done.
             </p>
           ) : (
             <>
-              <p>{items} not analyzed yet, so the rule filter does not find them.</p>
+              <p>{items} not analyzed yet, so the filters for rules and phrases can miss them.</p>
               <button disabled={action.busy} onClick={() => post('/library/analyze')}>
                 Continue the analysis
               </button>
@@ -129,10 +130,11 @@ function Items({ library }: { library: Library }) {
   const { params } = useLocation()
   const page = pageFrom(params)
   const filters = new URLSearchParams()
-  for (const name of ['type', 'topic', 'ruleId']) {
+  for (const name of ['phrase', 'type', 'topic', 'ruleId']) {
     const value = params.get(name)
     if (value) filters.set(name, value)
   }
+  const phrase = filters.get('phrase') ?? ''
   const rules = useLoad<RuleSummary[]>('/rules')
   const collections = useLoad<Collection[]>('/collections')
   const [collectionId, setCollectionId] = useState<number>()
@@ -165,6 +167,7 @@ function Items({ library }: { library: Library }) {
     <section aria-labelledby="content">
       <h2 id="content">Content{data && ` (${data.totalItems.toLocaleString('en')})`}</h2>
       <div className="filters">
+        <PhraseField key={phrase} phrase={phrase} onSearch={(value) => filter('phrase', value)} />
         {select(
           'type',
           'Type',
@@ -206,7 +209,7 @@ function Items({ library }: { library: Library }) {
       {data?.totalItems === 0 && <p>Nothing in the library fits these filters.</p>}
       <ul className="cards">
         {data?.items.map((item) => (
-          <Item
+          <LibraryItemCard
             key={item.id}
             item={item}
             topic={library.topics.find((topic) => topic.id === item.topic)?.name}
@@ -219,46 +222,25 @@ function Items({ library }: { library: Library }) {
   )
 }
 
-function Item({ item, topic, collectionId }: { item: LibraryItem; topic?: string; collectionId?: number }) {
-  const [textId, setTextId] = useState(item.textId)
-  const saving = useAction()
-  const turns = item.content.split('\n\n')
-
-  const save = () =>
-    saving.run(async () => {
-      setTextId((await request<{ textId: number }>('POST', `/library/items/${item.id}/save${collectionId ? `?collectionId=${collectionId}` : ''}`)).textId)
-    })
-
+function PhraseField({ phrase, onSearch }: { phrase: string; onSearch: (phrase: string) => void }) {
+  const [text, setText] = useState(phrase)
+  function search(event: FormEvent) {
+    event.preventDefault()
+    onSearch(text.trim())
+  }
   return (
-    <li>
-      {item.type === 'CONVERSATION' ? (
-        <ol className="turns">
-          {turns.map((turn, i) => (
-            <li key={i}>
-              <strong>{i % 2 === 0 ? 'A' : 'B'}</strong>
-              <span lang="en">{turn}</span>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="example" lang="en">
-          {item.content}
-        </p>
-      )}
-      <p className="quiet small">
-        {topic} · <a href={item.sourceUrl}>{item.source}</a>
-        {item.rules.length > 0 && ` · ${item.rules.map((rule) => rule.name).join(', ')}`}
-      </p>
-      {textId === null ? (
-        <button disabled={saving.busy} onClick={save} aria-label={`Save to my texts: ${turns[0]}`}>
-          {saving.busy ? 'Saving…' : 'Save to my texts'}
-        </button>
-      ) : (
-        <p role="status">
-          Saved. <Link href={`/texts/${textId}`}>Open the text</Link>
-        </p>
-      )}
-      <ErrorMessage>{saving.error}</ErrorMessage>
-    </li>
+    <form onSubmit={search}>
+      <label>
+        Word or phrase
+        <input
+          type="search"
+          lang="en"
+          maxLength={100}
+          placeholder="give up, then press Enter"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+      </label>
+    </form>
   )
 }

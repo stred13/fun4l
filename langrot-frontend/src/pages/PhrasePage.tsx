@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { request, useAction, useLoad, type Page, type Phrase, type WordSentence } from '../api'
+import { request, useAction, useLoad, type Library, type LibraryItem, type Page, type Phrase, type WordSentence } from '../api'
 import { graphOf, Link, navigate, useLocation } from '../router'
 import { SentenceText } from '../SentenceText'
 import { ErrorMessage, Loading, pageFrom, Pager, useTitle } from '../ui'
+import { LibraryItemCard } from './LibraryItemCard'
 import { PhraseForm } from './PhraseForm'
 import { KIND_LABELS, PhraseMeanings } from './PhraseMeanings'
 
@@ -55,6 +56,7 @@ export function PhrasePage({ id }: { id: string }) {
         <ErrorMessage>{deletion.error}</ErrorMessage>
       </div>
       <MySentences id={id} />
+      <InLibrary phrase={phrase.text} />
     </>
   )
 }
@@ -96,6 +98,48 @@ function MySentences({ id }: { id: string }) {
         ))}
       </ul>
       {data && <Pager page={page} totalPages={data.totalPages} href={(p) => `/phrases/${id}?page=${p}`} />}
+    </section>
+  )
+}
+
+const SHOWN = 5
+
+/** The first examples from the library. The Library page has the rest, with its filters. */
+function InLibrary({ phrase }: { phrase: string }) {
+  const query = new URLSearchParams({ phrase })
+  const library = useLoad<Library>('/library')
+  const { data, error } = useLoad<Page<LibraryItem>>(`/library/items?${query}`)
+  const isEmpty = library.data?.sources.every((source) => source.items === 0)
+  return (
+    <section aria-labelledby="in-library">
+      <h2 id="in-library">In the library{data && ` (${data.totalItems.toLocaleString('en')})`}</h2>
+      {!data && <Loading error={error} />}
+      {isEmpty && (
+        <p>
+          The library is empty. <Link href="/library">Get its content</Link> to see more examples.
+        </p>
+      )}
+      {!isEmpty && data?.totalItems === 0 && <p>Nothing in the library has this phrase.</p>}
+      {library.data && library.data.waiting > 0 && (
+        <p>
+          {library.data.waiting.toLocaleString('en')} library items are not analyzed yet, so some examples can be missing.{' '}
+          <Link href="/library">Open the library</Link>
+        </p>
+      )}
+      <ul className="cards">
+        {data?.items.slice(0, SHOWN).map((item) => (
+          <LibraryItemCard
+            key={item.id}
+            item={item}
+            topic={library.data?.topics.find((topic) => topic.id === item.topic)?.name}
+          />
+        ))}
+      </ul>
+      {data && data.totalItems > SHOWN && (
+        <p>
+          <Link href={`/library?${query}`}>Show all {data.totalItems.toLocaleString('en')} in the library</Link>
+        </p>
+      )}
     </section>
   )
 }

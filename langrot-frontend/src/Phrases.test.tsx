@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
-import type { FoundPhrase, Phrase } from './api'
+import type { FoundPhrase, LibraryItem, Phrase } from './api'
 import { fakeBackend, open, openCollection, page, Problem, rule, sentence, text } from './test-backend'
 
 // US-15
@@ -21,6 +21,12 @@ const phrase = (found: FoundPhrase, source: Phrase['source']): Phrase => ({
 })
 const analyzed = sentence(body, { phrases: [giveUp, decide], rules: [rule('Past simple', body, 'made')] })
 const marked = () => [...document.querySelectorAll('.sentences mark')].map((mark) => mark.textContent)
+
+const emptyLibrary = { sources: [{ id: 'tatoeba', items: 0 }], topics: [], waiting: 0, analyzing: false }
+const inLibrary: LibraryItem[] = [1, 2, 3, 4, 5, 6].map((id) => ({
+  id, type: 'SENTENCE', topic: 'health', content: `I stop ${id}.`, source: 'Tatoeba', sourceUrl: 'https://t', rules: [], textId: null,
+  highlights: id === 1 ? [{ start: 2, end: 6 }] : [],
+}))
 
 test('a text shows its phrases with their meanings and highlights them', async () => {
   fakeBackend({ 'GET /texts/1': text({ sentences: [analyzed] }) })
@@ -78,6 +84,8 @@ test('adds a phrase with two meanings', async () => {
     'POST /phrases': () => (taken ? new Problem(409, 'You already have “give up”.') : phrase(giveUp, 'MINE')),
     'GET /phrases/1': phrase(giveUp, 'MINE'),
     'GET /phrases/1/sentences?page=0': page([]),
+    'GET /library': emptyLibrary,
+    'GET /library/items?phrase=give+up': page([]),
   })
   open('/phrases')
   await userEvent.click(await screen.findByText('Add a phrase'))
@@ -112,6 +120,10 @@ test('the page of a phrase shows my sentences, and I can edit and delete it', as
   const calls = fakeBackend({
     'GET /phrases/1': { ...phrase(giveUp, 'WIKTIONARY'), meaningVi: null },
     'GET /phrases/1/sentences?page=0': page([{ sentenceId: 5, textId: 6, text: body, note: null, spans: giveUp.matches[0] }]),
+    'GET /library': {
+      sources: [{ id: 'tatoeba', items: 9 }], topics: [{ id: 'health', name: 'Health' }], waiting: 2, analyzing: false,
+    },
+    'GET /library/items?phrase=give+up': { ...page(inLibrary), totalItems: 6 },
     'PATCH /phrases/1': phrase(giveUp, 'WIKTIONARY'),
     'DELETE /phrases/1': undefined,
     'GET /phrases/suggestions': [],
@@ -120,7 +132,11 @@ test('the page of a phrase shows my sentences, and I can edit and delete it', as
   open('/phrases/1')
   expect((await screen.findByRole('link', { name: 'Wiktionary' })).getAttribute('href')).toBe('https://en.wiktionary.org/wiki/give_up')
   await screen.findByText('My sentences (1)')
-  expect([...document.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['gave', 'up'])
+  const library = within(await screen.findByRole('region', { name: 'In the library (6)' }))
+  await library.findByText(/2 library items are not analyzed yet/)
+  expect(library.getAllByRole('button', { name: /^Save to my texts/ })).toHaveLength(5)
+  expect(library.getByRole('link', { name: 'Show all 6 in the library' }).getAttribute('href')).toBe('/library?phrase=give+up')
+  expect([...document.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['gave', 'up', 'stop'])
   await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
   await userEvent.type(screen.getByLabelText(/Vietnamese/), 'từ bỏ')
   await userEvent.click(screen.getByRole('button', { name: 'Save' }))

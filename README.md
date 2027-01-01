@@ -36,8 +36,8 @@ Your texts and words are kept when you stop the app.
 6. **Rules:** 53 rules, grouped into categories such as Tenses › Past. Read the explanations in English and Vietnamese, edit them, and see your own examples.
 7. **Graph:** the Graph page shows all your sentences. Choose how many, and tick grammar rules to see which sentences use them. Or press **Show in the graph** on a sentence or a rule, then select nodes to add more. Or type a word, phrasal verb or collocation on the Graph page: *give up* shows every sentence with *gave up*, *has given it up* and so on. You can also click a word in a text and press **Make a phrase with this word**.
 8. **Search:** type at least 2 characters. *go* also finds *went*, and *dieu kien* finds *điều kiện*.
-9. **Library:** press **Get content** to download about 20,000 sentences (Tatoeba) and 12,000 conversations (DailyDialog). Filter them by type, topic and grammar rule, and press **Save to my texts** to keep the good ones. Only the download needs internet. DailyDialog is for non-commercial use only.
-10. **Phrases:** about 2,300 phrasal verbs and collocations with definitions and examples. The app finds them in your texts. Add your own, write a Vietnamese meaning, or look at the suggestions from your sentences.
+9. **Library:** press **Get content** to download about 20,000 sentences (Tatoeba) and 12,000 conversations (DailyDialog). Filter them by type, topic, grammar rule, and word or phrase, and press **Save to my texts** to keep the good ones. Only the download needs internet. DailyDialog is for non-commercial use only.
+10. **Phrases:** about 2,300 phrasal verbs and collocations with definitions and examples. The app finds them in your texts and in the library. Add your own, write a Vietnamese meaning, or look at the suggestions from your sentences.
 
 ### Read a PDF
 
