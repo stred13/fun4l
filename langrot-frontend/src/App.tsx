@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react'
+import { LibraryPage } from './pages/LibraryPage'
 import { RulePage } from './pages/RulePage'
 import { RulesPage } from './pages/RulesPage'
 import { SearchPage } from './pages/SearchPage'
@@ -26,6 +27,7 @@ function screen(pathname: string): ReactNode {
       </Suspense>
     )
   }
+  if (section === 'library') return <LibraryPage />
   if (section === 'search') return <SearchPage />
   return (
     <>
@@ -54,6 +56,7 @@ export function App() {
         </Link>
         <nav aria-label="Main">
           {tab('texts', 'Texts')}
+          {tab('library', 'Library')}
           {tab('rules', 'Rules')}
           {tab('graph', 'Graph')}
           {tab('vocabulary', 'Vocabulary')}

@@ -13,13 +13,14 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - Read the text of a PDF file
 - A graph of all sentences with a word, phrasal verb or collocation that I choose
 - Rule explanations in English and Vietnamese
+- A library of English sentences and conversations from open sources, sorted by topic
 
 **Not in version 1. Do not build these:**
 
 - Finnish and German (planned next, so store a language code on texts, rules and vocabulary)
 - Login, multiple users, cloud deployment, mobile app
 - Paid services or AI APIs
-- Flashcards, exercises, Anki export, finding collocations automatically, dictionary import, web import, reading Word files or scanned pages
+- Flashcards, exercises, Anki export, finding collocations automatically, dictionary import, importing web pages, film or YouTube transcripts, reading Word files or scanned pages
 
 ## 2. Technology
 
@@ -28,6 +29,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 | Backend | Java, stable Spring Boot, Gradle, Spring Data JPA, Liquibase |
 | Analysis service | Python 3.13, FastAPI, spaCy 3.8 with `en_core_web_sm`, pytest |
 | Reading PDF files | Apache PDFBox, in the backend |
+| Reading the library files | Apache Commons Compress, in the backend, because Tatoeba uses bzip2 |
 | Database and search | PostgreSQL with the `pg_trgm` and `unaccent` extensions |
 | Frontend | React with Vite and TypeScript, plain CSS, Cytoscape.js for the graph |
 | Running it | Docker Compose: `db`, `langrot-analyzer`, `langrot-backend`, `langrot-frontend` |
@@ -36,7 +38,7 @@ Rules for the architecture:
 
 - The browser talks only to the backend. The backend talks to the database and the analyzer.
 - The analyzer is stateless: it receives text and returns results. It never touches the database.
-- After installation, everything works without internet.
+- After installation, everything works without internet. The only exception is "Get content" in the library (US-14). What it downloaded works without internet too.
 - All ports bind to `127.0.0.1`, because there is no login.
 
 Repository layout:
@@ -191,6 +193,19 @@ As a learner, I want to choose a PDF file and get its text, so that I can learn 
 - "Analyze" shows the first 10,000 characters of a longer text, and says so.
 - A file that is not a PDF, is damaged, has a password, or has only pictures (such as a scan) is refused with a clear message.
 
+### US-14 Discover content in the library
+
+As a learner, I want to browse English sentences and conversations by category and save the good ones, so that I can learn from more than my own texts.
+
+- The library has two sources: sentences from Tatoeba and conversations from DailyDialog. Each has a button "Get content", which downloads it once. The page shows the licence of each source with a link.
+- The download and the analysis run in the background. I can use the app meanwhile and see how many items are still waiting. If the download fails, the page says so, nothing is saved, and I can try again. If the analyzer is unavailable, one button continues the analysis later.
+- Every item has one of 13 fixed topics, such as *Travel and transport*. DailyDialog has its own topics. A Tatoeba sentence gets its topic from its tags, or else from a fixed list of words. A sentence that fits no topic or several is left out.
+- From Tatoeba the app takes about 20,000 sentences, the same number for each topic, with tagged sentences first. Sentences with vulgar words or with tags such as *vulgar*, *archaic* or *unnatural* are left out. From DailyDialog it takes all conversations, each one once.
+- I can filter by type (sentence or conversation), topic and grammar rule, in any combination. There are 20 items per page, and the filters are in the address.
+- "Save to my texts" makes a normal text with the source and licence filled in. The item then shows a link to this text. If I delete the text, I can save the item again.
+- Until I save an item, it is not in my texts, search, rule examples or graph.
+- In a saved conversation every turn is a paragraph of its own, without the names of the speakers, so that the analysis is not disturbed.
+
 ## 4. Data model
 
 | Table | Main columns |
@@ -201,10 +216,13 @@ As a learner, I want to choose a PDF file and get its text, so that I can learn 
 | `grammar_rule` | `id` (slug such as `past-perfect`), `language`, `name`, `structure`, `explanation_en`, `explanation_vi`, `level`, `basic`, `category`, `subcategory` (optional), `position` (order in the catalog) |
 | `sentence_rule` | `id`, `sentence_id`, `rule_id`, `spans` (JSON), `origin` (`AUTO`, `MANUAL`), `removed` |
 | `vocabulary` | `id`, `language`, `lemma`, `pos`, `meaning_en`, `meaning_vi`, `status`; unique on `language, lemma, pos` |
+| `library_item` | `id`, `language`, `source` (`tatoeba`, `dailydialog`), `external_id`, `type` (`SENTENCE`, `CONVERSATION`), `topic`, `content`, `status`, `text_id` (the saved text); unique on `source, external_id` |
+| `library_item_rule` | `item_id`, `rule_id` |
 
 - `sentence_rule` is unique on `sentence_id, rule_id`. If a rule matches twice in a sentence, store both places in `spans`.
 - Removing an automatic tag sets `removed = true` instead of deleting the row. That is how it stays removed after a new analysis.
 - The graph is built from `sentence_rule` and `sentence_word`. It needs no separate storage.
+- The topics of the library and their words are in `langrot-backend/src/main/resources/library/`.
 
 ## 5. Analyzer contract
 
@@ -490,6 +508,11 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `GET /api/graph/sentences?limit=`, with `&rule=` for each selected rule | All sentences, or the sentences with these rules |
 | `GET`, `POST /api/vocabulary`; `GET`, `PATCH`, `DELETE /api/vocabulary/{id}` | Vocabulary |
 | `GET /api/vocabulary/{id}/sentences` | Paged sentences with the word in any form |
+| `GET /api/library` | Sources with their state, topics, and the number of waiting items |
+| `POST /api/library/sources/{id}` | Download the content of a source in the background |
+| `POST /api/library/analyze` | Continue the analysis of waiting items |
+| `GET /api/library/items?type=&topic=&ruleId=&page=` | Filtered items |
+| `POST /api/library/items/{id}/save` | Save an item as a text |
 | `GET /api/search?q=&ruleId=&page=` | Grouped results |
 
 Return errors as RFC 9457 problem details.
@@ -501,6 +524,7 @@ Return errors as RFC 9457 problem details.
 3. **Rules:** catalog by category with example counts, and the rule page
 4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
 5. **Vocabulary:** list with a status filter, and the word page
+6. **Library:** sources, filters, and items to save
 
 The search box is in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
 
@@ -520,3 +544,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 8 | Sentence overview: US-11 | I can choose the number of sentences and several rules, and see which sentences connect these rules |
 | 9 | More rules in categories: US-12 | Every rule of section 6 has passing test sentences, and the rules are grouped everywhere I choose one |
 | 10 | PDF reader: US-13 | I can choose a PDF, correct its text, and save it, also if it is longer than one text can be |
+| 11 | Library: US-14 | I can download both sources, find a conversation about travel, and save it to my texts |

@@ -1,0 +1,259 @@
+package com.fun4l.langrot_backend.library;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.fun4l.langrot_backend.library.LibrarySource.Item;
+import com.fun4l.langrot_backend.library.LibrarySource.Type;
+import com.fun4l.langrot_backend.text.TextService;
+import com.fun4l.langrot_backend.web.PageView;
+
+/** Content from open sources. It stays apart from the learner's texts until they save it. */
+@Service
+class LibraryService {
+
+	private static final Logger log = LoggerFactory.getLogger(LibraryService.class);
+
+	private static final String LANGUAGE = "en";
+
+	private static final int PAGE_SIZE = 20;
+
+	private static final String FILTER = """
+			FROM library_item i
+			WHERE (:type::text IS NULL OR i.type = :type)
+			  AND (:topic::text IS NULL OR i.topic = :topic)
+			  AND (:ruleId::text IS NULL OR EXISTS (
+			    SELECT FROM library_item_rule r WHERE r.item_id = i.id AND r.rule_id = :ruleId))
+			""";
+
+	private final Map<String, LibrarySource> sources;
+
+	private final List<LibrarySource> sourceList;
+
+	private final LibraryTopics topics;
+
+	private final LibraryAnalysis analysis;
+
+	private final TextService texts;
+
+	private final JdbcClient jdbc;
+
+	private final JdbcTemplate batch;
+
+	private final TransactionTemplate transaction;
+
+	private final Object saving = new Object();
+
+	/** DOWNLOADING or FAILED for a source whose last download did not finish well. */
+	private final Map<String, State> states = new HashMap<>();
+
+	LibraryService(List<LibrarySource> sources, LibraryTopics topics, LibraryAnalysis analysis, TextService texts,
+			JdbcClient jdbc, JdbcTemplate batch, TransactionTemplate transaction) {
+		this.sourceList = sources;
+		this.sources = sources.stream().collect(Collectors.toMap(LibrarySource::id, source -> source));
+		this.topics = topics;
+		this.analysis = analysis;
+		this.texts = texts;
+		this.jdbc = jdbc;
+		this.batch = batch;
+		this.transaction = transaction;
+	}
+
+	enum State {
+
+		EMPTY, DOWNLOADING, FAILED, READY
+
+	}
+
+	record SourceView(String id, String name, Type type, String licence, String licenceUrl, String homepage, State state,
+			long items) {
+	}
+
+	/** @param analyzing whether the waiting items are being analyzed now */
+	record Overview(List<SourceView> sources, List<LibraryTopics.Topic> topics, long waiting, boolean analyzing) {
+	}
+
+	record RuleName(String id, String name) {
+	}
+
+	/** @param textId the learner's text that was saved from this item, or null */
+	record ItemView(long id, Type type, String topic, String content, String source, String sourceUrl,
+			List<RuleName> rules, Long textId) {
+	}
+
+	Overview overview() {
+		// Ask for the states first: after a download or analysis has stopped, the numbers are final.
+		boolean analyzing = analysis.isRunning();
+		Map<String, State> current = currentStates();
+		var items = new HashMap<String, Long>();
+		long[] waiting = { 0 };
+		jdbc.sql("SELECT source, count(*) AS items, count(*) FILTER (WHERE status = 'PENDING') AS waiting FROM library_item GROUP BY source")
+			.query(row -> {
+				items.put(row.getString("source"), row.getLong("items"));
+				waiting[0] += row.getLong("waiting");
+			});
+		var views = sourceList.stream().map(source -> {
+			long count = items.getOrDefault(source.id(), 0L);
+			State state = count > 0 ? State.READY : current.getOrDefault(source.id(), State.EMPTY);
+			return new SourceView(source.id(), source.name(), source.type(), source.licence(), source.licenceUrl(),
+					source.homepage(), state, count);
+		}).toList();
+		return new Overview(views, topics.all(), waiting[0], analyzing);
+	}
+
+	private synchronized Map<String, State> currentStates() {
+		return Map.copyOf(states);
+	}
+
+	/** Does nothing if the content is already here or on its way. */
+	synchronized void startDownload(String sourceId) {
+		LibrarySource source = sources.get(sourceId);
+		if (source == null) {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no source with id " + sourceId + ".");
+		}
+		if (states.get(sourceId) == State.DOWNLOADING || hasItems(sourceId)) {
+			return;
+		}
+		states.put(sourceId, State.DOWNLOADING);
+		Thread.ofVirtual().name("library-" + sourceId).start(() -> download(source));
+	}
+
+	private void download(LibrarySource source) {
+		State result = State.FAILED;
+		try (var downloader = new Downloader()) {
+			List<Item> items = source.load(downloader);
+			if (items.isEmpty()) {
+				throw new IOException("The files have no usable content");
+			}
+			save(source, items);
+			result = State.READY;
+			log.info("The library has {} new items from {}", items.size(), source.name());
+			analysis.start();
+		}
+		catch (IOException | RuntimeException e) {
+			log.error("The content of {} could not be loaded", source.name(), e);
+		}
+		finally {
+			finish(source.id(), result);
+		}
+	}
+
+	private synchronized void finish(String sourceId, State result) {
+		if (result == State.FAILED) {
+			states.put(sourceId, result);
+		}
+		else {
+			states.remove(sourceId);
+		}
+	}
+
+	private boolean hasItems(String sourceId) {
+		return jdbc.sql("SELECT EXISTS (SELECT FROM library_item WHERE source = :source)")
+			.param("source", sourceId)
+			.query(Boolean.class)
+			.single();
+	}
+
+	/** All or nothing, so that a source is never half there. */
+	private void save(LibrarySource source, List<Item> items) {
+		List<Object[]> rows = items.stream()
+			.map(item -> new Object[] { LANGUAGE, source.id(), item.externalId(), source.type().name(), item.topic(),
+					item.content() })
+			.toList();
+		transaction.executeWithoutResult(tx -> batch.batchUpdate("""
+				INSERT INTO library_item (language, source, external_id, type, topic, content) VALUES (?, ?, ?, ?, ?, ?)
+				ON CONFLICT (source, external_id) DO NOTHING
+				""", rows));
+	}
+
+	void continueAnalysis() {
+		analysis.start();
+	}
+
+	/** A filter that is null is not used. */
+	PageView<ItemView> find(Type type, String topic, String ruleId, int page) {
+		var filter = new HashMap<String, Object>();
+		filter.put("type", type == null ? null : type.name());
+		filter.put("topic", topic);
+		filter.put("ruleId", ruleId);
+		long total = jdbc.sql("SELECT count(*) " + FILTER).params(filter).query(Long.class).single();
+		List<Row> rows = jdbc
+			.sql("SELECT i.id, i.type, i.topic, i.content, i.source, i.external_id, i.text_id " + FILTER
+					+ " ORDER BY i.id LIMIT :limit OFFSET :offset")
+			.params(filter)
+			.param("limit", PAGE_SIZE)
+			.param("offset", (long) page * PAGE_SIZE)
+			.query(Row.class)
+			.list();
+		Map<Long, List<RuleName>> rules = rulesOf(rows);
+		var items = rows.stream().map(row -> {
+			LibrarySource source = sources.get(row.source());
+			return new ItemView(row.id(), Type.valueOf(row.type()), row.topic(), row.content(), source.name(),
+					source.pageOf(row.externalId()), rules.getOrDefault(row.id(), List.of()), row.textId());
+		}).toList();
+		return new PageView<>(items, page, Math.toIntExact((total + PAGE_SIZE - 1) / PAGE_SIZE), total);
+	}
+
+	private record Row(long id, String type, String topic, String content, String source, String externalId, Long textId) {
+	}
+
+	private record ItemRule(long itemId, String id, String name) {
+	}
+
+	private Map<Long, List<RuleName>> rulesOf(List<Row> rows) {
+		if (rows.isEmpty()) {
+			return Map.of();
+		}
+		return jdbc.sql("""
+				SELECT ir.item_id, r.id, r.name FROM library_item_rule ir JOIN grammar_rule r ON r.id = ir.rule_id
+				WHERE ir.item_id IN (:ids) ORDER BY r.position
+				""")
+			.param("ids", rows.stream().map(Row::id).toList())
+			.query(ItemRule.class)
+			.list()
+			.stream()
+			.collect(Collectors.groupingBy(ItemRule::itemId,
+					Collectors.mapping(rule -> new RuleName(rule.id(), rule.name()), Collectors.toList())));
+	}
+
+	/** Returns the id of the learner's text. Saving twice gives the same text, also after a double click. */
+	long saveToTexts(long itemId) {
+		// Not the lock of the downloads, because the analysis of a text can take a while.
+		synchronized (saving) {
+			return save(itemId);
+		}
+	}
+
+	private long save(long itemId) {
+		Row item = jdbc.sql("SELECT id, type, topic, content, source, external_id, text_id FROM library_item WHERE id = :id")
+			.param("id", itemId)
+			.query(Row.class)
+			.optional()
+			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+					"There is no library item with id " + itemId + "."));
+		if (item.textId() != null) {
+			return item.textId();
+		}
+		LibrarySource source = sources.get(item.source());
+		String credit = source.name() + " " + item.externalId() + ", " + source.licence();
+		long textId = texts.create(item.content(), null, credit).id();
+		jdbc.sql("UPDATE library_item SET text_id = (SELECT id FROM text WHERE id = :textId) WHERE id = :id")
+			.param("textId", textId)
+			.param("id", itemId)
+			.update();
+		return textId;
+	}
+
+}

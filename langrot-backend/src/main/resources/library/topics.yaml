@@ -1,0 +1,90 @@
+# The topics of the library, in the order of the app (US-14).
+# dialogTopics and tags are the labels of DailyDialog and Tatoeba. A Tatoeba sentence without such a tag gets a topic if
+# it has words of exactly one topic. Words are matched in exactly this form, in lowercase.
+- id: everyday-life
+  name: Everyday life
+  dialogTopics: [Ordinary Life]
+  tags: [greeting, telephone, home, house, clothes, parting, apology, invitation, introduction, day of the week]
+  words: [bedroom, kitchen, bathroom, bathtub, shower, laundry, dishes, sofa, couch, furniture, curtains, alarm, wake,
+    asleep, bedtime, nap, shirt, shoes, socks, trousers, jacket, sweater, umbrella, neighbor, neighbour, neighbors,
+    neighbours, garage, garbage, vacuum, towel, pillow, blanket, toothbrush, haircut, phone]
+- id: relationships
+  name: Family and relationships
+  dialogTopics: [Relationship]
+  tags: [relatives, romance, family, love, childbirth]
+  words: [husband, wife, mother, father, parents, sister, brother, sisters, brothers, grandmother, grandfather,
+    grandparents, aunt, uncle, cousin, cousins, nephew, niece, married, marry, marriage, wedding, divorce, divorced,
+    boyfriend, girlfriend, friendship, twins, fiancé, fiancée]
+- id: feelings
+  name: Feelings and opinions
+  dialogTopics: [Attitude & Emotion]
+  tags: [regret, likes, dislikes, appreciation, preference, opinion, compliment, jealousy, complaint]
+  words: [happy, sad, angry, afraid, scared, jealous, proud, lonely, embarrassed, disappointed, excited, upset,
+    nervous, worried, ashamed, grateful, annoyed, surprised, frightened, happiness, sadness, anger]
+- id: food-and-drink
+  name: Food and drink
+  tags: [food, restaurant, alcoholic drinks, recipe, cooking, meal, at the table, fruit, drink, fast food, vegetables, tea party]
+  words: [breakfast, lunch, dinner, supper, restaurant, restaurants, menu, waiter, waitress, coffee, tea, soup, salad,
+    bread, cheese, butter, rice, pizza, chicken, beef, pork, potatoes, tomatoes, vegetables, apples, sandwich, cake,
+    dessert, delicious, recipe, cook, cooking, hungry, thirsty, juice, milk, sugar, salt]
+- id: travel
+  name: Travel and transport
+  dialogTopics: [Tourism]
+  tags: [public transport, directions, transport, hotel, travel, train, car, bus, transportation, airport, taxi, airplane,
+    vehicle, border crossing, sailing, traffic, driving, Announcement to passengers]
+  words: [airport, airplane, flight, flights, hotel, hotels, passport, visa, luggage, suitcase, baggage, tourist,
+    tourists, trip, journey, abroad, vacation, train, trains, bus, taxi, subway, platform, ticket, tickets, passenger,
+    passengers, sightseeing, souvenir, map, traffic, highway, ferry]
+- id: work
+  name: Work and business
+  dialogTopics: [Work]
+  tags: [job, work, profession, business, company, negotiation]
+  words: [boss, office, colleague, colleagues, coworker, coworkers, salary, employee, employees, employer, meeting,
+    meetings, career, hired, resigned, retired, promotion, overtime, deadline, company, companies, customer, customers,
+    client, clients, contract, factory]
+- id: school
+  name: School and education
+  dialogTopics: [School Life, Culture & Education]
+  tags: [school, education, university, learning, school subject, language, languages]
+  words: [school, teacher, teachers, student, students, homework, exam, exams, classroom, college, university, lesson,
+    lessons, professor, grades, textbook, dictionary, vocabulary, grammar, pronunciation, pupils, graduate, graduated,
+    scholarship, library]
+- id: money-and-shopping
+  name: Money and shopping
+  dialogTopics: [Finance]
+  tags: [shopping, money, bank, price, retail]
+  words: [money, bank, cash, dollars, euros, expensive, cheap, price, prices, pay, paid, shopping, supermarket, mall,
+    discount, loan, debt, debts, credit, wallet, tax, taxes, rent, savings, receipt, refund]
+- id: health
+  name: Health
+  dialogTopics: [Health]
+  tags: [health, hospital, disease, medicine, dentist, coronavirus]
+  words: [doctor, doctors, hospital, nurse, nurses, medicine, pill, pills, headache, fever, cough, flu, dentist,
+    toothache, sick, illness, disease, pain, injured, injury, surgery, patient, patients, ambulance, allergic, diet,
+    vitamins, symptoms, vaccine]
+- id: weather-and-nature
+  name: Weather and nature
+  tags: [weather, animals, season, nature, trees, animal, weather forecast, birds, by NOAA]
+  words: [weather, rain, raining, rained, snow, snowing, snowed, sunny, cloudy, windy, storm, temperature, winter,
+    summer, autumn, spring, forest, river, mountain, mountains, ocean, lake, flowers, trees, animal, animals, birds,
+    dog, dogs, cat, cats, horse, horses, garden]
+- id: sports-and-free-time
+  name: Sports and free time
+  tags: [sports, Sport, Football, tennis, baseball, chess, game, video game, musical instrument, music, TV, theater, camping,
+    Christmas, Halloween, art, books, radio]
+  words: [football, soccer, tennis, baseball, basketball, golf, swimming, skiing, skating, hockey, chess, team, match,
+    guitar, piano, violin, concert, music, song, songs, movie, movies, film, films, theater, theatre, museum, hobby,
+    hobbies, novel, novels, painting, camping, party, christmas]
+- id: science-and-technology
+  name: Science and technology
+  tags: [by NASA, computer, computer science, AI, robot, Astronomy, physics, biology, chemistry, Biochemistry, technology,
+    science, Internet, mathematics, maths]
+  words: [computer, computers, internet, software, website, email, password, science, scientist, scientists,
+    technology, robot, robots, planet, planets, satellite, telescope, experiment, experiments, physics, chemistry,
+    biology, mathematics, electricity, laptop, smartphone, online]
+- id: politics-and-society
+  name: Politics and society
+  dialogTopics: [Politics]
+  tags: [politics, courtroom, police, law, crime, immigration, by Barack Obama]
+  words: [government, president, election, elections, vote, voted, voters, politician, politicians, politics, minister,
+    parliament, law, laws, police, crime, crimes, prison, lawyer, court, judge, citizens, democracy, protest, refugees]

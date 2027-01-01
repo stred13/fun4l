@@ -83,6 +83,38 @@ export type GraphNode = {
 /** The target of a link is a rule or a word in the sentence. */
 export type Graph = { nodes: GraphNode[]; links: { sentence: string; target: string }[]; hidden: number }
 
+export type LibrarySource = {
+  id: string
+  name: string
+  type: 'SENTENCE' | 'CONVERSATION'
+  licence: string
+  licenceUrl: string
+  homepage: string
+  state: 'EMPTY' | 'DOWNLOADING' | 'FAILED' | 'READY'
+  items: number
+}
+
+export type Library = {
+  sources: LibrarySource[]
+  topics: { id: string; name: string }[]
+  /** Items that are not analyzed yet. */
+  waiting: number
+  analyzing: boolean
+}
+
+/** The turns of a conversation are separated by blank lines. */
+export type LibraryItem = {
+  id: number
+  type: LibrarySource['type']
+  topic: string
+  content: string
+  source: string
+  sourceUrl: string
+  rules: { id: string; name: string }[]
+  /** My text, if I saved the item. */
+  textId: number | null
+}
+
 /** Sends a request to the backend. An error has a message that can be shown to the learner. */
 export async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   let response: Response

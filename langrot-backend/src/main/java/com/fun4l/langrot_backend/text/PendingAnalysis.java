@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import com.fun4l.langrot_backend.BackgroundJob;
 import com.fun4l.langrot_backend.analyzer.AnalyzerException;
 
 /** Analyzes all waiting texts in the background, one after the other. */
@@ -16,9 +17,7 @@ public class PendingAnalysis {
 
 	private final TextService service;
 
-	private boolean running;
-
-	private boolean requested;
+	private final BackgroundJob job = new BackgroundJob("pending-analysis", this::analyzeAll);
 
 	PendingAnalysis(TextRepository texts, TextService service) {
 		this.texts = texts;
@@ -29,34 +28,15 @@ public class PendingAnalysis {
 	public record State(long pending, boolean running) {
 	}
 
-	public synchronized State state() {
+	public State state() {
+		// Ask this first: if it has stopped, the number is final.
+		boolean running = job.isRunning();
 		return new State(texts.countByStatus(TextStatus.PENDING), running);
 	}
 
 	/** Texts that arrive while this is already running are analyzed too. */
-	public synchronized void start() {
-		requested = true;
-		if (!running) {
-			running = true;
-			Thread.ofVirtual().name("pending-analysis").start(this::run);
-		}
-	}
-
-	private void run() {
-		while (takeRequest()) {
-			try {
-				analyzeAll();
-			}
-			catch (RuntimeException e) {
-				log.error("The waiting texts could not be analyzed", e);
-			}
-		}
-	}
-
-	private synchronized boolean takeRequest() {
-		running = requested;
-		requested = false;
-		return running;
+	public void start() {
+		job.start();
 	}
 
 	private void analyzeAll() {
