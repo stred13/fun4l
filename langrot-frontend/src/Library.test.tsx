@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import type { Library, LibraryItem } from './api'
-import { fakeBackend, open, page, Problem } from './test-backend'
+import { fakeBackend, mine, open, page, Problem } from './test-backend'
 
 // US-14
 
@@ -115,4 +115,20 @@ test('continues an analysis that stopped', async () => {
   open('/library')
   await userEvent.click(await screen.findByRole('button', { name: 'Continue the analysis' }))
   await vi.waitFor(() => expect(screen.queryByText(/not analyzed yet/)).toBeNull())
+})
+
+// US-16
+test('saves an item to the collection that I choose', async () => {
+  const calls = fakeBackend({
+    'GET /collections': [mine, { ...mine, id: 2, name: 'Travel', isDefault: false }],
+    'GET /library': library(),
+    'GET /rules': rules,
+    'GET /library/items': page([train]),
+    'POST /library/items/1/save?collectionId=2': { textId: 7 },
+  })
+  open('/library')
+  await userEvent.selectOptions(await screen.findByLabelText('Save texts to'), 'Travel')
+  await userEvent.click(screen.getByRole('button', { name: /^Save to my texts/ }))
+  await screen.findByRole('link', { name: 'Open the text' })
+  expect(calls.filter((call) => call.method === 'POST')).toHaveLength(1)
 })

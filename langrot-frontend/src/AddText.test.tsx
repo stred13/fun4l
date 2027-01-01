@@ -1,14 +1,14 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
-import { fakeBackend, open, page, Problem, rule, sentence, text } from './test-backend'
+import { fakeBackend, open, openCollection, page, Problem, rule, sentence, text } from './test-backend'
 
 // US-1
 
 test('saves a text with its note and source and shows its sentences', async () => {
   const saved = text({ id: 7, note: 'weather', sentences: [sentence('It rains.'), sentence('We stay.', { id: 2 })] })
-  const calls = fakeBackend({ 'GET /texts?page=0': page([]), 'POST /texts': saved, 'GET /texts/7': saved })
-  open('/')
+  const calls = fakeBackend({ 'GET /texts?collectionId=1&page=0': page([]), 'POST /texts': saved, 'GET /texts/7': saved })
+  await openCollection()
   await userEvent.type(screen.getByLabelText('Text'), 'It rains. We stay.')
   await userEvent.type(screen.getByLabelText('Note (optional)'), 'weather')
   await userEvent.type(screen.getByLabelText('Source (optional)'), 'a friend')
@@ -22,12 +22,13 @@ test('saves a text with its note and source and shows its sentences', async () =
     content: 'It rains. We stay.',
     note: 'weather',
     source: 'a friend',
+    collectionId: 1,
   })
 })
 
 test('rejects a blank or too long text with a clear message', async () => {
-  const calls = fakeBackend({ 'GET /texts?page=0': page([]) })
-  open('/')
+  const calls = fakeBackend({ 'GET /texts?collectionId=1&page=0': page([]) })
+  await openCollection()
   await userEvent.type(screen.getByLabelText('Text'), '   ')
   await userEvent.click(screen.getByRole('button', { name: 'Save' }))
   expect((await screen.findByRole('alert')).textContent).toBe('Enter a text first.')
@@ -60,10 +61,10 @@ test('a text that is not analyzed yet can be analyzed again', async () => {
 
 test('lists texts in pages', async () => {
   fakeBackend({
-    'GET /texts?page=0': page([text({ content: 'New text' })], { totalPages: 2 }),
-    'GET /texts?page=1': page([text({ content: 'Old text' })], { page: 1, totalPages: 2 }),
+    'GET /texts?collectionId=1&page=0': page([text({ content: 'New text' })], { totalPages: 2 }),
+    'GET /texts?collectionId=1&page=1': page([text({ content: 'Old text' })], { page: 1, totalPages: 2 }),
   })
-  open('/texts')
+  await openCollection()
   await screen.findByRole('link', { name: 'New text' })
   await userEvent.click(screen.getByRole('link', { name: 'Next →' }))
   await screen.findByRole('link', { name: 'Old text' })
@@ -72,7 +73,7 @@ test('lists texts in pages', async () => {
 
 test('says when the backend is not running', async () => {
   fakeBackend({})
-  open('/')
+  await openCollection()
   expect((await screen.findByRole('alert')).textContent).toContain('cannot be reached')
 })
 
@@ -86,8 +87,8 @@ const preview = {
 }
 
 test('Analyze shows the sentences with their grammar and words, and saves nothing', async () => {
-  const calls = fakeBackend({ 'GET /texts?page=0': page([]), 'POST /texts/preview': preview })
-  open('/')
+  const calls = fakeBackend({ 'GET /texts?collectionId=1&page=0': page([]), 'POST /texts/preview': preview })
+  await openCollection()
   await userEvent.type(screen.getByLabelText('Text'), 'We went home. Hi.')
   await userEvent.click(screen.getByRole('button', { name: 'Analyze' }))
 
@@ -102,19 +103,19 @@ test('Analyze shows the sentences with their grammar and words, and saves nothin
 
   await userEvent.click(result.getByRole('button', { name: 'Show the grammar of: Hi.' }))
   result.getByText('No grammar rule was found in this sentence.')
-  expect(window.location.pathname).toBe('/')
+  expect(window.location.pathname).toBe('/collections/1')
   expect(calls.filter((call) => call.method === 'POST').map((call) => call.path)).toEqual(['/texts/preview'])
 })
 
 test('the analysis disappears when the text changes, and Save still works after it', async () => {
   const saved = text({ id: 7 })
   const calls = fakeBackend({
-    'GET /texts?page=0': page([]),
+    'GET /texts?collectionId=1&page=0': page([]),
     'POST /texts/preview': preview,
     'POST /texts': saved,
     'GET /texts/7': saved,
   })
-  open('/')
+  await openCollection()
   await userEvent.type(screen.getByLabelText('Text'), body)
   await userEvent.click(screen.getByRole('button', { name: 'Analyze' }))
   await screen.findByRole('region', { name: 'Analysis' })
@@ -129,15 +130,16 @@ test('the analysis disappears when the text changes, and Save still works after 
     content: body + '!',
     note: 'n',
     source: '',
+    collectionId: 1,
   })
 })
 
 test('Analyze explains what is wrong', async () => {
   fakeBackend({
-    'GET /texts?page=0': page([]),
+    'GET /texts?collectionId=1&page=0': page([]),
     'POST /texts/preview': new Problem(503, 'The analyzer is not available.'),
   })
-  open('/')
+  await openCollection()
   await userEvent.click(screen.getByRole('button', { name: 'Analyze' }))
   expect((await screen.findByRole('alert')).textContent).toBe('Enter a text first.')
   await userEvent.type(screen.getByLabelText('Text'), body)

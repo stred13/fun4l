@@ -19,6 +19,8 @@ export function TextPage({ id }: { id: string }) {
 
   if (!text) return <Loading error={error} />
 
+  const collection = `/collections/${text.collection.id}`
+
   const analyzeAgain = () =>
     analysis.run(async () => setData(await request<TextDetail>('POST', `/texts/${id}/analyze`)))
 
@@ -26,7 +28,7 @@ export function TextPage({ id }: { id: string }) {
     if (!window.confirm('Delete this text with its sentences and rules? You cannot undo this.')) return
     void deletion.run(async () => {
       await request('DELETE', `/texts/${id}`)
-      navigate('/texts', { replace: true })
+      navigate(collection, { replace: true })
     })
   }
 
@@ -48,7 +50,7 @@ export function TextPage({ id }: { id: string }) {
 
   return (
     <>
-      <Link href="/texts">← All texts</Link>
+      <Link href={collection}>← {text.collection.name}</Link>
       <h1>Text</h1>
       {editing ? (
         <EditText

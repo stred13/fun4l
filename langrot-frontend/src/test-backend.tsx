@@ -1,11 +1,13 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
-import type { RuleTag, Sentence, TextDetail } from './api'
+import type { Collection, RuleTag, Sentence, TextDetail } from './api'
 import { App } from './App'
 
 export type Call = { method: string; path: string; body: unknown }
 
 type Answer = unknown | ((call: Call) => unknown)
+
+export const mine: Collection = { id: 1, name: 'My texts', isDefault: true, texts: 0 }
 
 /** An answer with an error status. */
 export class Problem {
@@ -18,7 +20,12 @@ export class Problem {
 /** Replaces the backend. The keys look like "GET /texts/1". Returns the list of calls. */
 export function fakeBackend(answers: Record<string, Answer>) {
   const calls: Call[] = []
-  answers = { 'GET /texts/pending': { pending: 0, running: false }, ...answers }
+  answers = {
+    'GET /texts/pending': { pending: 0, running: false },
+    'GET /collections': [mine],
+    'GET /collections/1': mine,
+    ...answers,
+  }
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
     const call = {
       method: init.method!,
@@ -39,6 +46,12 @@ export function fakeBackend(answers: Record<string, Answer>) {
 export function open(path: string) {
   window.history.replaceState(null, '', path)
   return render(<App />)
+}
+
+/** Opens a collection and waits for its forms. */
+export async function openCollection() {
+  open('/collections/1')
+  await screen.findByRole('heading', { name: 'Add text' })
 }
 
 export function page<T>(items: T[], { page = 0, totalPages = 1 } = {}) {
@@ -65,6 +78,7 @@ export function text(more: Partial<TextDetail> = {}): TextDetail {
     status: 'ANALYZED',
     createdAt: '2026-12-31T10:00:00Z',
     hasCorrections: false,
+    collection: { id: 1, name: 'My texts' },
     sentences: [sentence('It rains.')],
     ...more,
   }

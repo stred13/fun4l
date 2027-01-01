@@ -3,6 +3,7 @@ import {
   request,
   useAction,
   useLoad,
+  type Collection,
   type Library,
   type LibraryItem,
   type LibrarySource,
@@ -133,6 +134,8 @@ function Items({ library }: { library: Library }) {
     if (value) filters.set(name, value)
   }
   const rules = useLoad<RuleSummary[]>('/rules')
+  const collections = useLoad<Collection[]>('/collections')
+  const [collectionId, setCollectionId] = useState<number>()
 
   const address = (base: URLSearchParams, toPage: number) => {
     const next = new URLSearchParams(base)
@@ -183,12 +186,32 @@ function Items({ library }: { library: Library }) {
         )}
         {select('ruleId', 'Grammar rule', 'All rules', <RuleOptions rules={rules.data ?? []} />)}
       </div>
-      <ErrorMessage>{rules.error}</ErrorMessage>
+      {collections.data && collections.data.length > 1 && (
+        <label className="filter">
+          Save texts to
+          <select
+            value={collectionId ?? collections.data.find((c) => c.isDefault)?.id}
+            onChange={(e) => setCollectionId(Number(e.target.value))}
+          >
+            {collections.data.map((collection) => (
+              <option key={collection.id} value={collection.id}>
+                {collection.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <ErrorMessage>{rules.error ?? collections.error}</ErrorMessage>
       {!data && <Loading error={error} />}
       {data?.totalItems === 0 && <p>Nothing in the library fits these filters.</p>}
       <ul className="cards">
         {data?.items.map((item) => (
-          <Item key={item.id} item={item} topic={library.topics.find((topic) => topic.id === item.topic)?.name} />
+          <Item
+            key={item.id}
+            item={item}
+            topic={library.topics.find((topic) => topic.id === item.topic)?.name}
+            collectionId={collectionId}
+          />
         ))}
       </ul>
       {data && <Pager page={page} totalPages={data.totalPages} href={(p) => `/library${address(filters, p)}`} />}
@@ -196,14 +219,14 @@ function Items({ library }: { library: Library }) {
   )
 }
 
-function Item({ item, topic }: { item: LibraryItem; topic?: string }) {
+function Item({ item, topic, collectionId }: { item: LibraryItem; topic?: string; collectionId?: number }) {
   const [textId, setTextId] = useState(item.textId)
   const saving = useAction()
   const turns = item.content.split('\n\n')
 
   const save = () =>
     saving.run(async () => {
-      setTextId((await request<{ textId: number }>('POST', `/library/items/${item.id}/save`)).textId)
+      setTextId((await request<{ textId: number }>('POST', `/library/items/${item.id}/save${collectionId ? `?collectionId=${collectionId}` : ''}`)).textId)
     })
 
   return (

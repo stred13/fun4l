@@ -18,7 +18,7 @@ function firstPart(content: string) {
 }
 
 /** A form for a text that is typed, pasted or read from a PDF file. */
-export function AddText({ onSavedParts }: { onSavedParts: () => void }) {
+export function AddText({ collectionId, onSavedParts }: { collectionId: number; onSavedParts: () => void }) {
   const [values, setValues] = useState(EMPTY)
   const [pdf, setPdf] = useState<{ name: string; pages: number }>()
   const [savedParts, setSavedParts] = useState<number>()
@@ -74,13 +74,13 @@ export function AddText({ onSavedParts }: { onSavedParts: () => void }) {
     if (problem) return setError(problem)
     start('save', async () => {
       if (isLong) {
-        const { parts } = await request<{ parts: number }>('POST', '/texts/parts', values)
+        const { parts } = await request<{ parts: number }>('POST', '/texts/parts', { ...values, collectionId })
         setValues(EMPTY)
         setPdf(undefined)
         setSavedParts(parts)
         onSavedParts()
       } else {
-        const text = await request<TextDetail>('POST', '/texts', values)
+        const text = await request<TextDetail>('POST', '/texts', { ...values, collectionId })
         navigate(`/texts/${text.id}`)
       }
     })

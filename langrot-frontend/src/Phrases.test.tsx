@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import type { FoundPhrase, Phrase } from './api'
-import { fakeBackend, open, page, Problem, rule, sentence, text } from './test-backend'
+import { fakeBackend, open, openCollection, page, Problem, rule, sentence, text } from './test-backend'
 
 // US-15
 
@@ -39,11 +39,11 @@ test('a text shows its phrases with their meanings and highlights them', async (
 
 test('a text that is not saved shows its phrases too', async () => {
   fakeBackend({
-    'GET /texts?page=0': page([]),
+    'GET /texts?collectionId=1&page=0': page([]),
     'POST /texts/preview': { sentences: [analyzed, sentence('It rains.')] },
   })
-  open('/texts')
-  await userEvent.type(await screen.findByLabelText(/^Text/), body)
+  await openCollection()
+  await userEvent.type(await screen.findByLabelText('Text'), body)
   await userEvent.click(screen.getByRole('button', { name: 'Analyze' }))
   await userEvent.click(await screen.findByRole('button', { name: /make a decision/ }))
   expect(marked()).toEqual(['made', 'decision'])

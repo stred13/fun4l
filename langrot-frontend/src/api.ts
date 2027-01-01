@@ -2,6 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 
 export type Page<T> = { items: T[]; page: number; totalPages: number; totalItems: number }
 
+/** Every text is in one collection. */
+export type Collection = { id: number; name: string; isDefault: boolean; texts: number }
+
 export type TextStatus = 'PENDING' | 'ANALYZED' | 'FAILED'
 
 export type TextSummary = {
@@ -54,7 +57,11 @@ export type Suggestion = {
 
 export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag[]; phrases: FoundPhrase[] }
 
-export type TextDetail = TextSummary & { hasCorrections: boolean; sentences: Sentence[] }
+export type TextDetail = TextSummary & {
+  hasCorrections: boolean
+  collection: { id: number; name: string }
+  sentences: Sentence[]
+}
 
 /** The analysis of a text that is not saved. */
 export type TextPreview = { sentences: Omit<Sentence, 'id'>[] }

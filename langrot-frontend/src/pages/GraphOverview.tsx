@@ -132,7 +132,7 @@ function Sentences({ graph, withRules, selected, onSelect }: Props) {
             'None of your sentences uses the selected rules.'
           ) : (
             <>
-              You have no sentences yet. <Link href="/texts">Add a text</Link> first.
+              You have no sentences yet. <Link href="/">Add a text to a collection</Link> first.
             </>
           )}
         </p>

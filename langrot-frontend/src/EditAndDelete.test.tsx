@@ -39,7 +39,7 @@ test('warns that a new text loses the corrections', async () => {
 })
 
 test('deletes a text only after a confirmation', async () => {
-  const calls = fakeBackend({ 'GET /texts/1': corrected, 'DELETE /texts/1': undefined, 'GET /texts?page=0': page([]) })
+  const calls = fakeBackend({ 'GET /texts/1': corrected, 'DELETE /texts/1': undefined, 'GET /texts?collectionId=1&page=0': page([]) })
   const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
   open('/texts/1')
   await userEvent.click(await screen.findByRole('button', { name: 'Delete' }))
@@ -47,6 +47,6 @@ test('deletes a text only after a confirmation', async () => {
 
   confirm.mockReturnValue(true)
   await userEvent.click(screen.getByRole('button', { name: 'Delete' }))
-  await waitFor(() => expect(window.location.pathname).toBe('/texts'))
-  await screen.findByText(/You have no texts yet/)
+  await waitFor(() => expect(window.location.pathname).toBe('/collections/1'))
+  await screen.findByText(/has no texts yet/)
 })

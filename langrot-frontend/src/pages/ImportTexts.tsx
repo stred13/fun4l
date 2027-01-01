@@ -12,10 +12,10 @@ const DUPLICATES = [
 
 const count = (n: number) => `${n.toLocaleString('en')} ${n === 1 ? 'text' : 'texts'}`
 
-type Props = { pending?: Pending; reloadPending: () => void; onChanged: () => void }
+type Props = { collectionId: number; pending?: Pending; reloadPending: () => void; onChanged: () => void }
 
 /** Imports a CSV file and shows how many texts still wait for their analysis. */
-export function ImportTexts({ pending, reloadPending, onChanged }: Props) {
+export function ImportTexts({ collectionId, pending, reloadPending, onChanged }: Props) {
   const [file, setFile] = useState<File>()
   const [duplicates, setDuplicates] = useState('SKIP')
   const [result, setResult] = useState<ImportResult>()
@@ -29,6 +29,7 @@ export function ImportTexts({ pending, reloadPending, onChanged }: Props) {
     const form = new FormData()
     form.set('file', file)
     form.set('duplicates', duplicates)
+    form.set('collectionId', String(collectionId))
     void run(async () => {
       setResult(await request<ImportResult>('POST', '/texts/import', form))
       onChanged()
@@ -51,7 +52,7 @@ export function ImportTexts({ pending, reloadPending, onChanged }: Props) {
             <input type="file" accept=".csv,.txt,text/csv,text/plain" onChange={(e) => setFile(e.target.files?.[0])} />
           </label>
           <fieldset>
-            <legend>If I already have a text</legend>
+            <legend>If I already have a text, in any collection</legend>
             {DUPLICATES.map(({ value, label }) => (
               <label key={value} className="radio">
                 <input

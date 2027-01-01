@@ -18,7 +18,7 @@ const pause = (ms: number) => act(() => new Promise((resolve) => setTimeout(reso
 
 test('searches once after a pause and groups the results', async () => {
   const calls = fakeBackend({
-    'GET /texts?page=0': page([]),
+    'GET /texts?collectionId=1&page=0': page([]),
     'GET /rules': rules,
     'GET /search?q=mark': results('The market opens.'),
   })
@@ -36,7 +36,7 @@ test('searches once after a pause and groups the results', async () => {
 })
 
 test('does not search for one character', async () => {
-  const calls = fakeBackend({ 'GET /texts?page=0': page([]) })
+  const calls = fakeBackend({ 'GET /texts?collectionId=1&page=0': page([]) })
   open('/')
   await userEvent.type(box(), 'm ')
   await pause(300)
@@ -82,7 +82,7 @@ test('opening a result empties the box, and the back button brings the search ba
 })
 
 test('opening a link right after typing stays on that page', async () => {
-  fakeBackend({ 'GET /texts?page=0': page([]), 'GET /rules': rules })
+  fakeBackend({ 'GET /texts?collectionId=1&page=0': page([]), 'GET /rules': rules })
   open('/')
   await userEvent.type(box(), 'mark')
   await userEvent.click(screen.getByRole('link', { name: 'Rules' }))

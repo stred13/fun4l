@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
-import { fakeBackend, open, page, Problem, text } from './test-backend'
+import { fakeBackend, openCollection, page, Problem, text } from './test-backend'
 
 // US-13
 
@@ -13,12 +13,12 @@ const long = 'It rains. '.repeat(1500)
 test('puts the text of a PDF into the form without saving it', async () => {
   const saved = text({ id: 7 })
   const calls = fakeBackend({
-    'GET /texts?page=0': page([]),
+    'GET /texts?collectionId=1&page=0': page([]),
     'POST /texts/read-pdf': { text: 'It rains.\n\nWe stay.', pages: 2 },
     'POST /texts': saved,
     'GET /texts/7': saved,
   })
-  open('/')
+  await openCollection()
   await choose()
   await screen.findByText(/Read 2 pages of story.pdf/)
   expect(field('Text').value).toBe('It rains.\n\nWe stay.')
@@ -34,13 +34,14 @@ test('puts the text of a PDF into the form without saving it', async () => {
     content: 'It rains.\n\nWe stay. Yes.',
     note: '',
     source: 'story.pdf',
+    collectionId: 1,
   })
 })
 
 test('asks before it replaces a text, and keeps my source', async () => {
-  const calls = fakeBackend({ 'GET /texts?page=0': page([]), 'POST /texts/read-pdf': { text: 'New.', pages: 1 } })
+  const calls = fakeBackend({ 'GET /texts?collectionId=1&page=0': page([]), 'POST /texts/read-pdf': { text: 'New.', pages: 1 } })
   const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
-  open('/')
+  await openCollection()
   await userEvent.type(field('Text'), 'Mine')
   await userEvent.type(field('Source (optional)'), 'a book')
   await choose()
@@ -56,7 +57,7 @@ test('asks before it replaces a text, and keeps my source', async () => {
 test('a long text is saved as several texts, and Analyze shows its start', async () => {
   let saved = false
   const calls = fakeBackend({
-    'GET /texts?page=0': () => page(saved ? [text({ content: 'First part' })] : []),
+    'GET /texts?collectionId=1&page=0': () => page(saved ? [text({ content: 'First part' })] : []),
     'POST /texts/read-pdf': { text: long, pages: 9 },
     'POST /texts/preview': { sentences: [{ text: 'It rains.', words: [], rules: [], phrases: [] }] },
     'POST /texts/parts': () => {
@@ -64,7 +65,7 @@ test('a long text is saved as several texts, and Analyze shows its start', async
       return { parts: 2 }
     },
   })
-  open('/')
+  await openCollection()
   await choose()
   await screen.findByText(/splits it into several texts/)
   await userEvent.click(screen.getByRole('button', { name: 'Analyze' }))
@@ -85,8 +86,8 @@ test('a long text is saved as several texts, and Analyze shows its start', async
 })
 
 test('says why a PDF cannot be read and keeps the form', async () => {
-  fakeBackend({ 'GET /texts?page=0': page([]), 'POST /texts/read-pdf': new Problem(400, 'The PDF has a password.') })
-  open('/')
+  fakeBackend({ 'GET /texts?collectionId=1&page=0': page([]), 'POST /texts/read-pdf': new Problem(400, 'The PDF has a password.') })
+  await openCollection()
   await choose()
   expect((await screen.findByRole('alert')).textContent).toBe('The PDF has a password.')
   expect(field('Source (optional)').value).toBe('')
