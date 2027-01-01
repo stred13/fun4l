@@ -73,6 +73,8 @@ public class FakeAnalyzer {
 			byte[] body = json.writeValueAsBytes(
 					Map.of("sentences", sentences.stream().map(Sentence::toJson).toList()));
 			exchange.getResponseHeaders().add("Content-Type", "application/json");
+			// Otherwise the backend may use a connection that a stop has closed.
+			exchange.getResponseHeaders().add("Connection", "close");
 			exchange.sendResponseHeaders(status, body.length);
 			exchange.getResponseBody().write(body);
 			exchange.close();
