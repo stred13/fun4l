@@ -115,11 +115,7 @@ class PhraseService {
 
 	/** The analyzer gives the base forms, so that "made a decision" is found as "make a decision" too. */
 	Phrase add(Kind kind, String text, List<Meaning> meanings, String meaningVi) {
-		String key = PhraseWords.key(analyzer.analyze(LANGUAGE, text)
-			.sentences()
-			.stream()
-			.flatMap(sentence -> sentence.words().stream())
-			.map(word -> word.lemma().replace('\u2019', '\'')));
+		String key = PhraseWords.key(analyzer.analyze(LANGUAGE, text));
 		int words = key.isEmpty() ? 0 : key.split(" ").length;
 		if (words < 2 || words > MAX_WORDS) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,

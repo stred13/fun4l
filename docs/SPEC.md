@@ -14,7 +14,7 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - A graph of all sentences with a word, phrasal verb or collocation that I choose
 - Rule explanations in English and Vietnamese
 - A library of English sentences and conversations from open sources, sorted by topic
-- A dataset of phrasal verbs and collocations, which are found in my texts
+- A dataset of phrasal verbs and collocations, which are found in my texts and in the library
 - Collections of texts
 
 **Not in version 1. Do not build these:**
@@ -203,7 +203,7 @@ As a learner, I want to browse English sentences and conversations by category a
 - The download and the analysis run in the background. I can use the app meanwhile and see how many items are still waiting. If the download fails, the page says so, nothing is saved, and I can try again. If the analyzer is unavailable, one button continues the analysis later.
 - Every item has one of 13 fixed topics, such as *Travel and transport*. DailyDialog has its own topics. A Tatoeba sentence gets its topic from its tags, or else from a fixed list of words. A sentence that fits no topic or several is left out.
 - From Tatoeba the app takes about 20,000 sentences, the same number for each topic, with tagged sentences first. Sentences with vulgar words or with tags such as *vulgar*, *archaic* or *unnatural* are left out. From DailyDialog it takes all conversations, each one once.
-- I can filter by type (sentence or conversation), topic and grammar rule, in any combination. There are 20 items per page, and the filters are in the address.
+- I can filter by type (sentence or conversation), topic, grammar rule, and word or phrase (US-15), in any combination. There are 20 items per page, and the filters are in the address.
 - "Save to my texts" makes a normal text with the source and licence filled in. The item then shows a link to this text. If I delete the text, I can save the item again.
 - Until I save an item, it is not in my texts, search, rule examples or graph.
 - In a saved conversation every turn is a paragraph of its own, without the names of the speakers, so that the analysis is not disturbed.
@@ -220,6 +220,9 @@ As a learner, I want the app to know phrasal verbs and collocations and to find 
 - I can edit the definitions, examples and Vietnamese meaning of every phrase, and delete a phrase. An update of the app does not change or bring back what I edited or deleted.
 - The phrases page lists all phrases, 20 per page, with a search and filters for the kind and for my own ones. The page of a phrase lists my sentences that have it.
 - The app suggests new collocations: a verb or adjective with a noun that stand together in at least 3 of my sentences, and much more often than by chance. I see examples, and can add a suggestion with a definition or ignore it. Suggestions are only guesses, so they are kept apart from the phrases.
+
+- The library is searched for phrases too. The page of a phrase shows the first 5 library items that have it, which I can save to my texts, and a link to all of them on the Library page.
+- On the Library page I can type a word or phrase, also one that the app does not know. It is found in any form, highlighted, and combined with the other filters. An item is found after its analysis, so items from before this feature need a new one, which one button starts.
 
 ### US-16 Sort texts into collections
 
@@ -246,6 +249,7 @@ As a learner, I want to put my texts into collections, so that texts about the s
 | `vocabulary` | `id`, `language`, `lemma`, `pos`, `meaning_en`, `meaning_vi`, `status`; unique on `language, lemma, pos` |
 | `library_item` | `id`, `language`, `source` (`tatoeba`, `dailydialog`), `external_id`, `type` (`SENTENCE`, `CONVERSATION`), `topic`, `content`, `status`, `text_id` (the saved text); unique on `source, external_id` |
 | `library_item_rule` | `item_id`, `rule_id` |
+| `library_item_words` | `item_id`, `terms` (every form and base form, indexed), `sentences` (JSON with the words of each sentence) |
 | `phrase` | `id`, `language`, `kind` (`PHRASAL_VERB`, `COLLOCATION`), `text`, `match_key` (the words to find, such as `make decision`), `source` (`WIKTIONARY`, `APP`, `MINE`), `meaning_vi`, `hidden`; unique on `language, match_key` |
 | `phrase_meaning` | `phrase_id`, `position`, `definition`, `example` |
 | `ignored_suggestion` | `language`, `match_key` |
@@ -546,7 +550,7 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `GET /api/library` | Sources with their state, topics, and the number of waiting items |
 | `POST /api/library/sources/{id}` | Download the content of a source in the background |
 | `POST /api/library/analyze` | Continue the analysis of waiting items |
-| `GET /api/library/items?type=&topic=&ruleId=&page=` | Filtered items |
+| `GET /api/library/items?type=&topic=&ruleId=&phrase=&page=` | Filtered items |
 | `POST /api/library/items/{id}/save` | Save an item as a text |
 | `GET /api/phrases?kind=&source=&q=&page=`, `POST /api/phrases` | Phrases, add a phrase |
 | `GET`, `PATCH`, `DELETE /api/phrases/{id}`; `GET /api/phrases/{id}/sentences` | One phrase, and my sentences with it |
@@ -585,4 +589,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 10 | PDF reader: US-13 | I can choose a PDF, correct its text, and save it, also if it is longer than one text can be |
 | 11 | Library: US-14 | I can download both sources, find a conversation about travel, and save it to my texts |
 | 12 | Phrases: US-15 | I can see the phrasal verbs and collocations in a text with their meanings, and add my own |
-| 13 | Collections: US-16 | I can sort my texts into collections from the front page |
+| 13 | Collections and phrases in the library: US-16, US-15 | I can sort my texts into collections from the front page, and find *give up* in the library in any form |

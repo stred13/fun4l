@@ -30,3 +30,6 @@ databaseChangeLog:
   - include:
       file: 010-collections.sql
       relativeToChangelogFile: true
+  - include:
+      file: 011-library-words.sql
+      relativeToChangelogFile: true

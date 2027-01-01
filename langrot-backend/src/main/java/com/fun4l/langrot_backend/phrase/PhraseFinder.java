@@ -4,10 +4,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
+import com.fun4l.langrot_backend.analyzer.Analysis;
+import com.fun4l.langrot_backend.analyzer.AnalyzerClient;
+import com.fun4l.langrot_backend.analyzer.AnalyzerException;
 import com.fun4l.langrot_backend.phrase.Phrase.Kind;
 import com.fun4l.langrot_backend.phrase.Phrase.Meaning;
 import com.fun4l.langrot_backend.phrase.Phrase.Source;
@@ -22,13 +26,19 @@ public class PhraseFinder {
 
 	private static final String PARTICLE_RULE = "phrasal-verb";
 
+	/** The id of words that are no known phrase. */
+	private static final long UNKNOWN = 0;
+
 	private final JdbcClient jdbc;
+
+	private final AnalyzerClient analyzer;
 
 	/** All phrases in memory. Null after a change. */
 	private PhraseMatcher all;
 
-	PhraseFinder(JdbcClient jdbc) {
+	PhraseFinder(JdbcClient jdbc, AnalyzerClient analyzer) {
 		this.jdbc = jdbc;
+		this.analyzer = analyzer;
 	}
 
 	/** @param matches one list of spans for each place, because the words may be separated */
@@ -46,7 +56,20 @@ public class PhraseFinder {
 
 	/** The places of one phrase, unless it is only a part of a longer phrase there. */
 	List<Span> places(Phrase phrase, Sentence sentence) {
-		return find(matcher(), sentence).stream()
+		return places(phrase, find(matcher(), sentence));
+	}
+
+	/** The same for a sentence that is not saved as a text. The phrase can come from {@link #search}. */
+	public List<Span> places(Phrase phrase, String text, List<Analysis.Word> words, List<List<Span>> particles) {
+		PhraseMatcher matcher = phrase.id() == UNKNOWN ? new PhraseMatcher(List.of(phrase)) : matcher();
+		return places(phrase, matcher.find(text, words.stream()
+			.map(word -> new PhraseMatcher.Word(new Span(word.start(), word.end()), word.form(), word.lemma(), word.pos(),
+					word.features()))
+			.toList(), particles));
+	}
+
+	private static List<Span> places(Phrase phrase, List<PhraseMatcher.Found> all) {
+		return all.stream()
 			.filter(found -> found.phrase().id() == phrase.id())
 			.flatMap(found -> found.matches().stream())
 			.flatMap(List::stream)
@@ -66,6 +89,45 @@ public class PhraseFinder {
 			.flatMap(tag -> tag.getSpans().stream())
 			.toList();
 		return matcher.find(sentence.getBody(), words, particles);
+	}
+
+	/** The verbs and particles that the analyzer found, which {@link #places} needs. */
+	public static List<List<Span>> particlesOf(Analysis.Sentence sentence) {
+		return sentence.rules()
+			.stream()
+			.filter(rule -> rule.id().equals(PARTICLE_RULE))
+			.flatMap(rule -> rule.matches().stream())
+			.toList();
+	}
+
+	/**
+	 * The phrase that the learner typed, in any form. Words that are no known phrase can be searched too. Empty if there is
+	 * no word to search.
+	 */
+	public Optional<Phrase> search(String typed) {
+		String plain = typed.strip().replaceAll("\\s+", " ");
+		String key = PhraseWords.key(plain);
+		return known(plain, key).or(() -> {
+			String baseForms = baseForms(plain, key);
+			return known(plain, baseForms)
+				.or(() -> baseForms.isEmpty() ? Optional.empty() : Optional.of(new Phrase(UNKNOWN, Kind.COLLOCATION, plain,
+						baseForms, Source.MINE, null, List.of())));
+		});
+	}
+
+	private Optional<Phrase> known(String text, String key) {
+		return matcher().phrases()
+			.filter(phrase -> phrase.text().equalsIgnoreCase(text) || phrase.key().equals(key))
+			.findFirst();
+	}
+
+	private String baseForms(String text, String otherwise) {
+		try {
+			return PhraseWords.key(analyzer.analyze(PhraseCatalog.LANGUAGE, text));
+		}
+		catch (AnalyzerException e) {
+			return otherwise;
+		}
 	}
 
 	private synchronized PhraseMatcher matcher() {

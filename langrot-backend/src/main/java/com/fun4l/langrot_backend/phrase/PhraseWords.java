@@ -8,6 +8,8 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import com.fun4l.langrot_backend.analyzer.Analysis;
+
 /** Finds the words of a phrase that a sentence must have. */
 final class PhraseWords {
 
@@ -26,7 +28,14 @@ final class PhraseWords {
 		return key(Stream.of(NOT_A_WORD.split(plain)));
 	}
 
-	static String key(Stream<String> words) {
+	static String key(Analysis analysis) {
+		return key(analysis.sentences()
+			.stream()
+			.flatMap(sentence -> sentence.words().stream())
+			.map(word -> word.lemma().replace('\u2019', '\'')));
+	}
+
+	private static String key(Stream<String> words) {
 		List<String> all = words.map(word -> word.toLowerCase(Locale.ROOT)).filter(word -> !word.isEmpty()).toList();
 		return all.stream().filter(word -> !LEFT_OUT.contains(word)).collect(Collectors.joining(" "));
 	}

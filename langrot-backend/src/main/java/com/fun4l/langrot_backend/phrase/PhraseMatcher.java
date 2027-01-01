@@ -41,6 +41,10 @@ final class PhraseMatcher {
 		}
 	}
 
+	Stream<Phrase> phrases() {
+		return byFirstWord.values().stream().flatMap(List::stream);
+	}
+
 	/** A word of a sentence, as the analyzer found it. */
 	record Word(Span span, String form, String lemma, String pos, String features) {
 
@@ -162,7 +166,7 @@ final class PhraseMatcher {
 
 		List<Integer> collocation(List<String> phrase, int first) {
 			Word head = words.get(first);
-			if (head.pos().equals("AUX") && !head.isVerb()) {
+			if (phrase.size() > 1 && head.pos().equals("AUX") && !head.isVerb()) {
 				return List.of();
 			}
 			var places = new ArrayList<>(List.of(first));

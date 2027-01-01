@@ -27,7 +27,7 @@ public record Phrase(long id, Kind kind, String text, String key, Source source,
 	public record Meaning(String definition, String example) {
 	}
 
-	List<String> words() {
+	public List<String> words() {
 		return List.of(key.split(" "));
 	}
 

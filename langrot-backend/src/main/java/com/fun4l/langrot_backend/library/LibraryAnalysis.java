@@ -13,7 +13,7 @@ import com.fun4l.langrot_backend.analyzer.Analysis;
 import com.fun4l.langrot_backend.analyzer.AnalyzerClient;
 import com.fun4l.langrot_backend.analyzer.AnalyzerException;
 
-/** Finds the grammar rules of all waiting items in the background, so that the library can be filtered by rule. */
+/** Analyzes all waiting items in the background, so that the library can be filtered by rule and phrase. */
 @Service
 class LibraryAnalysis {
 
@@ -25,13 +25,16 @@ class LibraryAnalysis {
 
 	private final AnalyzerClient analyzer;
 
+	private final LibraryWords words;
+
 	private final TransactionTemplate transaction;
 
 	private final BackgroundJob job = new BackgroundJob("library-analysis", this::analyzeAll);
 
-	LibraryAnalysis(JdbcClient jdbc, AnalyzerClient analyzer, TransactionTemplate transaction) {
+	LibraryAnalysis(JdbcClient jdbc, AnalyzerClient analyzer, LibraryWords words, TransactionTemplate transaction) {
 		this.jdbc = jdbc;
 		this.analyzer = analyzer;
+		this.words = words;
 		this.transaction = transaction;
 	}
 
@@ -51,7 +54,7 @@ class LibraryAnalysis {
 		for (List<Waiting> items = waitingAfter(lastId); !items.isEmpty(); items = waitingAfter(lastId)) {
 			for (Waiting item : items) {
 				try {
-					save(item.id(), analyzer.analyze(item.language(), item.content()));
+					save(item, analyzer.analyze(item.language(), item.content()));
 				}
 				catch (AnalyzerException.Unavailable e) {
 					log.warn("The analyzer is not available, so the rest of the library keeps waiting");
@@ -73,7 +76,8 @@ class LibraryAnalysis {
 				""").param("id", id).param("limit", BATCH).query(Waiting.class).list();
 	}
 
-	private void save(long id, Analysis analysis) {
+	private void save(Waiting item, Analysis analysis) {
+		long id = item.id();
 		List<String> rules = analysis.sentences()
 			.stream()
 			.flatMap(sentence -> sentence.rules().stream())
@@ -88,6 +92,7 @@ class LibraryAnalysis {
 						ON CONFLICT DO NOTHING
 						""").param("id", id).param("rules", rules).update();
 			}
+			words.save(id, item.content(), analysis);
 			setStatus(id, "ANALYZED");
 		});
 	}

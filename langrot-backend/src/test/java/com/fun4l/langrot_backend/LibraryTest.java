@@ -236,6 +236,45 @@ class LibraryTest extends IntegrationTest {
 		mvc.perform(get("/api/library/items?type=MOVIE")).andExpect(status().isBadRequest());
 	}
 
+	/** US-15 */
+	@Test
+	void findsPhrasesInAnyForm() throws Exception {
+		String turns = "Do you smoke?\n\nNo, I gave it up.";
+		analyzer.returns(sentence("Do you smoke?").word("smoke", "smoke", "VERB"),
+				sentence("No, I gave it up.").word("No", "no", "INTJ").word("I", "I", "PRON").word("gave", "give", "VERB")
+					.word("it", "it", "PRON").word("up", "up", "ADP").rule("phrasal-verb", "gave", "up"));
+		dailyDialogHas(dialogue("train-0", "Health", "Do you smoke?", "No, I gave it up."));
+		load("dailydialog");
+		analyzer.returns(sentence("The doctor gave me water up there.").word("gave", "give", "VERB")
+			.word("me", "I", "PRON").word("water", "water", "NOUN").word("up", "up", "ADV"));
+		tatoebaHas("", "1|The doctor gave me water up there.");
+		load("tatoeba");
+
+		mvc.perform(get("/api/library/items?phrase=give up"))
+			.andExpect(jsonPath("$.totalItems").value(1))
+			.andExpect(jsonPath("$.items[0].highlights[*].start").value(contains(turns.indexOf("gave"), turns.indexOf("up."))))
+			.andExpect(jsonPath("$.items[0].highlights[0].end").value(turns.indexOf("gave") + 4));
+		mvc.perform(get("/api/library/items?phrase=give up&topic=travel")).andExpect(jsonPath("$.totalItems").value(0));
+		mvc.perform(get("/api/library/items?phrase=give up&type=CONVERSATION&page=1"))
+			.andExpect(jsonPath("$.totalItems").value(1))
+			.andExpect(jsonPath("$.items", hasSize(0)));
+		mvc.perform(get("/api/library/items")).andExpect(jsonPath("$.items[0].highlights", hasSize(0)));
+
+		// Another form, and words that are no known phrase.
+		analyzer.returns(sentence("gave up").word("gave", "give", "VERB").word("up", "up", "ADP"));
+		mvc.perform(get("/api/library/items?phrase=gave up")).andExpect(jsonPath("$.totalItems").value(1));
+		analyzer.returns(sentence("give water").word("give", "give", "VERB").word("water", "water", "NOUN"));
+		mvc.perform(get("/api/library/items?phrase=give water"))
+			.andExpect(jsonPath("$.items[*].content").value(contains("The doctor gave me water up there.")));
+		analyzer.returns(sentence("smoke").word("smoke", "smoke", "VERB"));
+		mvc.perform(get("/api/library/items?phrase=smoke")).andExpect(jsonPath("$.totalItems").value(1));
+		analyzer.returns();
+		mvc.perform(get("/api/library/items?phrase=?!")).andExpect(jsonPath("$.totalItems").value(0));
+		analyzer.stop();
+		mvc.perform(get("/api/library/items?phrase=give up")).andExpect(jsonPath("$.totalItems").value(1));
+		mvc.perform(get("/api/library/items?phrase=give water")).andExpect(jsonPath("$.totalItems").value(1));
+	}
+
 	/** US-16 */
 	@Test
 	void savesAnItemIntoACollection() throws Exception {

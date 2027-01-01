@@ -1,6 +1,8 @@
 package com.fun4l.langrot_backend.library;
 
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -44,8 +46,9 @@ class LibraryController {
 	@GetMapping("/items")
 	PageView<LibraryService.ItemView> items(@RequestParam(required = false) LibrarySource.Type type,
 			@RequestParam(required = false) String topic, @RequestParam(required = false) String ruleId,
+			@RequestParam(required = false) @Size(max = 100) @Pattern(regexp = "[^\\x00]*") String phrase,
 			@RequestParam(defaultValue = "0") @Min(0) int page) {
-		return library.find(type, topic, ruleId, page);
+		return library.find(type, topic, ruleId, phrase, page);
 	}
 
 	record Saved(long textId) {

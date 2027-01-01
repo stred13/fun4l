@@ -1,9 +1,11 @@
 package com.fun4l.langrot_backend.library;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -17,6 +19,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.fun4l.langrot_backend.library.LibrarySource.Item;
 import com.fun4l.langrot_backend.library.LibrarySource.Type;
+import com.fun4l.langrot_backend.phrase.Phrase;
+import com.fun4l.langrot_backend.phrase.PhraseFinder;
+import com.fun4l.langrot_backend.text.Span;
 import com.fun4l.langrot_backend.text.TextService;
 import com.fun4l.langrot_backend.web.PageView;
 
@@ -31,7 +36,7 @@ class LibraryService {
 	private static final int PAGE_SIZE = 20;
 
 	private static final String FILTER = """
-			FROM library_item i
+			FROM library_item i LEFT JOIN library_item_words w ON w.item_id = i.id
 			WHERE (:type::text IS NULL OR i.type = :type)
 			  AND (:topic::text IS NULL OR i.topic = :topic)
 			  AND (:ruleId::text IS NULL OR EXISTS (
@@ -46,6 +51,10 @@ class LibraryService {
 
 	private final LibraryAnalysis analysis;
 
+	private final LibraryWords words;
+
+	private final PhraseFinder phrases;
+
 	private final TextService texts;
 
 	private final JdbcClient jdbc;
@@ -59,12 +68,14 @@ class LibraryService {
 	/** DOWNLOADING or FAILED for a source whose last download did not finish well. */
 	private final Map<String, State> states = new HashMap<>();
 
-	LibraryService(List<LibrarySource> sources, LibraryTopics topics, LibraryAnalysis analysis, TextService texts,
-			JdbcClient jdbc, JdbcTemplate batch, TransactionTemplate transaction) {
+	LibraryService(List<LibrarySource> sources, LibraryTopics topics, LibraryAnalysis analysis, LibraryWords words,
+			PhraseFinder phrases, TextService texts, JdbcClient jdbc, JdbcTemplate batch, TransactionTemplate transaction) {
 		this.sourceList = sources;
 		this.sources = sources.stream().collect(Collectors.toMap(LibrarySource::id, source -> source));
 		this.topics = topics;
 		this.analysis = analysis;
+		this.words = words;
+		this.phrases = phrases;
 		this.texts = texts;
 		this.jdbc = jdbc;
 		this.batch = batch;
@@ -88,9 +99,12 @@ class LibraryService {
 	record RuleName(String id, String name) {
 	}
 
-	/** @param textId the learner's text that was saved from this item, or null */
+	/**
+	 * @param textId the learner's text that was saved from this item, or null
+	 * @param highlights the places of the phrase that the items are filtered by
+	 */
 	record ItemView(long id, Type type, String topic, String content, String source, String sourceUrl,
-			List<RuleName> rules, Long textId) {
+			List<RuleName> rules, Long textId, List<Span> highlights) {
 	}
 
 	Overview overview() {
@@ -183,11 +197,14 @@ class LibraryService {
 	}
 
 	/** A filter that is null is not used. */
-	PageView<ItemView> find(Type type, String topic, String ruleId, int page) {
+	PageView<ItemView> find(Type type, String topic, String ruleId, String phrase, int page) {
 		var filter = new HashMap<String, Object>();
 		filter.put("type", type == null ? null : type.name());
 		filter.put("topic", topic);
 		filter.put("ruleId", ruleId);
+		if (phrase != null && !phrase.isBlank()) {
+			return findPhrase(phrase, filter, page);
+		}
 		long total = jdbc.sql("SELECT count(*) " + FILTER).params(filter).query(Long.class).single();
 		List<Row> rows = jdbc
 			.sql("SELECT i.id, i.type, i.topic, i.content, i.source, i.external_id, i.text_id " + FILTER
@@ -197,13 +214,46 @@ class LibraryService {
 			.param("offset", (long) page * PAGE_SIZE)
 			.query(Row.class)
 			.list();
+		return new PageView<>(views(rows, Map.of()), page, pages(total), total);
+	}
+
+	private static int pages(long total) {
+		return Math.toIntExact((total + PAGE_SIZE - 1) / PAGE_SIZE);
+	}
+
+	/** The database finds the items that have all words somewhere. The matcher then looks at their order. */
+	private PageView<ItemView> findPhrase(String typed, Map<String, Object> filter, int page) {
+		Optional<Phrase> phrase = phrases.search(typed);
+		if (phrase.isEmpty()) {
+			return new PageView<>(List.of(), page, 0, 0);
+		}
+		var ids = new ArrayList<Long>();
+		var places = new HashMap<Long, List<Span>>();
+		jdbc.sql("SELECT i.id, w.sentences " + FILTER + " AND w.terms @> :words::text[] ORDER BY i.id")
+			.params(filter)
+			.param("words", phrase.get().words().toArray(String[]::new))
+			.query(row -> {
+				List<Span> spans = words.places(phrase.get(), row.getString("sentences"));
+				if (!spans.isEmpty()) {
+					ids.add(row.getLong("id"));
+					places.put(row.getLong("id"), spans);
+				}
+			});
+		List<Long> shown = ids.stream().skip((long) page * PAGE_SIZE).limit(PAGE_SIZE).toList();
+		List<Row> rows = shown.isEmpty() ? List.of() : jdbc.sql("""
+				SELECT id, type, topic, content, source, external_id, text_id FROM library_item WHERE id IN (:ids) ORDER BY id
+				""").param("ids", shown).query(Row.class).list();
+		return new PageView<>(views(rows, places), page, pages(ids.size()), ids.size());
+	}
+
+	private List<ItemView> views(List<Row> rows, Map<Long, List<Span>> places) {
 		Map<Long, List<RuleName>> rules = rulesOf(rows);
-		var items = rows.stream().map(row -> {
+		return rows.stream().map(row -> {
 			LibrarySource source = sources.get(row.source());
 			return new ItemView(row.id(), Type.valueOf(row.type()), row.topic(), row.content(), source.name(),
-					source.pageOf(row.externalId()), rules.getOrDefault(row.id(), List.of()), row.textId());
+					source.pageOf(row.externalId()), rules.getOrDefault(row.id(), List.of()), row.textId(),
+					places.getOrDefault(row.id(), List.of()));
 		}).toList();
-		return new PageView<>(items, page, Math.toIntExact((total + PAGE_SIZE - 1) / PAGE_SIZE), total);
 	}
 
 	private record Row(long id, String type, String topic, String content, String source, String externalId, Long textId) {
