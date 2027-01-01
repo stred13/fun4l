@@ -68,7 +68,7 @@ test('lists texts in pages', async () => {
   await screen.findByRole('link', { name: 'New text' })
   await userEvent.click(screen.getByRole('link', { name: 'Next →' }))
   await screen.findByRole('link', { name: 'Old text' })
-  screen.getByText('Page 2 of 2')
+  expect(screen.getByRole('link', { name: 'Page 2' }).getAttribute('aria-current')).toBe('page')
 })
 
 test('says when the backend is not running', async () => {

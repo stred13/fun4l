@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useLoad, type RuleSummary, type SearchResults } from '../api'
 import { STATUS_LABELS, wordClass } from '../grammar-terms'
 import { Link, navigate, useLocation } from '../router'
+import { Pager } from '../Pager'
 import { RuleOptions } from '../RuleOptions'
-import { ErrorMessage, pageFrom, Pager, useTitle } from '../ui'
+import { ErrorMessage, pageFrom, useTitle } from '../ui'
 
 export function SearchPage() {
   useTitle('Search')

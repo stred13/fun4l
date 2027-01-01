@@ -131,6 +131,13 @@ th.number, td.number { text-align: right; font-variant-numeric: tabular-nums; }
 .warning { font-weight: 600; }
 .warning:empty { display: none; }
 .badge { display: inline-block; font-size: 0.8rem; padding: 0 0.5rem; border: 1px solid var(--quiet); border-radius: 99px; }
-.pager { display: flex; gap: 1rem; margin-top: 1rem; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem; }
+.pager ol { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+.pager li > span { margin-right: 0.3rem; }
+.pager li a { display: inline-block; min-width: 2.2rem; padding: 0.2rem 0.5rem; text-align: center; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.pager li a:hover { border-color: var(--accent); }
+.pager li a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.pager form, .pager label { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 400; }
+.pager input { width: 5.5rem; margin: 0; }
 .collections { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
 .collections a { font-size: 1.1rem; font-weight: 600; }

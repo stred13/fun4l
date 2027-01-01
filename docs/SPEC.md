@@ -569,6 +569,8 @@ Return errors as RFC 9457 problem details.
 6. **Library:** sources, filters, and items to save
 7. **Phrases:** list of phrasal verbs and collocations, suggestions, and the page of a phrase
 
+Every list with several pages has links to the page numbers. With more than 7 pages, it shows the first, the last and the nearest ones, and a field to go to any page.
+
 The search box is in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
 
 ## 10. Milestones

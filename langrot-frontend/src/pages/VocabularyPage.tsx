@@ -1,7 +1,8 @@
 import { useLoad, type Page, type SavedWord } from '../api'
 import { STATUS_LABELS, wordClass } from '../grammar-terms'
 import { Link, navigate, useLocation } from '../router'
-import { Loading, pageFrom, Pager, useTitle } from '../ui'
+import { Pager } from '../Pager'
+import { Loading, pageFrom, useTitle } from '../ui'
 
 export function VocabularyPage() {
   useTitle('Vocabulary')

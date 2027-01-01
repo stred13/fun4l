@@ -2,8 +2,9 @@ import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type SavedWord, type WordSentence } from '../api'
 import { STATUS_LABELS, wordClass } from '../grammar-terms'
 import { graphOf, Link, navigate, useLocation } from '../router'
+import { Pager } from '../Pager'
 import { SentenceText } from '../SentenceText'
-import { ErrorMessage, Loading, pageFrom, Pager, useTitle } from '../ui'
+import { ErrorMessage, Loading, pageFrom, useTitle } from '../ui'
 import { Meanings } from './Meanings'
 
 export function WordPage({ id }: { id: string }) {

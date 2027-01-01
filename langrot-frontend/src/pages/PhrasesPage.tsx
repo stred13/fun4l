@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type Phrase, type Suggestion } from '../api'
 import { Link, navigate, useLocation } from '../router'
+import { Pager } from '../Pager'
 import { SentenceText } from '../SentenceText'
-import { ErrorMessage, Loading, pageFrom, Pager, useTitle } from '../ui'
+import { ErrorMessage, Loading, pageFrom, useTitle } from '../ui'
 import { PhraseForm } from './PhraseForm'
 import { KIND_LABELS } from './PhraseMeanings'
 

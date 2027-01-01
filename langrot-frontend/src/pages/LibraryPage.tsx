@@ -11,8 +11,9 @@ import {
   type RuleSummary,
 } from '../api'
 import { navigate, useLocation } from '../router'
+import { Pager } from '../Pager'
 import { RuleOptions } from '../RuleOptions'
-import { ErrorMessage, Loading, pageFrom, Pager, useTitle } from '../ui'
+import { ErrorMessage, Loading, pageFrom, useTitle } from '../ui'
 import { LibraryItemCard } from './LibraryItemCard'
 
 const KINDS = { SENTENCE: 'sentences', CONVERSATION: 'conversations' }

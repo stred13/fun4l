@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type RuleDetail, type RuleExample } from '../api'
 import { Link, useLocation } from '../router'
+import { Pager } from '../Pager'
 import { SentenceText, spansOf } from '../SentenceText'
-import { ErrorMessage, Loading, pageFrom, Pager, useTitle } from '../ui'
+import { ErrorMessage, Loading, pageFrom, useTitle } from '../ui'
 
 export function RulePage({ id }: { id: string }) {
   const { data: rule, error, setData } = useLoad<RuleDetail>(`/rules/${id}`)
