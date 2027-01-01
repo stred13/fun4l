@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.fun4l.langrot_backend.analyzer.Analysis;
 import com.fun4l.langrot_backend.analyzer.AnalyzerClient;
 import com.fun4l.langrot_backend.analyzer.AnalyzerException;
+import com.fun4l.langrot_backend.phrase.PhraseFinder;
 import com.fun4l.langrot_backend.rule.GrammarRule;
 import com.fun4l.langrot_backend.rule.GrammarRuleRepository;
 import com.fun4l.langrot_backend.web.PageView;
@@ -44,12 +45,16 @@ public class TextService {
 
 	private final AnalyzerClient analyzer;
 
+	private final PhraseFinder phrases;
+
 	private final TransactionTemplate transaction;
 
-	TextService(TextRepository texts, GrammarRuleRepository rules, AnalyzerClient analyzer, TransactionTemplate transaction) {
+	TextService(TextRepository texts, GrammarRuleRepository rules, AnalyzerClient analyzer, PhraseFinder phrases,
+			TransactionTemplate transaction) {
 		this.texts = texts;
 		this.rules = rules;
 		this.analyzer = analyzer;
+		this.phrases = phrases;
 		this.transaction = transaction;
 	}
 
@@ -58,7 +63,7 @@ public class TextService {
 		var text = new Text(LANGUAGE, joinAccents(content), null, null);
 		Analysis analysis = analyzer.analyze(text.getLanguage(), text.getContent());
 		text.apply(analysis, catalogFor(analysis));
-		return TextViews.Preview.of(text);
+		return TextViews.Preview.of(text, phrases);
 	}
 
 	/** Saves the text even if it cannot be analyzed now. The status shows what happened. */
@@ -88,7 +93,7 @@ public class TextService {
 	}
 
 	public TextViews.Detail get(long id) {
-		return transaction.execute(tx -> TextViews.Detail.of(texts.findById(id).orElseThrow(() -> notFound(id))));
+		return transaction.execute(tx -> TextViews.Detail.of(texts.findById(id).orElseThrow(() -> notFound(id)), phrases));
 	}
 
 	public TextViews.Detail analyzeAgain(long id) {
@@ -112,7 +117,7 @@ public class TextService {
 			}
 			current.apply(analysis, catalogFor(analysis));
 			texts.flush();
-			return TextViews.Detail.of(current);
+			return TextViews.Detail.of(current, phrases);
 		});
 	}
 

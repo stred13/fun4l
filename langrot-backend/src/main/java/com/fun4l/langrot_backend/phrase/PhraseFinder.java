@@ -1,0 +1,100 @@
+package com.fun4l.langrot_backend.phrase;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Component;
+
+import com.fun4l.langrot_backend.phrase.Phrase.Kind;
+import com.fun4l.langrot_backend.phrase.Phrase.Meaning;
+import com.fun4l.langrot_backend.phrase.Phrase.Source;
+import com.fun4l.langrot_backend.text.Sentence;
+import com.fun4l.langrot_backend.text.Span;
+
+/**
+ * Finds the phrases of a sentence whenever it is shown. Nothing is stored, so a new phrase is found in all texts at once.
+ */
+@Component
+public class PhraseFinder {
+
+	private static final String PARTICLE_RULE = "phrasal-verb";
+
+	private final JdbcClient jdbc;
+
+	/** All phrases in memory. Null after a change. */
+	private PhraseMatcher all;
+
+	PhraseFinder(JdbcClient jdbc) {
+		this.jdbc = jdbc;
+	}
+
+	/** @param matches one list of spans for each place, because the words may be separated */
+	public record View(long id, String text, Kind kind, String meaningVi, List<Meaning> meanings,
+			List<List<Span>> matches) {
+	}
+
+	public List<View> find(Sentence sentence) {
+		return find(matcher(), sentence).stream().map(found -> {
+			Phrase phrase = found.phrase();
+			return new View(phrase.id(), phrase.text(), phrase.kind(), phrase.meaningVi(), phrase.meanings(),
+					found.matches());
+		}).toList();
+	}
+
+	/** The places of one phrase, unless it is only a part of a longer phrase there. */
+	List<Span> places(Phrase phrase, Sentence sentence) {
+		return find(matcher(), sentence).stream()
+			.filter(found -> found.phrase().id() == phrase.id())
+			.flatMap(found -> found.matches().stream())
+			.flatMap(List::stream)
+			.distinct()
+			.toList();
+	}
+
+	private static List<PhraseMatcher.Found> find(PhraseMatcher matcher, Sentence sentence) {
+		var words = sentence.getWords()
+			.stream()
+			.map(word -> new PhraseMatcher.Word(new Span(word.getStartOffset(), word.getEndOffset()), word.getForm(),
+					word.getLemma(), word.getPos(), word.getFeatures()))
+			.toList();
+		var particles = sentence.getRules()
+			.stream()
+			.filter(tag -> !tag.isRemoved() && tag.getRule().getId().equals(PARTICLE_RULE))
+			.flatMap(tag -> tag.getSpans().stream())
+			.toList();
+		return matcher.find(sentence.getBody(), words, particles);
+	}
+
+	private synchronized PhraseMatcher matcher() {
+		if (all == null) {
+			all = new PhraseMatcher(load());
+		}
+		return all;
+	}
+
+	/** Call this after every change to the phrases has been saved. */
+	synchronized void reload() {
+		all = null;
+	}
+
+	private List<Phrase> load() {
+		Map<Long, Phrase> phrases = new LinkedHashMap<>();
+		jdbc.sql("""
+				SELECT p.*, m.definition, m.example FROM phrase p JOIN phrase_meaning m ON m.phrase_id = p.id
+				WHERE NOT p.hidden ORDER BY p.id, m.position
+				""").query(row -> {
+			long id = row.getLong("id");
+			if (!phrases.containsKey(id)) {
+				phrases.put(id, new Phrase(id, Kind.valueOf(row.getString("kind")), row.getString("text"),
+						row.getString("match_key"), Source.valueOf(row.getString("source")), row.getString("meaning_vi"),
+						new ArrayList<>()));
+			}
+			phrases.get(id).meanings().add(new Meaning(row.getString("definition"), row.getString("example")));
+		});
+		return List.copyOf(phrases.values());
+	}
+
+}

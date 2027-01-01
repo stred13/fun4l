@@ -90,6 +90,9 @@ public class FakeAnalyzer {
 
 		private final List<Map<String, Object>> words = new ArrayList<>();
 
+		/** Where the last word ends. */
+		private int end;
+
 		private final Map<String, List<List<Map<String, Integer>>>> rules = new LinkedHashMap<>();
 
 		private Sentence(String text) {
@@ -97,8 +100,15 @@ public class FakeAnalyzer {
 		}
 
 		Sentence word(String form, String lemma, String pos) {
-			var word = new LinkedHashMap<String, Object>(span(form));
-			word.putAll(Map.of("form", form, "lemma", lemma, "pos", pos, "features", ""));
+			return word(form, lemma, pos, "");
+		}
+
+		Sentence word(String form, String lemma, String pos, String features) {
+			// Look after the last word first, because "a" is also in "made".
+			int start = text.indexOf(form, end);
+			var word = new LinkedHashMap<String, Object>(start < 0 ? span(form) : span(start, form));
+			end = (int) word.get("end");
+			word.putAll(Map.of("form", form, "lemma", lemma, "pos", pos, "features", features));
 			words.add(word);
 			return this;
 		}
@@ -114,6 +124,10 @@ public class FakeAnalyzer {
 			if (start < 0) {
 				throw new IllegalArgumentException(word + " is not in: " + text);
 			}
+			return span(start, word);
+		}
+
+		private static Map<String, Integer> span(int start, String word) {
 			return Map.of("start", start, "end", start + word.length());
 		}
 

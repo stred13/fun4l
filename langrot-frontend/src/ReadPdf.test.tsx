@@ -58,7 +58,7 @@ test('a long text is saved as several texts, and Analyze shows its start', async
   const calls = fakeBackend({
     'GET /texts?page=0': () => page(saved ? [text({ content: 'First part' })] : []),
     'POST /texts/read-pdf': { text: long, pages: 9 },
-    'POST /texts/preview': { sentences: [{ text: 'It rains.', words: [], rules: [] }] },
+    'POST /texts/preview': { sentences: [{ text: 'It rains.', words: [], rules: [], phrases: [] }] },
     'POST /texts/parts': () => {
       saved = true
       return { parts: 2 }

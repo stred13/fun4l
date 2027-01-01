@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { request, useAction, useLoad, type Sentence, type TextDetail, type Word } from '../api'
 import { Link, navigate, useLocation } from '../router'
-import { highlightsIn, SentenceText } from '../SentenceText'
+import { highlightsOf, SentenceText } from '../SentenceText'
 import { ErrorMessage, formatDate, Loading, StatusNote, useTitle } from '../ui'
 import { EditText } from './EditText'
+import { FoundPhrases } from './FoundPhrases'
 import { GrammarPanel } from './GrammarPanel'
 import { PhrasePanel, WordPanel } from './WordPanel'
 
@@ -14,7 +15,7 @@ export function TextPage({ id }: { id: string }) {
   const deletion = useAction()
   const [editing, setEditing] = useState(false)
   const linkedSentence = Number(useLocation().params.get('sentence'))
-  const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string; words?: Word[]; phrase?: boolean }>({})
+  const [selection, setSelection] = useState<{ sentenceId?: number; ruleId?: string; phraseId?: number; words?: Word[]; phrase?: boolean }>({})
 
   if (!text) return <Loading error={error} />
 
@@ -85,7 +86,7 @@ export function TextPage({ id }: { id: string }) {
                 <p>
                   <SentenceText
                     text={sentence.text}
-                    highlights={sentence === selected ? highlightsIn(sentence, selection.ruleId) : []}
+                    highlights={sentence === selected ? highlightsOf(sentence, selection.ruleId, selection.phraseId) : []}
                     words={sentence.words}
                     selectedWords={sentence === selected ? words : []}
                     tabStops={sentence === selected}
@@ -119,7 +120,12 @@ export function TextPage({ id }: { id: string }) {
               sentence={selected}
               onChanged={reload}
               selectedRule={selection.ruleId}
-              onSelectRule={(ruleId) => setSelection({ ...selection, sentenceId: selected.id, ruleId })}
+              onSelectRule={(ruleId) => setSelection({ ...selection, sentenceId: selected.id, ruleId, phraseId: undefined })}
+            />
+            <FoundPhrases
+              phrases={selected.phrases}
+              selected={selection.phraseId}
+              onSelect={(phraseId) => setSelection({ ...selection, sentenceId: selected.id, phraseId, ruleId: undefined })}
             />
           </aside>
         </div>

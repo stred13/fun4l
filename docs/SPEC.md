@@ -14,13 +14,14 @@ A personal web app for learning English grammar and vocabulary from my own sente
 - A graph of all sentences with a word, phrasal verb or collocation that I choose
 - Rule explanations in English and Vietnamese
 - A library of English sentences and conversations from open sources, sorted by topic
+- A dataset of phrasal verbs and collocations, which are found in my texts
 
 **Not in version 1. Do not build these:**
 
 - Finnish and German (planned next, so store a language code on texts, rules and vocabulary)
 - Login, multiple users, cloud deployment, mobile app
 - Paid services or AI APIs
-- Flashcards, exercises, Anki export, finding collocations automatically, dictionary import, importing web pages, film or YouTube transcripts, reading Word files or scanned pages
+- Flashcards, exercises, Anki export, importing other dictionaries than the phrases of US-15, importing web pages, film or YouTube transcripts, reading Word files or scanned pages
 
 ## 2. Technology
 
@@ -206,6 +207,19 @@ As a learner, I want to browse English sentences and conversations by category a
 - Until I save an item, it is not in my texts, search, rule examples or graph.
 - In a saved conversation every turn is a paragraph of its own, without the names of the speakers, so that the analysis is not disturbed.
 
+### US-15 Learn phrasal verbs and collocations
+
+As a learner, I want the app to know phrasal verbs and collocations and to find them in my texts, so that I learn words that belong together.
+
+- The app comes with about 1,900 phrasal verbs and 440 collocations. Every one has at least one definition in English and an example sentence. They come from Wiktionary (CC BY-SA 4.0) or were written for this app, and each one shows where it comes from.
+- The analysis of a text, also of one that is not saved, lists the known phrases of each sentence. Selecting one highlights its words and shows its definitions and examples.
+- A phrase is found in any form, and also when other words are between its words: *made a very good decision*, *the decision was made*, *call her back*. It does not go across a comma or another mark. If a longer phrase fits, such as *get out of*, the shorter one is not listed.
+- Words such as *someone* and *one's* stand for any person: *do one's best* finds *did my best*.
+- I can add a phrase with its kind, one or more definitions with an example each, and a Vietnamese meaning if I like. It is then found in all my texts, without a new analysis. A phrase that I already have is refused.
+- I can edit the definitions, examples and Vietnamese meaning of every phrase, and delete a phrase. An update of the app does not change or bring back what I edited or deleted.
+- The phrases page lists all phrases, 20 per page, with a search and filters for the kind and for my own ones. The page of a phrase lists my sentences that have it.
+- The app suggests new collocations: a verb or adjective with a noun that stand together in at least 3 of my sentences, and much more often than by chance. I see examples, and can add a suggestion with a definition or ignore it. Suggestions are only guesses, so they are kept apart from the phrases.
+
 ## 4. Data model
 
 | Table | Main columns |
@@ -218,10 +232,15 @@ As a learner, I want to browse English sentences and conversations by category a
 | `vocabulary` | `id`, `language`, `lemma`, `pos`, `meaning_en`, `meaning_vi`, `status`; unique on `language, lemma, pos` |
 | `library_item` | `id`, `language`, `source` (`tatoeba`, `dailydialog`), `external_id`, `type` (`SENTENCE`, `CONVERSATION`), `topic`, `content`, `status`, `text_id` (the saved text); unique on `source, external_id` |
 | `library_item_rule` | `item_id`, `rule_id` |
+| `phrase` | `id`, `language`, `kind` (`PHRASAL_VERB`, `COLLOCATION`), `text`, `match_key` (the words to find, such as `make decision`), `source` (`WIKTIONARY`, `APP`, `MINE`), `meaning_vi`, `hidden`; unique on `language, match_key` |
+| `phrase_meaning` | `phrase_id`, `position`, `definition`, `example` |
+| `ignored_suggestion` | `language`, `match_key` |
 
 - `sentence_rule` is unique on `sentence_id, rule_id`. If a rule matches twice in a sentence, store both places in `spans`.
 - Removing an automatic tag sets `removed = true` instead of deleting the row. That is how it stays removed after a new analysis.
 - The graph is built from `sentence_rule` and `sentence_word`. It needs no separate storage.
+- The phrases of a sentence are not stored. They are found from `sentence_word` and the rule `phrasal-verb` whenever the sentence is shown.
+- The phrases that come with the app are in `langrot-backend/src/main/resources/phrases/`. `langrot-backend/tools/build_phrases.py` makes the Wiktionary files.
 - The topics of the library and their words are in `langrot-backend/src/main/resources/library/`.
 
 ## 5. Analyzer contract
@@ -513,6 +532,9 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `POST /api/library/analyze` | Continue the analysis of waiting items |
 | `GET /api/library/items?type=&topic=&ruleId=&page=` | Filtered items |
 | `POST /api/library/items/{id}/save` | Save an item as a text |
+| `GET /api/phrases?kind=&source=&q=&page=`, `POST /api/phrases` | Phrases, add a phrase |
+| `GET`, `PATCH`, `DELETE /api/phrases/{id}`; `GET /api/phrases/{id}/sentences` | One phrase, and my sentences with it |
+| `GET /api/phrases/suggestions`, `POST /api/phrases/suggestions/ignore` | Suggested collocations |
 | `GET /api/search?q=&ruleId=&page=` | Grouped results |
 
 Return errors as RFC 9457 problem details.
@@ -525,6 +547,7 @@ Return errors as RFC 9457 problem details.
 4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
 5. **Vocabulary:** list with a status filter, and the word page
 6. **Library:** sources, filters, and items to save
+7. **Phrases:** list of phrasal verbs and collocations, suggestions, and the page of a phrase
 
 The search box is in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
 
@@ -545,3 +568,4 @@ Finish one milestone, with its tests passing, before starting the next.
 | 9 | More rules in categories: US-12 | Every rule of section 6 has passing test sentences, and the rules are grouped everywhere I choose one |
 | 10 | PDF reader: US-13 | I can choose a PDF, correct its text, and save it, also if it is longer than one text can be |
 | 11 | Library: US-14 | I can download both sources, find a conversation about travel, and save it to my texts |
+| 12 | Phrases: US-15 | I can see the phrasal verbs and collocations in a text with their meanings, and add my own |

@@ -29,7 +29,30 @@ export type RuleExample = { sentenceId: number; textId: number; text: string; no
 /** A rule on a sentence. Each match lists the words to highlight together. */
 export type RuleTag = { ruleId: string; name: string; structure: string; origin: 'AUTO' | 'MANUAL'; matches: Span[][] }
 
-export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag[] }
+export type PhraseKind = 'PHRASAL_VERB' | 'COLLOCATION'
+
+export type Meaning = { definition: string; example: string }
+
+/** A known phrasal verb or collocation in a sentence. */
+export type FoundPhrase = {
+  id: number
+  text: string
+  kind: PhraseKind
+  meaningVi: string | null
+  meanings: Meaning[]
+  matches: Span[][]
+}
+
+export type Phrase = Omit<FoundPhrase, 'matches'> & { source: 'WIKTIONARY' | 'APP' | 'MINE' }
+
+/** A guess from my sentences. The text has the base forms, for example "make decision". */
+export type Suggestion = {
+  text: string
+  count: number
+  examples: { sentenceId: number; textId: number; text: string; spans: Span[] }[]
+}
+
+export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag[]; phrases: FoundPhrase[] }
 
 export type TextDetail = TextSummary & { hasCorrections: boolean; sentences: Sentence[] }
 

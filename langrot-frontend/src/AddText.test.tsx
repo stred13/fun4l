@@ -80,8 +80,8 @@ const body = 'We went home.'
 const went = { start: 3, end: 7, form: 'went', lemma: 'go', pos: 'VERB', features: '' }
 const preview = {
   sentences: [
-    { text: body, words: [went], rules: [rule('Past simple', body, 'went')] },
-    { text: 'Hi.', words: [], rules: [] },
+    { text: body, words: [went], rules: [rule('Past simple', body, 'went')], phrases: [] },
+    { text: 'Hi.', words: [], rules: [], phrases: [] },
   ],
 }
 

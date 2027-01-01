@@ -1,0 +1,359 @@
+# Common collocations, written for this app.
+# One meaning per line: phrase | definition | example
+make a mistake | To do something wrong. | Everyone makes a mistake sometimes.
+make an effort | To try hard. | You should make an effort to speak English every day.
+make a choice | To choose between things. | It is time to make a choice.
+make a plan | To decide what you will do and how. | Let's make a plan for the weekend.
+make progress | To get better or closer to a goal. | You have made a lot of progress this year.
+make money | To earn money. | She makes good money as a designer.
+make a living | To earn enough money to live. | He makes a living by teaching music.
+make a phone call | To call someone by phone. | I need to make a quick phone call.
+make an appointment | To arrange a time to see someone, such as a doctor. | I would like to make an appointment with the dentist.
+make a reservation | To book a table, a room or a seat. | We made a reservation for two people.
+make a suggestion | To offer an idea. | May I make a suggestion?
+make a promise | To say that you will certainly do something. | Don't make a promise that you can't keep.
+make an excuse | To give a reason for not doing something. | He always makes an excuse for being late.
+make a complaint | To say officially that you are not satisfied. | They made a complaint about the noise.
+make a speech | To talk in front of a group of people. | The president made a short speech.
+make a list | To write things one below the other. | I made a list of everything we need.
+make a noise | To produce a sound, often a loud one. | The engine is making a strange noise.
+make a mess | To make a place dirty or untidy. | The children made a mess in the kitchen.
+make sense | To be clear or reasonable. | This sentence does not make sense.
+make sure | To check that something is true or done. | Make sure that the door is locked.
+make the bed | To tidy the sheets and covers of a bed. | I make the bed every morning.
+make breakfast | To prepare the first meal of the day. | Dad is making breakfast for us.
+make dinner | To prepare the evening meal. | Who is making dinner tonight?
+make a cake | To prepare and bake a cake. | We made a chocolate cake for her birthday.
+make an offer | To say what you would pay or give. | They made us a good offer for the house.
+make a profit | To earn more money than you spend. | The shop made a profit last year.
+make a change | To do something differently. | We need to make a few changes to the plan.
+make an impression | To affect what people think of you. | He made a good impression at the interview.
+make a discovery | To find something that nobody knew before. | Scientists made an important discovery.
+make a deal | To agree on something, often in business. | The two companies made a deal.
+make an exception | To not follow a rule one time. | We can make an exception for you.
+make a wish | To hope silently for something. | Close your eyes and make a wish.
+make a joke | To say something funny. | He made a joke, but nobody laughed.
+make an announcement | To tell something officially to many people. | The director made an important announcement.
+make arrangements | To plan and prepare something. | She made all the arrangements for the trip.
+make a contribution | To give something that helps. | Everyone can make a contribution to the project.
+make fun of | To laugh at someone in an unkind way. | You should not make fun of other people.
+make use of | To use something. | We can make use of the free computers.
+make up one's mind | To decide. | I can't make up my mind about the colour.
+do homework | To do the work that a teacher gave you for home. | I do my homework before dinner.
+do the dishes | To wash plates and cups after a meal. | It is your turn to do the dishes.
+do the laundry | To wash clothes. | I do the laundry on Saturdays.
+do the shopping | To buy food and other things for the home. | My father does the shopping on Fridays.
+do the cooking | To prepare the meals. | Who does the cooking in your family?
+do the housework | To clean and tidy the home. | He does most of the housework.
+do exercise | To move your body to stay healthy. | You should do some exercise every day.
+do research | To study something in order to learn new facts. | She is doing research on climate change.
+do a favour | To help someone with something small. | Could you do me a favour?
+do one's best | To try as hard as you can. | Just do your best in the exam.
+do damage | To harm something. | The storm did a lot of damage to the roof.
+do harm | To hurt someone or something. | Too much sun can do serious harm to your skin.
+do an experiment | To test an idea in science. | We did an experiment in the chemistry class.
+do a course | To study a subject for some weeks or months. | I am doing an English course this summer.
+do a good job | To do something well. | You did a really good job with this report.
+do one's hair | To arrange or style your hair. | She is doing her hair for the party.
+do sports | To take part in sports. | Do you do any sports?
+do well | To be successful. | He did very well in the test.
+have breakfast | To eat the first meal of the day. | I usually have breakfast at seven.
+have lunch | To eat the meal in the middle of the day. | Let's have lunch together tomorrow.
+have dinner | To eat the evening meal. | We had dinner at a small restaurant.
+have a shower | To wash your body under running water. | I had a quick shower before work.
+have a bath | To wash your body in a bath. | The baby is having a bath.
+have a rest | To stop and relax. | You look tired. Have a rest!
+have a break | To stop working for a short time. | Let's have a short break.
+have a look | To look at something for a short time. | Can I have a look at your photos?
+have a chat | To talk in a friendly way. | We had a nice chat about the old days.
+have a conversation | To talk with someone. | They had a long conversation on the phone.
+have an argument | To speak angrily with someone who disagrees. | I had an argument with my brother.
+have a party | To invite people to eat, drink and have fun. | We are having a party on Saturday.
+have a good time | To enjoy yourself. | Did you have a good time in Paris?
+have fun | To enjoy yourself. | The children had fun at the beach.
+have a problem | To be in a difficult situation. | We have a small problem with the computer.
+have trouble | To find something difficult. | I have trouble sleeping at night.
+have difficulty | To find something hard to do. | He has difficulty understanding the accent.
+have an idea | To think of something new. | I have a great idea for a story.
+have no idea | To not know at all. | I have no idea where my keys are.
+have a headache | To feel pain in your head. | I have a terrible headache today.
+have a cold | To have an illness that makes you cough and sneeze. | She can't come because she has a cold.
+have a dream | To see things in your mind while you sleep, or to hope for something. | I had a strange dream last night.
+have an accident | To be in an unexpected event that causes damage. | He had an accident on his way to work.
+have an effect | To change someone or something. | The weather has an effect on my mood.
+have a baby | To give birth to a child. | They had a baby last month.
+have a meeting | To come together to discuss something. | We have a meeting every Monday.
+have an appointment | To have a fixed time to see someone. | I have an appointment with my doctor at ten.
+have a chance | To have the possibility to do something. | I never had a chance to thank him.
+have experience | To know something because you did it before. | Do you have any experience with children?
+have access | To be able to use or enter something. | All students have access to the library.
+have a sense of humour | To be able to laugh and be funny. | My boss has a good sense of humour.
+have faith | To trust strongly. | You should have more faith in yourself.
+have in common | To share the same interests or qualities. | We have a lot in common.
+have a fever | To have a high body temperature. | The boy has a high fever.
+have a go at | To try something. | Would you like to have a go at painting?
+take a break | To stop working for a short time. | You should take a break every hour.
+take a shower | To wash your body under running water. | He takes a shower every morning.
+take a photo | To make a picture with a camera. | Could you take a photo of us?
+take a picture | To make a picture with a camera. | She took a beautiful picture of the lake.
+take a seat | To sit down. | Please take a seat and wait.
+take notes | To write down important information. | Students should take notes in class.
+take an exam | To do a test of what you know. | I am taking my final exam in June.
+take a test | To do a test. | We took a grammar test yesterday.
+take a course | To study a subject for some weeks or months. | She took a course in photography.
+take a class | To go to lessons in a subject. | I am taking a dance class.
+take the bus | To travel by bus. | I take the bus to work.
+take the train | To travel by train. | We took the early train to London.
+take a taxi | To travel by taxi. | It was late, so we took a taxi.
+take a risk | To do something although it may go wrong. | Sometimes you have to take a risk.
+take a chance | To try something although it may go wrong. | He took a chance and asked her to dance.
+take a nap | To sleep for a short time during the day. | My grandfather takes a nap after lunch.
+take a walk | To walk for pleasure. | Let's take a walk along the river.
+take a trip | To travel somewhere for a short time. | They took a trip to the mountains.
+take medicine | To swallow medicine. | Did you take your medicine this morning?
+take advantage of | To use a good chance, or to use someone unfairly. | We took advantage of the nice weather.
+take responsibility | To accept that something is your duty or fault. | You must take responsibility for your mistakes.
+take one's temperature | To measure how warm someone's body is. | The nurse took my temperature.
+take a deep breath | To breathe in a lot of air, often to relax. | Take a deep breath and count to ten.
+take into account | To think about something before you decide. | You should take the cost into account.
+take it easy | To relax and not work too hard. | The doctor told him to take it easy.
+take control | To begin to lead or manage something. | A new manager took control of the team.
+take a message | To write down something for a person who is not there. | She is out. Can I take a message?
+take a step | To do one thing in order to reach a goal. | The government has taken an important step.
+take interest | To want to know more about something. | He takes a great interest in history.
+take for granted | To not notice how valuable something is, because you always have it. | We often take clean water for granted.
+take seriously | To believe that something is important. | You should take his advice seriously.
+take long | To need much time. | It won't take long to finish this.
+get married | To become husband and wife. | They got married in May.
+get divorced | To end a marriage. | His parents got divorced when he was ten.
+get a job | To be employed. | She got a job at a bank.
+get ready | To prepare yourself. | I need ten minutes to get ready.
+get dressed | To put on clothes. | He got dressed and went to work.
+get angry | To begin to feel anger. | Please don't get angry with me.
+get wet | To become covered with water. | We got wet in the rain.
+get sick | To become ill. | She got sick on the second day of the trip.
+get better | To improve or become healthy again. | I hope you get better soon.
+get worse | To become less good. | The weather is getting worse.
+get permission | To be allowed to do something. | You must get permission to park here.
+get home | To arrive at your home. | What time did you get home?
+get the impression | To begin to think something without being sure. | I got the impression that he was bored.
+get in touch | To contact someone. | I will get in touch with you next week.
+get used to | To become familiar with something. | You will soon get used to the cold.
+get some sleep | To sleep for a while. | You should get some sleep before the trip.
+get a cold | To become ill with a cold. | I always get a cold in winter.
+get stuck | To be unable to move or continue. | We got stuck in traffic.
+get to know | To learn who someone is or what something is like. | I would like to get to know you better.
+go shopping | To visit shops to buy things. | They went shopping for new shoes.
+go swimming | To swim for fun. | We go swimming every Sunday.
+go fishing | To try to catch fish. | My uncle often goes fishing.
+go home | To return to the place where you live. | It is late. Let's go home.
+go to bed | To lie down in order to sleep. | The children go to bed at eight.
+go to sleep | To begin to sleep. | I went to sleep at midnight.
+go on holiday | To travel for pleasure when you do not work. | We are going on holiday in July.
+go for a walk | To walk for pleasure. | Let's go for a walk after dinner.
+go for a run | To run for exercise. | She goes for a run before breakfast.
+go abroad | To travel to another country. | He wants to go abroad to study.
+go bankrupt | To have no money to pay your debts. | The company went bankrupt last year.
+go crazy | To become very angry, excited or mad. | The fans went crazy when she appeared.
+go wrong | To stop working or have a bad result. | Everything went wrong on the first day.
+go missing | To disappear. | Two paintings went missing from the museum.
+go well | To have a good result. | I hope your interview goes well.
+go online | To use the internet. | I go online to read the news.
+give advice | To tell someone what you think they should do. | My teacher gave me some good advice.
+give a presentation | To talk to a group about a subject. | I have to give a presentation tomorrow.
+give a speech | To talk in front of a group of people. | He gave a speech at the wedding.
+give a hand | To help someone. | Can you give me a hand with these boxes?
+give permission | To allow something. | My parents gave me permission to go.
+give an example | To say something that explains a general idea. | Could you give me an example?
+give an answer | To reply to a question. | He gave a strange answer.
+give a reason | To explain why. | She did not give a reason for her decision.
+give an opinion | To say what you think. | Everyone gave an opinion about the film.
+give a lift | To drive someone somewhere. | Could you give me a lift to the station?
+give a call | To phone someone. | I'll give you a call tonight.
+give a chance | To let someone try. | Please give me another chance.
+give priority | To treat something as more important. | We must give priority to safety.
+give credit | To say that someone did something well. | You should give her credit for her work.
+give notice | To say officially that you will leave a job or a flat. | He gave notice at work last week.
+keep a promise | To do what you said you would do. | She always keeps her promises.
+keep a secret | To not tell something to other people. | Can you keep a secret?
+keep calm | To not get nervous or angry. | Please keep calm and leave the building.
+keep in touch | To continue to write or talk to someone. | Let's keep in touch after the course.
+keep an eye on | To watch something carefully. | Could you keep an eye on my bag?
+keep a diary | To write regularly about your life. | She has kept a diary since she was twelve.
+keep fit | To stay healthy and strong. | He swims to keep fit.
+keep the change | To not take back the money that is left after paying. | Here is ten euros. Keep the change.
+pay a visit | To visit someone. | We paid a visit to my grandmother.
+pay a compliment | To say something nice about someone. | He paid her a nice compliment.
+pay a fine | To pay money because you broke a rule. | You have to pay a fine for parking here.
+pay in cash | To pay with notes and coins. | Can I pay in cash?
+pay by card | To pay with a bank card. | Most people pay by card these days.
+pay the price | To suffer because of something you did. | He paid the price for his mistake.
+save money | To not spend money, or to spend less. | We are saving money for a new car.
+save time | To need less time. | You can save time if you take the train.
+save a life | To stop someone from dying. | The doctor saved his life.
+spend time | To use time for something. | I spend a lot of time with my family.
+spend money | To pay money for things. | He spends too much money on clothes.
+waste time | To use time badly. | Stop wasting time and start working!
+waste money | To use money badly. | Don't waste your money on this game.
+lose weight | To become thinner. | He wants to lose some weight.
+lose one's temper | To become very angry suddenly. | She lost her temper and shouted at him.
+lose one's job | To be no longer employed. | My uncle lost his job last year.
+lose one's way | To not know where you are. | We lost our way in the forest.
+lose touch | To no longer write or talk to someone. | I lost touch with my school friends.
+lose interest | To stop being interested. | The children soon lost interest in the game.
+lose control | To be no longer able to control something. | The driver lost control of the car.
+lose hope | To stop believing that something good will happen. | You should never lose hope.
+lose patience | To become annoyed because something takes too long. | The teacher is losing patience with them.
+lose count | To forget how many there are. | I have lost count of his questions.
+gain weight | To become heavier. | I gained some weight on holiday.
+gain experience | To learn by doing something. | This job helps you gain experience.
+catch a cold | To become ill with a cold. | Put on a coat, or you will catch a cold.
+catch the bus | To get on a bus in time. | We ran to catch the bus.
+catch the train | To get on a train in time. | I have to catch the early train.
+catch fire | To start to burn. | The old house caught fire at night.
+catch someone's eye | To get someone's attention because it is interesting. | A red dress caught my eye.
+catch sight of | To see something suddenly, often for a short time. | I caught sight of him in the crowd.
+break a promise | To not do what you said you would do. | He broke his promise to help us.
+break the law | To do something that is illegal. | You break the law if you drive without a licence.
+break a record | To do better than anyone before. | She broke the world record in swimming.
+break a habit | To stop doing something that you often do. | It is hard to break a bad habit.
+break someone's heart | To make someone very sad. | The end of the film broke my heart.
+break a leg | To hurt your leg so that the bone breaks. | He broke his left leg while skiing.
+break the rules | To do something that is not allowed. | Anyone who breaks the rules must leave.
+follow the rules | To do what the rules say. | Please follow the rules of the library.
+follow instructions | To do what someone tells you to do. | Follow the instructions on the box.
+follow someone's advice | To do what someone suggests. | I followed her advice and saw a doctor.
+obey the law | To do what the law says. | Everyone has to obey the law.
+ask a question | To say something in order to get an answer. | May I ask a question?
+ask for help | To say that you need help. | Don't be afraid to ask for help.
+ask for permission | To ask if you may do something. | You should ask for permission first.
+ask a favour | To ask someone to help you. | Can I ask you a favour?
+answer the phone | To pick up the phone when it rings. | Nobody answered the phone.
+answer a question | To say something after someone asks. | He could not answer my question.
+tell the truth | To say what is true. | You should always tell the truth.
+tell a lie | To say something that is not true. | He told a lie about his age.
+tell a story | To describe events, real or not. | Grandma told us a story about the war.
+tell a joke | To say something funny. | He told a very old joke.
+tell the time | To read a clock. | My son can already tell the time.
+tell the difference | To see how two things are not the same. | I can't tell the difference between the twins.
+say hello | To greet someone. | Say hello to your parents for me.
+say goodbye | To speak to someone when you leave. | She left without saying goodbye.
+say sorry | To apologize. | You should say sorry to your sister.
+say a word | To speak. | He did not say a word all evening.
+say a prayer | To speak to God. | They said a prayer before the meal.
+speak a language | To be able to use a language. | She speaks three foreign languages.
+speak one's mind | To say openly what you think. | He is not afraid to speak his mind.
+hold a meeting | To have a meeting. | They held a meeting to discuss the plan.
+hold an election | To let people vote. | The country will hold an election in May.
+hold hands | To have someone's hand in yours. | The couple walked and held hands.
+run a business | To manage a company. | My parents run a small business.
+run a risk | To do something that may have a bad result. | You run a big risk if you wait.
+run errands | To go out to do small jobs, such as shopping. | I have to run some errands this morning.
+run late | To be later than planned. | Sorry, I am running late today.
+set a goal | To decide what you want to reach. | You should set a clear goal for the year.
+set the table | To put plates, knives and forks on the table. | Could you set the table for dinner?
+set an example | To behave in a way that others should copy. | Parents should set a good example.
+set an alarm | To make a clock ring at a certain time. | I set an alarm for six o'clock.
+set a date | To choose the day for an event. | They have set a date for the wedding.
+set fire to | To make something start to burn. | Someone set fire to the old barn.
+meet a deadline | To finish work in time. | We worked all night to meet the deadline.
+miss a deadline | To not finish work in time. | If we miss the deadline, we lose the contract.
+meet someone's needs | To give someone what they need. | The new school meets our needs.
+meet expectations | To be as good as people hoped. | The film did not meet my expectations.
+miss the bus | To arrive too late for a bus. | I missed the bus and had to walk.
+miss the train | To arrive too late for a train. | Hurry, or we will miss the train!
+miss an opportunity | To not use a good chance. | Don't miss this great opportunity.
+miss the point | To not understand what is important. | I think you are missing the point.
+reach an agreement | To agree after a discussion. | The two sides reached an agreement.
+reach a conclusion | To decide something after thinking about it. | We reached the same conclusion.
+reach a goal | To succeed in what you planned. | She worked hard to reach her goal.
+draw a conclusion | To decide that something is true because of the facts. | What conclusion can we draw from this?
+draw attention to | To make people notice something. | The report draws attention to the problem.
+solve a problem | To find the answer to a difficulty. | We solved the problem together.
+cause a problem | To make something difficult happen. | The snow caused serious problems.
+cause trouble | To make problems. | He always causes trouble at school.
+cause damage | To harm something. | The flood caused a lot of damage.
+face a problem | To have to deal with something difficult. | The city faces a serious problem.
+raise money | To collect money for a purpose. | They raised money for a new school.
+raise a question | To make people think about something. | The article raises an important question.
+raise one's voice | To speak louder because you are angry. | Don't raise your voice at me!
+raise awareness | To make people know more about something. | The campaign raises awareness of the disease.
+raise children | To take care of children until they are adults. | They raised three children in this house.
+play a role | To be involved in something and affect it. | Sleep plays an important role in learning.
+play the piano | To make music on a piano. | She plays the piano very well.
+play the guitar | To make music on a guitar. | He learned to play the guitar at school.
+play a game | To take part in a game. | Let's play a game!
+play football | To take part in a game of football. | The boys play football after school.
+play a trick | To do something to surprise or fool someone. | The kids played a trick on their teacher.
+express an opinion | To say what you think. | Everyone may express an opinion here.
+change one's mind | To decide something different. | I changed my mind and stayed at home.
+change the subject | To start to talk about something else. | He quickly changed the subject.
+change clothes | To put on different clothes. | I need to change my clothes before dinner.
+earn money | To get money for work. | She earns a lot of money.
+earn a living | To get the money that you need to live. | He earns his living as a driver.
+open an account | To start to use the service of a bank. | I would like to open an account.
+commit a crime | To do something that is illegal. | He committed a serious crime.
+commit to memory | To learn something so that you remember it exactly. | She committed the poem to memory.
+achieve a goal | To succeed in what you planned. | You can achieve your goal if you practise.
+win a prize | To get something because you were the best. | She won first prize in the contest.
+win a game | To be better than the others in a game. | Our team won the game.
+fall asleep | To start to sleep. | I fell asleep in front of the TV.
+fall in love | To start to love someone. | They fell in love at university.
+fall ill | To become ill. | He fell ill during the trip.
+feel free | You are allowed to do something. | Feel free to ask questions.
+feel like | To want to do or have something. | I feel like eating pizza tonight.
+feel sorry for | To be sad about someone's problems. | I feel sorry for the animals in this zoo.
+come to an end | To finish. | The holidays came to an end.
+come to a decision | To decide after thinking. | Have you come to a decision yet?
+come first | To be the most important. | My family comes first.
+come prepared | To be ready and have what you need. | Please come prepared to the interview.
+leave a message | To say or write something for a person who is not there. | Please leave a message after the tone.
+leave home | To stop living with your parents, or to go out of the house. | I left home at eighteen.
+bear in mind | To remember something that is important. | Bear in mind that the shops close early.
+put pressure on | To try to make someone do something. | His boss put a lot of pressure on him.
+put in order | To arrange things. | Put the words in the right order.
+put to bed | To help a child to lie down to sleep. | I put the children to bed at eight.
+serve a purpose | To be useful. | This old machine still serves a purpose.
+share an opinion | To think the same as someone, or to say what you think. | I don't share your opinion.
+shake hands | To hold someone's hand as a greeting. | The two men shook hands.
+shake one's head | To move your head from side to side to say no. | She shook her head and walked away.
+accept an invitation | To say yes when someone invites you. | We accepted their invitation to dinner.
+attend a meeting | To be at a meeting. | All teachers attended the meeting.
+book a flight | To buy a plane ticket in advance. | I booked a cheap flight to Rome.
+book a room | To reserve a room in a hotel. | I would like to book a double room.
+brush one's teeth | To clean your teeth with a brush. | Brush your teeth before you go to bed.
+cross the street | To go from one side of a street to the other. | Look both ways before you cross the street.
+heavy rain | A lot of rain. | The match was stopped because of heavy rain.
+heavy traffic | Many cars on the road. | We were late because of the heavy traffic.
+heavy smoker | A person who smokes a lot. | His father was a heavy smoker.
+strong wind | Wind that blows with a lot of force. | A strong wind blew the tree down.
+strong coffee | Coffee with a lot of taste and caffeine. | I need a cup of strong coffee.
+strong accent | A way of speaking that clearly shows where someone is from. | He speaks English with a strong accent.
+high temperature | A level of heat that is above normal. | The plant can't live at high temperatures.
+high quality | Very good. | They sell shoes of high quality.
+fast food | Hot food that is made and served quickly. | I don't eat much fast food.
+deep sleep | Sleep from which it is hard to wake someone. | She fell into a deep sleep.
+bright future | A good chance to be successful later. | This young singer has a bright future.
+bright colour | A strong, light colour. | I like to wear bright colours.
+close friend | A friend that you know and like very much. | She is a close friend of mine.
+common sense | The ability to judge things in a practical way. | Use your common sense!
+common mistake | Something that many people do wrong. | This is a common mistake among learners.
+public transport | Buses, trains and trams for everyone. | I go to work by public transport.
+mobile phone | A telephone that you carry with you. | He left his mobile phone at home.
+free time | Time when you do not have to work. | What do you do in your free time?
+spare time | Time when you do not have to work. | She paints in her spare time.
+full-time job | A job for all the working hours of a week. | He studies and has a full-time job.
+part-time job | A job for only some hours of a week. | She has a part-time job in a café.
+great success | Something that goes very well. | The concert was a great success.
+serious illness | An illness that is dangerous. | He recovered from a serious illness.
+golden opportunity | A very good chance. | This is a golden opportunity to learn Japanese.
+close attention | Careful listening or watching. | Pay close attention to the last step.
+vast majority | Almost all of a group. | The vast majority of students passed.
+fresh air | Clean air outside. | Let's go out for some fresh air.
+fully aware | Knowing something completely. | I am fully aware of the risks.
+highly recommend | To say strongly that something is good. | I highly recommend this book.
+deeply sorry | Feeling very bad about something. | We are deeply sorry for the delay.
+strongly agree | To have exactly the same opinion. | I strongly agree with you.
+completely different | Not the same in any way. | My new school is completely different.
+sound asleep | Sleeping deeply. | The baby is sound asleep.
+wide awake | Not sleepy at all. | At midnight I was still wide awake.

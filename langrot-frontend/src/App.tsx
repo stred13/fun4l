@@ -1,5 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { LibraryPage } from './pages/LibraryPage'
+import { PhrasePage } from './pages/PhrasePage'
+import { PhrasesPage } from './pages/PhrasesPage'
 import { RulePage } from './pages/RulePage'
 import { RulesPage } from './pages/RulesPage'
 import { SearchPage } from './pages/SearchPage'
@@ -27,6 +29,7 @@ function screen(pathname: string): ReactNode {
       </Suspense>
     )
   }
+  if (section === 'phrases') return id ? <PhrasePage key={id} id={id} /> : <PhrasesPage />
   if (section === 'library') return <LibraryPage />
   if (section === 'search') return <SearchPage />
   return (
@@ -58,6 +61,7 @@ export function App() {
           {tab('texts', 'Texts')}
           {tab('library', 'Library')}
           {tab('rules', 'Rules')}
+          {tab('phrases', 'Phrases')}
           {tab('graph', 'Graph')}
           {tab('vocabulary', 'Vocabulary')}
         </nav>

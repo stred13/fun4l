@@ -1,0 +1,39 @@
+# Written for this app, because the Wiktionary file has no suitable example for them.
+# One meaning per line: phrase | definition | example
+look forward to | To feel happy about something that is going to happen. | I am looking forward to the holidays.
+listen to | To pay attention to a sound or to what someone says. | She listens to music on the train.
+depend on | To need someone or something. | Many families depend on his company for work.
+depend on | To be decided by something else. | The price depends on the size of the room.
+get along with | To have a friendly relationship with someone. | Do you get along with your neighbours?
+run out of | To use all of something, so that nothing is left. | We have run out of milk.
+get rid of | To throw away or remove something that you do not want. | I want to get rid of these old shoes.
+go on | To continue. | The meeting went on for three hours.
+go on | To happen. | What is going on here?
+hang out | To spend free time with someone or in a place. | We usually hang out at the park after school.
+try on | To put on clothes to see if they fit. | Can I try on this jacket?
+hurry up | To do something more quickly. | Hurry up, or we will miss the bus!
+call back | To phone someone again, or to return a call. | I will call you back in ten minutes.
+cut down on | To eat, drink or use less of something. | My doctor told me to cut down on sugar.
+keep up with | To move or learn as fast as someone or something else. | He walks so fast that I can't keep up with him.
+pass away | To die. A polite expression. | Her grandfather passed away last year.
+tidy up | To put things in their places so that a room looks nice. | Please tidy up your room before dinner.
+use up | To use all of something. | Who used up all the hot water?
+watch out | To be careful because of a danger. | Watch out! There is a car coming.
+worry about | To feel nervous because something bad might happen. | Don't worry about the exam.
+write down | To write something on paper so that you remember it. | Let me write down your phone number.
+pay for | To give money for something that you buy. | Who is going to pay for the tickets?
+believe in | To be sure that something exists or is right. | Do you believe in ghosts?
+belong to | To be owned by someone. | This bag belongs to my sister.
+catch up with | To reach someone who is in front of you. | Go ahead, and I will catch up with you later.
+switch on | To make a machine or light start working. | Could you switch on the light?
+hand out | To give something to each person in a group. | The teacher handed out the tests.
+rely on | To trust or need someone or something. | You can always rely on your friends.
+apply for | To ask officially for a job, a place or a document. | She applied for a job at the hospital.
+apologize for | To say that you are sorry about something. | He apologized for being late.
+care about | To think that someone or something is important. | They really care about the environment.
+dream of | To think about something that you would like very much. | I have always dreamed of living by the sea.
+insist on | To say firmly that something must happen. | He insisted on paying for dinner.
+succeed in | To manage to do something that is difficult. | She succeeded in passing the exam.
+make up for | To do something good that balances something bad. | He bought flowers to make up for his mistake.
+take apart | To separate something into its parts. | I took the clock apart to clean it.
+tell off | To speak angrily to someone who did something wrong. | The teacher told him off for talking.

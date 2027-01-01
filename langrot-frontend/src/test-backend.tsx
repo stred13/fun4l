@@ -46,7 +46,7 @@ export function page<T>(items: T[], { page = 0, totalPages = 1 } = {}) {
 }
 
 export function sentence(text: string, more: Partial<Sentence> = {}): Sentence {
-  return { id: 1, text, words: [], rules: [], ...more }
+  return { id: 1, text, words: [], rules: [], phrases: [], ...more }
 }
 
 /** Finds the words in the sentence, so that a test does not need to count positions. */

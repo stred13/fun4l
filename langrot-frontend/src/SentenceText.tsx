@@ -13,6 +13,12 @@ export function highlightsIn(sentence: Pick<Sentence, 'rules'>, ruleId?: string)
   return rule ? spansOf(rule) : []
 }
 
+/** The words to highlight for a selected rule or phrase. Only one of them is selected at a time. */
+export function highlightsOf(sentence: Pick<Sentence, 'rules' | 'phrases'>, ruleId?: string, phraseId?: number) {
+  const phrase = sentence.phrases.find((p) => p.id === phraseId)
+  return phrase ? spansOf(phrase) : highlightsIn(sentence, ruleId)
+}
+
 type Props = {
   text: string
   highlights: Span[]

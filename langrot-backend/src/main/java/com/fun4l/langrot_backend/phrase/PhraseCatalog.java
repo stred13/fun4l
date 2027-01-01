@@ -1,0 +1,94 @@
+package com.fun4l.langrot_backend.phrase;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.SmartInitializingSingleton;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import com.fun4l.langrot_backend.phrase.Phrase.Kind;
+import com.fun4l.langrot_backend.phrase.Phrase.Meaning;
+import com.fun4l.langrot_backend.phrase.Phrase.Source;
+
+/** Adds the phrases of the files at startup. Phrases that are already there stay, because the learner may have edited them. */
+@Component
+class PhraseCatalog implements SmartInitializingSingleton {
+
+	static final String LANGUAGE = "en";
+
+	/** If two files have the same phrase, the first one counts. */
+	private static final List<File> FILES = List.of(
+			new File("phrasal-verbs-app", Kind.PHRASAL_VERB, Source.APP),
+			new File("phrasal-verbs", Kind.PHRASAL_VERB, Source.WIKTIONARY),
+			new File("collocations-app", Kind.COLLOCATION, Source.APP),
+			new File("collocations-wiktionary", Kind.COLLOCATION, Source.WIKTIONARY));
+
+	private final JdbcTemplate jdbc;
+
+	private final TransactionTemplate transaction;
+
+	PhraseCatalog(JdbcTemplate jdbc, TransactionTemplate transaction) {
+		this.jdbc = jdbc;
+		this.transaction = transaction;
+	}
+
+	private record File(String name, Kind kind, Source source) {
+	}
+
+	@Override
+	public void afterSingletonsInstantiated() {
+		transaction.executeWithoutResult(tx -> update());
+	}
+
+	void update() {
+		var known = new HashSet<>(
+				jdbc.queryForList("SELECT match_key FROM phrase WHERE language = ?", String.class, LANGUAGE));
+		var phrases = new ArrayList<Object[]>();
+		var meanings = new ArrayList<Object[]>();
+		for (File file : FILES) {
+			read(file.name()).forEach((text, entries) -> {
+				String key = PhraseWords.key(text);
+				if (!known.add(key)) {
+					return;
+				}
+				phrases.add(new Object[] { LANGUAGE, file.kind().name(), text, key, file.source().name() });
+				for (int i = 0; i < entries.size(); i++) {
+					meanings.add(new Object[] { i, entries.get(i).definition(), entries.get(i).example(), LANGUAGE, key });
+				}
+			});
+		}
+		jdbc.batchUpdate("INSERT INTO phrase (language, kind, text, match_key, source) VALUES (?, ?, ?, ?, ?)", phrases);
+		jdbc.batchUpdate("""
+				INSERT INTO phrase_meaning (phrase_id, position, definition, example)
+				SELECT id, ?, ?, ? FROM phrase WHERE language = ? AND match_key = ?
+				""", meanings);
+	}
+
+	/** Each line is "phrase | definition | example". A phrase with several meanings has several lines. */
+	private static Map<String, List<Meaning>> read(String name) {
+		var file = new ClassPathResource("phrases/" + name + ".txt");
+		var phrases = new LinkedHashMap<String, List<Meaning>>();
+		try {
+			file.getContentAsString(StandardCharsets.UTF_8).lines().filter(line -> !line.startsWith("#")).forEach(line -> {
+				String[] cells = line.split(" \\| ");
+				if (cells.length != 3) {
+					throw new IllegalStateException("This line in " + file + " needs three parts: " + line);
+				}
+				phrases.computeIfAbsent(cells[0], text -> new ArrayList<>()).add(new Meaning(cells[1], cells[2]));
+			});
+			return phrases;
+		}
+		catch (IOException e) {
+			throw new IllegalStateException("Cannot read " + file, e);
+		}
+	}
+
+}

@@ -4,6 +4,8 @@ import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
 
+import com.fun4l.langrot_backend.phrase.PhraseFinder;
+
 /** What the API returns about texts. */
 public final class TextViews {
 
@@ -24,10 +26,10 @@ public final class TextViews {
 	public record Detail(long id, String language, String content, String note, String source, TextStatus status,
 			Instant createdAt, boolean hasCorrections, List<SentenceView> sentences) {
 
-		static Detail of(Text text) {
+		static Detail of(Text text, PhraseFinder phrases) {
 			return new Detail(text.getId(), text.getLanguage(), text.getContent(), text.getNote(), text.getSource(),
 					text.getStatus(), text.getCreatedAt(), text.hasCorrections(),
-					text.getSentences().stream().map(SentenceView::of).toList());
+					text.getSentences().stream().map(sentence -> SentenceView.of(sentence, phrases)).toList());
 		}
 
 	}
@@ -35,27 +37,29 @@ public final class TextViews {
 	/** The analysis of a text that is not saved, so its sentences have no ids. */
 	public record Preview(List<PreviewSentence> sentences) {
 
-		static Preview of(Text text) {
-			return new Preview(text.getSentences().stream().map(PreviewSentence::of).toList());
+		static Preview of(Text text, PhraseFinder phrases) {
+			return new Preview(text.getSentences().stream().map(sentence -> PreviewSentence.of(sentence, phrases)).toList());
 		}
 
 	}
 
-	public record PreviewSentence(String text, List<WordView> words, List<RuleTag> rules) {
+	public record PreviewSentence(String text, List<WordView> words, List<RuleTag> rules,
+			List<PhraseFinder.View> phrases) {
 
-		static PreviewSentence of(Sentence sentence) {
+		static PreviewSentence of(Sentence sentence, PhraseFinder phrases) {
 			return new PreviewSentence(sentence.getBody(), sentence.getWords().stream().map(WordView::of).toList(),
-					rulesOf(sentence));
+					rulesOf(sentence), phrases.find(sentence));
 		}
 
 	}
 
-	public record SentenceView(long id, String text, List<WordView> words, List<RuleTag> rules) {
+	public record SentenceView(long id, String text, List<WordView> words, List<RuleTag> rules,
+			List<PhraseFinder.View> phrases) {
 
-		static SentenceView of(Sentence sentence) {
+		static SentenceView of(Sentence sentence, PhraseFinder phrases) {
 			return new SentenceView(sentence.getId(), sentence.getBody(),
 					sentence.getWords().stream().map(WordView::of).toList(),
-					rulesOf(sentence));
+					rulesOf(sentence), phrases.find(sentence));
 		}
 
 	}

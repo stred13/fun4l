@@ -1,0 +1,111 @@
+# From Wiktionary (https://en.wiktionary.org), CC BY-SA 4.0, shortened. Read with wiktextract (https://kaikki.org).
+# Made by tools/build_phrases.py. One meaning per line: phrase | definition | example
+break even | To neither gain nor lose a quantity of something, (especially) money. | After an entire night playing poker, he nearly broke even.
+break even | To stay the same; to neither advance nor regress. | It's a lot of work just to break even and keep the weeds down.
+break ground | To begin digging in the earth at the start of a new construction, or, originally, for cultivation. | They broke ground on the new library last month.
+break ground | To initiate a new venture, or to advance beyond previous achievements. | The invention breaks ground in its programming and its structure.
+break one's fall | To provide alleviation to prevent someone from slamming into the ground at full speed; to prevent someone from hitting the ground too hard at the end of a fall. | A pile of leaves broke my fall when I slipped off the roof of the shed.
+break open | To make a breakthrough on a mystery or problem; to cause a breakthrough to be made. | I think I broke this case open.
+break the ice | To start to get to know people to avoid social awkwardness and formality. | Including a few fun details in large group introductions can be a great way to break the ice.
+break the news | To inform someone of something first, usually used when it will be difficult to tell the person. | I didn't know how to break the news to her that her best friend had been in a car accident.
+come into effect | To become enforceable, or applicable. | The new rules will come into effect on the first of January.
+come true | To become real: to become true or existent. | If you wish really hard, it just might come true.
+do business | To be engaged in business, to be involved in commerce or trade. | I simply refuse to do business with such ruffians.
+do right by | To treat, deal with, or act toward (someone) in a morally just, socially honorable fashion. | I know her new husband is a good man and wants to do right by our family.
+get a move on | To hurry up, to get moving. | I need to get a move on if I'm going to arrive before dark.
+get drunk | To intoxicate oneself with alcohol. (This entry is a translation hub.) | I'm going out tonight to get drunk.
+get drunk | To make drunk. (This entry is a translation hub.) | We got him drunk by spiking the punch.
+get going | To leave, to depart, to get moving. | It is quite late, I'd best get going before sunset.
+get going | To begin or commence. | We'd better get this project going. If we don't get going on it soon, we won't finish in time.
+get into trouble | To cause to be punished. | You'll get us all into trouble if you don't keep quiet.
+get lost | To lose one's way. | Don't you have a map? How did we get lost?
+get lost | To go missing; to be in a location unknown to someone who is looking for it. | My keys got lost while I was out today.
+get lost | To be absent, to seem to be absent. | The violins get lost with the rest of the music.
+get lost | To exit from the scene. | I don't want to have to tell you again: Get lost!
+get moving | To start hurrying to undertake a task. | We should get moving with the props if we want this play ready on time.
+get off the ground | To succeed or begin to succeed. | His big plans to get rich never quite seemed to get off the ground.
+get off the ground | To make (something) succeed. | He couldn't get George's career off the ground.
+get with the program | To work productively toward the objective of a shared enterprise, especially after the objective or the environment has changed. | Though natural gas prices dropped, the folks doing solar didn't get with the program.
+get with the program | To comply with the norms of a social group, especially a shared enterprise; to comply with the accepted or prevailing way of doing things. | Dude, get with the program! We don't do casual Fridays any more.
+give birth | To release live offspring from the body into the environment. | It was clear that she was about to give birth.
+give someone grief | To cause pain to someone. | Her elbow has been giving her grief.
+give someone grief | To hassle or abuse someone. | Fred was giving me grief over the money I owed him.
+give something a miss | To forgo something. | I decided to give the new book a miss.
+give something a shot | To try or attempt (something); to give something a try. | I don’t think it will work, but I suppose you could give restarting the computer a shot.
+give something a try | To try or attempt something. | I always wanted to give windsurfing a try. I reckon it could be fun.
+give something a whirl | To try, test or attempt. | If you've never tried a recumbent bicycle before, you're welcome to give it a whirl.
+give the time of day | To acknowledge someone; to give someone respect or attention; to tip one's hat. | If you're lucky, she might give you the time of day.
+give the time of day | To not acknowledge someone; to snub someone; to disrespect someone; to ignore someone. | He won't give the time of day to someone like you or me.
+give voice | To voice; to express an opinion or a feeling. | We will be able to give voice to our concerns at next week's meeting.
+go nuts | To become mad. | Yeah, I sometimes go nuts when people try and write on my stuff.
+have a ball | To enjoy oneself thoroughly; to have lots of fun or excitement. | The kids had a ball playing in the fountain.
+have a go | To make an attempt; to try. | I've never tried karate before, but I'm willing to have a go.
+have a go | To attack someone physically; to have a fight. | I heard you had a go at Jack the other night.
+have a go | To tell off (especially unnecessarily or excessively), to criticise. | My teacher had a go at me earlier, just for missing one sodding homework. I was fuming.
+hold one's breath | To wait expectantly for something to happen soon. | He might pay back the money he borrowed without you reminding him, but I wouldn't hold my breath.
+keep going | To continue functioning; to maintain. | The grandfather clock keeps going for over a week without winding.
+keep going | To see that (a person) is continually supplied with something, or that they can progress or carry on. | I didn't think I could run any longer, but fear kept me going.
+keep in mind | Synonym of bear in mind. | Keep in mind that he does not hear too well, so you may have to speak loudly.
+keep quiet | To remain silent. | Granny is asleep, so keep quiet while you play.
+keep quiet | To refrain from talking about something; to keep a secret. | I'm quitting my job by the end of the month, but my boss doesn't know. Please keep it quiet.
+keep someone on their toes | To keep someone attentive, active, busy or alert. | Four-year-old twins will certainly keep you on your toes!
+keep someone posted | To inform (someone) regularly of the latest developments. | That's all the news for now, but I'll keep you posted about new developments.
+keep straight | To avoid confusing or mixing up something; to keep something clear or organized. | Their names all sounded the same to me at first, and I had trouble keeping straight who was who.
+keep tabs on | To monitor; to keep track of; to watch. | If you are careful to keep tabs on your finances, you should be able to stay within a budget.
+keep the peace | To maintain order and peace in a volatile situation. | The police were called in to keep the peace during the political demonstration.
+keep track | To monitor; to track or record; to understand or follow. | Please sign in, so that we can keep track of who is here.
+make a decision | To decide. | You need to make a decision whether or not to go.
+make a difference | To carry out an action, the result of which is a significant change, or an altered circumstance. | I was hoping that, by volunteering at this refuge, I could make a difference, however small.
+make a difference | To be of importance; to matter. | I don't think it makes a difference whether you come tonight or not.
+make do | To survive, get by (with), or use whatever is available (due to lack of resources). | There is barely enough money, so we will have to make do with what we have.
+make do | To put into action. | Brandon’s makin’ the grill do so we can get to eatin’.
+make friends | To form friendships with others. | He hasn't made friends easily at his new school.
+make friends | To befriend. | He made friends with his new neighbour.
+make history | To do something that will be widely remembered for a long time. | Neil Armstrong made history in 1969 when he was the first person to walk on the Moon.
+make light of | To regard without due seriousness; to joke about. | I wish you wouldn't make light of the matter, when it obviously means a great deal to him.
+make right | To right, rectify, or ameliorate a relationship or situation. | We had some bad blood initially, but in the end it was all made right by talking things over.
+make room | To rearrange or organize existing people, objects, furniture, belongings, etc., to create space for new objects. | I moved the books off my desk to make room for my labtop.
+make time | To reserve a period of time to do something. | Let's make time next week to meet again.
+make time | To recover lost time, as by travelling faster than usual. | We can really make time if we take the freeway.
+open fire | To begin firing (weapons) at something or someone. | In warfare, whoever opens fire first has a greater chance of victory.
+pay attention | To attend; to be attentive; to focus one's attention. | Please pay attention to the danger signs.
+pay heed | To give attention; to heed. | You needn't pay heed to his antics.
+pay the bills | Of a job or profession, to provide enough income to sustain one's lifestyle. | Being a dentist isn't so glamorous, but it pays the bills.
+pick someone's brain | To seek information from someone knowledgeable; to ask questions of someone. | After I spent a couple of hours picking his brain, his scheme started to make sense.
+put an end to | To terminate or abolish. | He put an end to the loud music by pulling the plug.
+put into practice | To make (something) a practical reality. | But there remain two problems to resolve before the plan can be put into practice.
+put out feelers | To explore or watch for; to ask around; to investigate. | I will put out feelers and see what I can find out about that.
+put someone in their place | To bring somebody down; to humble or rebuke. | His quips at the party aimed to put the CEO in his place.
+put to rest | To settle or finish, especially a question or discussion. | Let's try to put this question to rest once and for all.
+set foot | To step onto | After the boat capsized, I thought that I would never set foot on dry land again.
+set one's sights | To give one's close attention to, especially as a goal, objective, or other object of special interest. | His daughter has set her sights on becoming a popular artist.
+set straight | To correct; to make right or true. | I'd like to set straight some misconceptions about recent events.
+set the pace | To establish a common goal by example. | In May 2003, South Africa set the pace by banning thin plastic bags and imposing a tax on thick ones.
+take a back seat | To adopt a position of noninvolvement. | The new chairman is happy to take a back seat when it comes to day-to-day operations.
+take a bath | To bathe. | She told the children to take a bath and wash off the mud and grime.
+take a bow | To take credit or blame for a particular outcome or circumstance. | The years we spent together were the worst years of my life. You can take a bow.
+take a breather | To take a break; to pause or relax briefly. | Why don't we stop and take a breather before we continue?
+take a look | To examine or observe. | Can you take a look at the engine to see what's wrong?
+take action | To act; to act positively and decisively to resolve a problem. | We must take action on this issue immediately.
+take care of | To look after, to care for. | My elderly mother needs to be taken care of.
+take care of | To deal with, handle. | Can somebody take care of the customers while I clean this mess?
+take exception | To take offense; to object or protest. | I take exception to the assumption that simply because I am young I am not able to discern fact from fiction.
+take five | To take a short, typically five-minute, break from some activity. | Hey, stop fighting! Take five, people!
+take flight | To begin flying; to become airborne or aloft; to take off and fly | Though the bird is still young, in a day or two it will spread its wing and take flight for the first time.
+take heed | To pay attention. | But since I love some of you, I urge you again to take heed of my warning.
+take one's seat | Synonym of take a seat. | Take your seat, Richard! It's time to start class.
+take one's time | To go about something slowly and carefully or at one's own pace. | Take your time — there's no need to rush.
+take part | To participate or join. | He declined to take part in the meeting because he did not feel he had anything to add.
+take pity | To show compassion (towards). | Someone please take pity on that homeless man in the rain and give him a place to stay overnight.
+take place | To happen or to occur. | The wedding was to take place in the rose garden.
+take pleasure | To have enjoyment. | Is it wrong to take pleasure in other people's misfortunes?
+take shape | To take a definite form. | After two hours of discussion, our plans began to take shape.
+take sides | To ally oneself with a given opinion, agenda or group; to support one side or viewpoint in a competition or confrontation. | I am not going to argue with you, and I am not going to take sides in this discussion.
+take the biscuit | To be particularly bad, objectionable, or egregious. | I've seen bad grammar, but this takes the biscuit.
+take the cake | Used as an affirmation or accolade of someone occupying the top rank in a comparison or contest; to win or be the best (at). | Thanks! You guys take the cake.
+take the fall | To bear the blame or punishment for another person's failure or misdeed, either intentionally or not. | It was good of him to take the fall for you like that, I just wonder if he will come out of this one unscathed.
+take time | To require a comparatively long period of time. | Learning a foreign language takes time.
+take turns | Of two or more people, to do the same thing one after another, taking one another's place alternately. | We take turns to answer the phone.
+throw a fit | To become angry, enraged, or upset; to act or react with an outburst, as by shouting, swearing, etc. | I'd love to stay later, but my mother will throw a fit if I'm not home by 10.
+throw a party | To organize and execute a party. | Let's throw a party this Friday.
+throw in the towel | To quit; to give up. | If their restaurant can't get business even on Mother's Day, it might be time for them to throw in the towel.
