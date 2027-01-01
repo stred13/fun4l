@@ -161,7 +161,7 @@ class AddTextTest extends IntegrationTest {
 	void anUnknownTextIsAProblemDetail() throws Exception {
 		getText(999_999).andExpect(status().isNotFound())
 			.andExpect(content().contentTypeCompatibleWith("application/problem+json"))
-			.andExpect(jsonPath("$.detail").value("There is no text with id 999999."));
+			.andExpect(jsonPath("$.detail").value("There is no card with id 999999."));
 	}
 
 }

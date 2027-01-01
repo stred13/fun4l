@@ -16,7 +16,7 @@ export function PhrasePage({ id }: { id: string }) {
   if (!phrase) return <Loading error={error} />
 
   function remove() {
-    if (!window.confirm('Delete this phrase? The app will no longer find it in your texts.')) return
+    if (!window.confirm('Delete this phrase? The app will no longer find it in your cards.')) return
     void deletion.run(async () => {
       await request('DELETE', `/phrases/${id}`)
       navigate('/phrases', { replace: true })
@@ -91,9 +91,9 @@ function MySentences({ id }: { id: string }) {
             <Link
               className="small"
               href={`/texts/${sentence.textId}?sentence=${sentence.sentenceId}`}
-              aria-label={`Open the full text of: ${sentence.text}`}
+              aria-label={`Open the card of: ${sentence.text}`}
             >
-              Open the full text
+              Open the card
             </Link>
           </li>
         ))}

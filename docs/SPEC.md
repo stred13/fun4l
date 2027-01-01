@@ -2,6 +2,8 @@
 
 A personal web app for learning English grammar and vocabulary from my own sentences. I paste text, the app finds the grammar rules and words in each sentence, and I explore my collection by rule, by graph and by search.
 
+In the app, a saved text is called a **card**: the words themselves, with their note, source, analysis and collection. This file, the API and the code say *text*.
+
 ## 1. Scope
 
 **In version 1**
@@ -187,7 +189,7 @@ As a learner, I want more grammar rules, sorted into categories, so that I can f
 
 As a learner, I want to choose a PDF file and get its text, so that I can learn from what I read without copying it by hand.
 
-- In the "Add text" form I can choose a PDF file of up to 20 MB. The app puts all of its text into the text field and says how many pages it read. If the field already has a text, the app asks before it replaces it.
+- In the "Add card" form I can choose a PDF file of up to 20 MB. The app puts all of its text into the text field and says how many pages it read. If the field already has a text, the app asks before it replaces it.
 - Nothing is saved yet. I can correct the text or remove parts, then press "Analyze" or "Save".
 - Lines that belong together are joined, words that were split at the end of a line are put together, and page numbers are left out.
 - If the source field is empty, it gets the name of the file.
@@ -204,7 +206,7 @@ As a learner, I want to browse English sentences and conversations by category a
 - Every item has one of 13 fixed topics, such as *Travel and transport*. DailyDialog has its own topics. A Tatoeba sentence gets its topic from its tags, or else from a fixed list of words. A sentence that fits no topic or several is left out.
 - From Tatoeba the app takes about 20,000 sentences, the same number for each topic, with tagged sentences first. Sentences with vulgar words or with tags such as *vulgar*, *archaic* or *unnatural* are left out. From DailyDialog it takes all conversations, each one once.
 - I can filter by type (sentence or conversation), topic, grammar rule, and word or phrase (US-15), in any combination. There are 20 items per page, and the filters are in the address.
-- "Save to my texts" makes a normal text with the source and licence filled in. The item then shows a link to this text. If I delete the text, I can save the item again.
+- "Save to my cards" makes a normal text with the source and licence filled in. The item then shows a link to this text. If I delete the text, I can save the item again.
 - Until I save an item, it is not in my texts, search, rule examples or graph.
 - In a saved conversation every turn is a paragraph of its own, without the names of the speakers, so that the analysis is not disturbed.
 
@@ -561,8 +563,8 @@ Return errors as RFC 9457 problem details.
 
 ## 9. Screens
 
-1. **Collections:** the front page with all collections; and the page of one, with its texts, "Add text" form with a PDF reader and a preview of the analysis, and file import
-2. **Text:** sentences with highlighted words; rules and word details in a side panel
+1. **Collections:** the front page with all collections; and the page of one, with its cards, "Add card" form with a PDF reader and a preview of the analysis, and file import
+2. **Card:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog by category with example counts, and the rule page
 4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
 5. **Vocabulary:** list with a status filter, and the word page

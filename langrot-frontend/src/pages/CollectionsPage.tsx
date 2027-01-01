@@ -10,15 +10,15 @@ export function CollectionsPage() {
   return (
     <>
       <h1>Collections</h1>
-      <p>Open a collection to read its texts or add new ones.</p>
+      <p>Open a collection to read its cards or add new ones.</p>
       {!data && <Loading error={error} />}
       <ul className="cards collections">
         {data?.map((collection) => (
           <li key={collection.id}>
             <Link href={`/collections/${collection.id}`}>{collection.name}</Link>
             <p className="quiet small">
-              {collection.texts.toLocaleString('en')} {collection.texts === 1 ? 'text' : 'texts'}
-              {collection.isDefault && ' · New texts go here if you choose no other collection'}
+              {collection.texts.toLocaleString('en')} {collection.texts === 1 ? 'card' : 'cards'}
+              {collection.isDefault && ' · New cards go here if you choose no other collection'}
             </p>
           </li>
         ))}

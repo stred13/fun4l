@@ -18,7 +18,7 @@ export function PreviewSentences({ preview }: { preview: TextPreview }) {
   return (
     <section aria-labelledby="analysis">
       <h2 id="analysis">Analysis</h2>
-      <p role="status">This text is not saved yet. Press “Save” to keep it.</p>
+      <p role="status">This text is not saved yet. Press “Save” to keep it as a card.</p>
       {selected && (
         <div className="with-panel">
           <ol className="sentences">

@@ -41,7 +41,7 @@ export function LibraryPage() {
   return (
     <>
       <h1>Library</h1>
-      <p>Find English sentences and conversations by topic, grammar rule or phrase, and save the good ones to your texts.</p>
+      <p>Find English sentences and conversations by topic, grammar rule or phrase, and save the good ones to your cards.</p>
       {library ? (
         <>
           <ErrorMessage>{error}</ErrorMessage>
@@ -192,7 +192,7 @@ function Items({ library }: { library: Library }) {
       </div>
       {collections.data && collections.data.length > 1 && (
         <label className="filter">
-          Save texts to
+          Save cards to
           <select
             value={collectionId ?? collections.data.find((c) => c.isDefault)?.id}
             onChange={(e) => setCollectionId(Number(e.target.value))}

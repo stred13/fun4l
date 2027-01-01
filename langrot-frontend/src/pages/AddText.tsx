@@ -89,7 +89,7 @@ export function AddText({ collectionId, onSavedParts }: { collectionId: number; 
   return (
     <>
       <form className="panel" onSubmit={save} aria-labelledby="add-text">
-        <h2 id="add-text">Add text</h2>
+        <h2 id="add-text">Add card</h2>
         <label>
           Read a PDF file (optional)
           <input type="file" accept=".pdf,application/pdf" onChange={readPdf} disabled={busy} />
@@ -100,10 +100,10 @@ export function AddText({ collectionId, onSavedParts }: { collectionId: number; 
             <>
               Read {pdf.pages.toLocaleString('en')} {pdf.pages === 1 ? 'page' : 'pages'} of {pdf.name}. Check the text and
               remove what you do not need. It is not saved yet.
-              {isLong && ' It is long, so “Save” splits it into several texts.'}
+              {isLong && ' It is long, so “Save” splits it into several cards.'}
             </>
           )}
-          {savedParts !== undefined && `Saved as ${savedParts} ${savedParts === 1 ? 'text' : 'texts'}.`}
+          {savedParts !== undefined && `Saved as ${savedParts} ${savedParts === 1 ? 'card' : 'cards'}.`}
         </p>
         <TextFields values={values} onChange={setValues} maxLength={maxLength} />
         <ErrorMessage>{error}</ErrorMessage>
@@ -115,7 +115,7 @@ export function AddText({ collectionId, onSavedParts }: { collectionId: number; 
             {busy && action === 'save' ? 'Saving…' : 'Save'}
           </button>
         </div>
-        <p className="quiet small">“Analyze” only shows the grammar. “Save” analyzes the text and keeps it.</p>
+        <p className="quiet small">“Analyze” only shows the grammar. “Save” analyzes the text and keeps it as a card.</p>
       </form>
       {result && result.length < result.content.length && (
         <p>This is the analysis of the first {result.length.toLocaleString('en')} characters.</p>

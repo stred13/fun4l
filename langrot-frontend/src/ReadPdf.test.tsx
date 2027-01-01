@@ -67,7 +67,7 @@ test('a long text is saved as several texts, and Analyze shows its start', async
   })
   await openCollection()
   await choose()
-  await screen.findByText(/splits it into several texts/)
+  await screen.findByText(/splits it into several cards/)
   await userEvent.click(screen.getByRole('button', { name: 'Analyze' }))
   await screen.findByText(/analysis of the first [\d,]+ characters/)
   const part = (calls.find((call) => call.path === '/texts/preview')?.body as { content: string }).content
@@ -76,7 +76,7 @@ test('a long text is saved as several texts, and Analyze shows its start', async
   expect(part.endsWith('.')).toBe(true)
 
   await userEvent.click(screen.getByRole('button', { name: 'Save' }))
-  await screen.findByText('Saved as 2 texts.')
+  await screen.findByText('Saved as 2 cards.')
   await screen.findByRole('link', { name: 'First part' })
   expect(field('Text').value).toBe('')
   // A text that I paste myself still has the normal limit.

@@ -103,7 +103,7 @@ export default function GraphPage() {
                 <>
                   <FullContext textId={node.textId!} sentenceId={node.sentenceId!} />
                   <p>
-                    <Link href={`/texts/${node.textId}?sentence=${node.sentenceId}`}>Open the full text</Link>
+                    <Link href={`/texts/${node.textId}?sentence=${node.sentenceId}`}>Open the card</Link>
                   </p>
                 </>
               )}

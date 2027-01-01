@@ -74,7 +74,7 @@ test('shows the selected rules with their sentences', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'It was built.' }))
   const details = within(screen.getByRole('region', { name: 'Selected' }))
   details.getByText('Uses: Gerund, Passive')
-  expect(details.getByRole('link', { name: 'Open the full text' }).getAttribute('href')).toBe('/texts/11?sentence=1')
+  expect(details.getByRole('link', { name: 'Open the card' }).getAttribute('href')).toBe('/texts/11?sentence=1')
   expect(details.getByRole('link', { name: /only this sentence/ }).getAttribute('href')).toBe('/graph?sentence=1')
 
   await userEvent.click(screen.getByRole('button', { name: 'Clear the rules' }))

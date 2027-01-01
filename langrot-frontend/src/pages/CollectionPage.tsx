@@ -58,9 +58,9 @@ function Texts({ collection, onRenamed }: { collection: Collection; onRenamed: (
         onChanged={reload}
       />
       <section aria-labelledby="texts">
-        <h2 id="texts">Texts{data && ` (${data.totalItems.toLocaleString('en')})`}</h2>
+        <h2 id="texts">Cards{data && ` (${data.totalItems.toLocaleString('en')})`}</h2>
         {!data && <Loading error={error} />}
-        {data?.totalItems === 0 && <p>This collection has no texts yet. Add the first one above.</p>}
+        {data?.totalItems === 0 && <p>This collection has no cards yet. Add the first one above.</p>}
         <ul className="cards">
           {data?.items.map((text) => (
             <li key={text.id}>
@@ -88,7 +88,7 @@ type DeleteProps = { collection: Collection; texts: number; onCancel: () => void
 /** Asks what to do with the texts, if there are any. */
 function DeleteCollection({ collection, texts, onCancel }: DeleteProps) {
   const { busy, error, run } = useAction()
-  const count = texts === 1 ? '1 text' : `${texts.toLocaleString('en')} texts`
+  const count = texts === 1 ? '1 card' : `${texts.toLocaleString('en')} cards`
 
   const remove = (choice: 'MOVE' | 'DELETE') =>
     run(async () => {
@@ -103,14 +103,14 @@ function DeleteCollection({ collection, texts, onCancel }: DeleteProps) {
   return (
     <section className="panel" aria-labelledby="delete-collection">
       <h2 id="delete-collection">Delete “{collection.name}”?</h2>
-      {texts > 0 ? <p>It has {count}. What should happen to {texts === 1 ? 'it' : 'them'}?</p> : <p>It has no texts.</p>}
+      {texts > 0 ? <p>It has {count}. What should happen to {texts === 1 ? 'it' : 'them'}?</p> : <p>It has no cards.</p>}
       <div className="actions">
         <button disabled={busy} onClick={() => remove('MOVE')}>
-          {texts > 0 ? 'Keep the texts in the default collection' : 'Delete'}
+          {texts > 0 ? 'Keep the cards in the default collection' : 'Delete'}
         </button>
         {texts > 0 && (
           <button disabled={busy} onClick={removeWithTexts}>
-            Delete the texts too
+            Delete the cards too
           </button>
         )}
         <button disabled={busy} onClick={onCancel}>

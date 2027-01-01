@@ -51,7 +51,7 @@ export function open(path: string) {
 /** Opens a collection and waits for its forms. */
 export async function openCollection() {
   open('/collections/1')
-  await screen.findByRole('heading', { name: 'Add text' })
+  await screen.findByRole('heading', { name: 'Add card' })
 }
 
 export function page<T>(items: T[], { page = 0, totalPages = 1 } = {}) {

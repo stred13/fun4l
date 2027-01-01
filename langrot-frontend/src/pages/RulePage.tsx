@@ -112,9 +112,9 @@ function Examples({ ruleId }: { ruleId: string }) {
             <Link
               className="small"
               href={`/texts/${example.textId}?sentence=${example.sentenceId}`}
-              aria-label={`Open the full text of: ${example.text}`}
+              aria-label={`Open the card of: ${example.text}`}
             >
-              Open the full text
+              Open the card
             </Link>
           </li>
         ))}

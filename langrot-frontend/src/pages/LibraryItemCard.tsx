@@ -56,12 +56,12 @@ export function LibraryItemCard({ item, topic, collectionId }: Props) {
         {item.rules.length > 0 && ` · ${item.rules.map((rule) => rule.name).join(', ')}`}
       </p>
       {textId === null ? (
-        <button disabled={saving.busy} onClick={save} aria-label={`Save to my texts: ${turns[0]?.text}`}>
-          {saving.busy ? 'Saving…' : 'Save to my texts'}
+        <button disabled={saving.busy} onClick={save} aria-label={`Save to my cards: ${turns[0]?.text}`}>
+          {saving.busy ? 'Saving…' : 'Save to my cards'}
         </button>
       ) : (
         <p role="status">
-          Saved. <Link href={`/texts/${textId}`}>Open the text</Link>
+          Saved. <Link href={`/texts/${textId}`}>Open the card</Link>
         </p>
       )}
       <ErrorMessage>{saving.error}</ErrorMessage>

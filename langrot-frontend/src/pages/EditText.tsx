@@ -24,7 +24,7 @@ export function EditText({ text, onSaved, onCancel }: Props) {
   }
 
   return (
-    <form className="panel" onSubmit={save} aria-label="Edit text">
+    <form className="panel" onSubmit={save} aria-label="Edit card">
       <TextFields values={values} onChange={setValues} />
       <label>
         Collection

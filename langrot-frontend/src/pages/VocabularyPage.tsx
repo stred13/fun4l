@@ -25,7 +25,7 @@ export function VocabularyPage() {
       </label>
       {!data && <Loading error={error} />}
       {data?.totalItems === 0 && (
-        <p>{status ? 'No words with this status.' : 'No saved words yet. Select a word in one of your texts to save it.'}</p>
+        <p>{status ? 'No words with this status.' : 'No saved words yet. Select a word in one of your cards to save it.'}</p>
       )}
       <ul className="cards">
         {data?.items.map((word) => (

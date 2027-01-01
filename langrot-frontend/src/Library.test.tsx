@@ -94,14 +94,14 @@ test('saves an item to my texts', async () => {
     'POST /library/items/1/save': () => (works ? { textId: 7 } : new Problem(500, 'Something went wrong.')),
   })
   open('/library')
-  const save = await screen.findByRole('button', { name: 'Save to my texts: The train was missed.' })
-  expect(screen.getAllByRole('link', { name: 'Open the text' }).map((a) => a.getAttribute('href'))).toEqual(['/texts/8'])
+  const save = await screen.findByRole('button', { name: 'Save to my cards: The train was missed.' })
+  expect(screen.getAllByRole('link', { name: 'Open the card' }).map((a) => a.getAttribute('href'))).toEqual(['/texts/8'])
   await userEvent.click(save)
   await screen.findByText('Something went wrong.')
   works = true
   await userEvent.click(save)
   await vi.waitFor(() =>
-    expect(screen.getAllByRole('link', { name: 'Open the text' }).map((a) => a.getAttribute('href'))).toEqual(['/texts/7', '/texts/8']),
+    expect(screen.getAllByRole('link', { name: 'Open the card' }).map((a) => a.getAttribute('href'))).toEqual(['/texts/7', '/texts/8']),
   )
 })
 
@@ -144,8 +144,8 @@ test('saves an item to the collection that I choose', async () => {
     'POST /library/items/1/save?collectionId=2': { textId: 7 },
   })
   open('/library')
-  await userEvent.selectOptions(await screen.findByLabelText('Save texts to'), 'Travel')
-  await userEvent.click(screen.getByRole('button', { name: /^Save to my texts/ }))
-  await screen.findByRole('link', { name: 'Open the text' })
+  await userEvent.selectOptions(await screen.findByLabelText('Save cards to'), 'Travel')
+  await userEvent.click(screen.getByRole('button', { name: /^Save to my cards/ }))
+  await screen.findByRole('link', { name: 'Open the card' })
   expect(calls.filter((call) => call.method === 'POST')).toHaveLength(1)
 })

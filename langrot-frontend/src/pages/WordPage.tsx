@@ -19,7 +19,7 @@ export function WordPage({ id }: { id: string }) {
     action.run(async () => setData(await request<SavedWord>('PATCH', `/vocabulary/${id}`, { status: otherStatus })))
 
   function remove() {
-    if (!window.confirm('Delete this word from your vocabulary? Your texts stay.')) return
+    if (!window.confirm('Delete this word from your vocabulary? Your cards stay.')) return
     void action.run(async () => {
       await request('DELETE', `/vocabulary/${id}`)
       navigate('/vocabulary', { replace: true })
@@ -123,9 +123,9 @@ function Sentences({ wordId }: { wordId: string }) {
             <Link
               className="small"
               href={`/texts/${sentence.textId}?sentence=${sentence.sentenceId}`}
-              aria-label={`Open the full text of: ${sentence.text}`}
+              aria-label={`Open the card of: ${sentence.text}`}
             >
-              Open the full text
+              Open the card
             </Link>
           </li>
         ))}

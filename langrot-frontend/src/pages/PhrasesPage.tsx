@@ -15,7 +15,7 @@ export function PhrasesPage() {
   return (
     <>
       <h1>Phrases</h1>
-      <p>Phrasal verbs and collocations that the app finds in your texts.</p>
+      <p>Phrasal verbs and collocations that the app finds in your cards.</p>
       <details className="panel">
         <summary>Add a phrase</summary>
         <PhraseForm onSaved={openPhrase} />
@@ -123,7 +123,7 @@ function Suggestions() {
 
   return (
     <details className="panel">
-      <summary>Suggestions from my texts{data && ` (${data.length})`}</summary>
+      <summary>Suggestions from my cards{data && ` (${data.length})`}</summary>
       <p>
         These words often stand together in your sentences. They are only guesses. Add the useful ones with a definition,
         and ignore the others.

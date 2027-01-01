@@ -46,7 +46,7 @@ test('shows both explanations and my highlighted examples with their note', asyn
   await screen.findByText('from the museum')
   expect([...document.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['was', 'built'])
 
-  await userEvent.click(screen.getByRole('link', { name: /Open the full text/ }))
+  await userEvent.click(screen.getByRole('link', { name: /Open the card/ }))
   const opened = await screen.findByRole('button', { name: `Show the grammar of: ${body}` })
   expect(opened.getAttribute('aria-pressed')).toBe('true')
 })

@@ -48,5 +48,5 @@ test('deletes a text only after a confirmation', async () => {
   confirm.mockReturnValue(true)
   await userEvent.click(screen.getByRole('button', { name: 'Delete' }))
   await waitFor(() => expect(window.location.pathname).toBe('/collections/1'))
-  await screen.findByText(/has no texts yet/)
+  await screen.findByText(/has no cards yet/)
 })

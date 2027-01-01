@@ -132,7 +132,7 @@ function Sentences({ graph, withRules, selected, onSelect }: Props) {
             'None of your sentences uses the selected rules.'
           ) : (
             <>
-              You have no sentences yet. <Link href="/">Add a text to a collection</Link> first.
+              You have no sentences yet. <Link href="/">Add a card to a collection</Link> first.
             </>
           )}
         </p>
@@ -155,7 +155,7 @@ function Sentences({ graph, withRules, selected, onSelect }: Props) {
                   {rulesOfNode.length > 0 && <p>Uses: {rulesOfNode.join(', ')}</p>}
                   <FullContext textId={node.textId!} sentenceId={node.sentenceId!} />
                   <p>
-                    <Link href={`/texts/${node.textId}?sentence=${node.sentenceId}`}>Open the full text</Link>
+                    <Link href={`/texts/${node.textId}?sentence=${node.sentenceId}`}>Open the card</Link>
                   </p>
                   <p>
                     <Link href={`/graph?sentence=${node.sentenceId}`}>Show only this sentence with all its rules</Link>

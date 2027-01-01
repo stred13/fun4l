@@ -9,7 +9,7 @@ import { GrammarPanel } from './GrammarPanel'
 import { PhrasePanel, WordPanel } from './WordPanel'
 
 export function TextPage({ id }: { id: string }) {
-  useTitle('Text')
+  useTitle('Card')
   const { data: text, error, setData, reload } = useLoad<TextDetail>(`/texts/${id}`)
   const analysis = useAction()
   const deletion = useAction()
@@ -25,7 +25,7 @@ export function TextPage({ id }: { id: string }) {
     analysis.run(async () => setData(await request<TextDetail>('POST', `/texts/${id}/analyze`)))
 
   function remove() {
-    if (!window.confirm('Delete this text with its sentences and rules? You cannot undo this.')) return
+    if (!window.confirm('Delete this card with its sentences and rules? You cannot undo this.')) return
     void deletion.run(async () => {
       await request('DELETE', `/texts/${id}`)
       navigate(collection, { replace: true })
@@ -51,7 +51,7 @@ export function TextPage({ id }: { id: string }) {
   return (
     <>
       <Link href={collection}>← {text.collection.name}</Link>
-      <h1>Text</h1>
+      <h1>Card</h1>
       {editing ? (
         <EditText
           text={text}
@@ -134,7 +134,7 @@ export function TextPage({ id }: { id: string }) {
       ) : (
         <>
           {text.status === 'PENDING' && (
-            <p>The text is saved, but the analyzer was not available. Press “Analyze again” to try once more.</p>
+            <p>The card is saved, but the analyzer was not available. Press “Analyze again” to try once more.</p>
           )}
           <p className="plain-text">{text.content}</p>
         </>

@@ -132,7 +132,7 @@ public class TextService {
 			Text current = texts.findForUpdate(id).orElseThrow(() -> notFound(id));
 			if (!current.getContent().equals(text.getContent())) {
 				throw new ResponseStatusException(HttpStatus.CONFLICT,
-						"The text was changed during the analysis. Analyze it again.");
+						"The card was changed during the analysis. Analyze it again.");
 			}
 			current.apply(analysis, catalogFor(analysis));
 			texts.flush();
@@ -203,7 +203,7 @@ public class TextService {
 	}
 
 	private static ResponseStatusException notFound(long id) {
-		return new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no text with id " + id + ".");
+		return new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no card with id " + id + ".");
 	}
 
 }
