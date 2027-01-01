@@ -108,9 +108,9 @@ class LibraryService {
 	}
 
 	Overview overview() {
-		// Ask for the states first: after a download or analysis has stopped, the numbers are final.
-		boolean analyzing = analysis.isRunning();
+		// The order matters: a download starts the analysis before it stops, and when both have stopped the numbers are final.
 		Map<String, State> current = currentStates();
+		boolean analyzing = analysis.isRunning();
 		var items = new HashMap<String, Long>();
 		long[] waiting = { 0 };
 		jdbc.sql("SELECT source, count(*) AS items, count(*) FILTER (WHERE status = 'PENDING') AS waiting FROM library_item GROUP BY source")
@@ -120,7 +120,10 @@ class LibraryService {
 			});
 		var views = sourceList.stream().map(source -> {
 			long count = items.getOrDefault(source.id(), 0L);
-			State state = count > 0 ? State.READY : current.getOrDefault(source.id(), State.EMPTY);
+			State state = current.getOrDefault(source.id(), State.EMPTY);
+			if (count > 0 && state != State.DOWNLOADING) {
+				state = State.READY;
+			}
 			return new SourceView(source.id(), source.name(), source.type(), source.licence(), source.licenceUrl(),
 					source.homepage(), state, count);
 		}).toList();
