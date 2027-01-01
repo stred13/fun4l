@@ -68,6 +68,15 @@ public class CollectionService {
 		}
 	}
 
+	/** The collection with this name, in upper or lower case. It is created if I do not have it. */
+	public long findOrAdd(String name) {
+		return jdbc.sql("SELECT id FROM collection WHERE lower(name) = lower(:name)")
+			.param("name", name)
+			.query(Long.class)
+			.optional()
+			.orElseGet(() -> add(name).id());
+	}
+
 	Collection rename(long id, String name) {
 		get(id);
 		try {

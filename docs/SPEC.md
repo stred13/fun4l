@@ -11,7 +11,7 @@ In the app, a saved text is called a **card**: the words themselves, with their 
 - English texts only, one user, runs on my own computer
 - Add a text, see its grammar and vocabulary, correct the analysis
 - Rule pages, a small graph, vocabulary list, fast search
-- Import many texts at once from a CSV file
+- Import many texts at once from a text file of Anki
 - Read the text of a PDF file
 - A graph of all sentences with a word, phrasal verb or collocation that I choose
 - Rule explanations in English and Vietnamese
@@ -135,17 +135,19 @@ As a learner, I want to manage my texts, so that my collection stays useful.
 - Editing the text itself warns that my corrections on it will be lost, then analyzes it again.
 - Deleting a text asks for confirmation, and removes its sentences and tags. Saved vocabulary stays.
 
-### US-9 Import texts from a file
+### US-9 Import notes from Anki
 
-As a learner, I want to import a CSV or text file, so that I can add many texts at once.
+As a learner, I want to import the notes that I have in Anki, so that I can add many texts at once.
 
-- I can choose a `.csv` or `.txt` file of up to 5 MB. Both have the CSV format with three columns: text, note, source. The note and source may be empty or missing.
-- A first row with the column names `text,note,source` is optional and is not imported.
-- A sentence with commas needs no quotes. A comma with a space after it belongs to the sentence, and so does the comma in 1,000. A comma without a space is between two columns. If a row then still has more than three columns, its last two commas are the ones between the columns.
-- Files from spreadsheet programs, with double quotes around text that has a comma, a quote or a line break, work too. If the column names are written with spaces (`text, note, source`), a comma with a space is between two columns. Files with semicolons or tabs between all three columns also work.
-- Before the import I choose what happens to a text that I already have: skip it (the default), update it, or add it again. An update replaces the note and source, but an empty cell keeps the saved value. It does not touch my corrections.
-- All rows are imported with one click, and analyzed in the background. I see how many are still waiting.
-- The result says how many texts were added, updated and skipped. A row with a problem is listed with its number and the reason, and does not stop the other rows.
+- I can choose a `.txt` file of up to 5 MB that Anki exported as "Notes in Plain Text", without "Include HTML and media references". "Cards in Plain Text" works too, except for cloze notes, where Anki has already removed the words. No other format can be imported.
+- The app follows the lines at the top of the file (`#separator`, `#html`, `#deck`, `#tags`, and the columns of the GUID, note type, deck and tags). A file without them, as older versions of Anki write it, has tabs between the fields.
+- The first field becomes the text. All other fields become the note, each on its own line. The tags become the source. The GUID and note type are not used.
+- A new text goes into the collection with the name of its deck, which is created if I do not have it. Without a deck name, it goes into the collection that is open. The result links to the collections if there are others than the open one.
+- Cloze notes become normal sentences: *She {{c1::went::verb}} home* is saved as *She went home*. References to sounds are removed.
+- A file with HTML, an Anki package (`.apkg`) or another kind of file is refused, and the message says how to export it.
+- Before the import I choose what happens to a text that I already have: skip it (the default), update it, or add it again. An update replaces the note and source, but an empty one keeps the saved value. It does not touch my corrections.
+- All notes are imported with one click, and analyzed in the background. I see how many are still waiting.
+- The result says how many texts were added, updated and skipped. A note with a problem is listed with its line in the file and the reason, and does not stop the others.
 - If the analyzer is unavailable, the texts are still saved with status `PENDING`, and one button analyzes all waiting texts.
 
 ### US-10 See a word or phrase in the graph
@@ -232,7 +234,7 @@ As a learner, I want to put my texts into collections, so that texts about the s
 
 - Every text is in exactly one collection. There is always a default collection, and the texts from before are in it.
 - The front page shows all collections with their number of texts, the default one first. I can create as many as I like. Two collections cannot have the same name.
-- A collection shows its texts, 20 per page. Texts that I add, read from a PDF or import there go into this collection. An imported text that I already have in any collection counts as a duplicate and stays where it is.
+- A collection shows its texts, 20 per page. Texts that I add, read from a PDF or import there go into this collection, except imported texts with a deck name (US-9). An imported text that I already have in any collection counts as a duplicate and stays where it is.
 - When I save an item from the library, it goes into the default collection, or into another one that I choose.
 - I can move a text to another collection when I edit it. Its analysis and my corrections stay.
 - I can rename every collection, and delete every one except the default. If it has texts, the app asks each time: keep them in the default collection, or delete them too, after another confirmation.
@@ -537,7 +539,7 @@ Rules and vocabulary are small tables, so a simple accent-insensitive match on t
 | `GET /api/texts?collectionId=&page=`, `GET /api/texts/{id}` | List, and read with sentences, words and tags |
 | `PATCH /api/texts/{id}`, `DELETE /api/texts/{id}` | Edit, delete |
 | `POST /api/texts/{id}/analyze` | Analyze again |
-| `POST /api/texts/import` | Import a file (`file`, and `duplicates` = `SKIP`, `UPDATE` or `ADD`) |
+| `POST /api/texts/import` | Import a text file from Anki (`file`, and `duplicates` = `SKIP`, `UPDATE` or `ADD`) |
 | `POST /api/texts/read-pdf` | Read the text of a PDF file (`file`) without saving it |
 | `POST /api/texts/parts` | Save a long text as several texts, and analyze them in the background |
 | `GET /api/texts/pending`, `POST /api/texts/pending/analyze` | Number of waiting texts, and analyze them in the background |
@@ -563,7 +565,7 @@ Return errors as RFC 9457 problem details.
 
 ## 9. Screens
 
-1. **Collections:** the front page with all collections; and the page of one, with its cards, "Add card" form with a PDF reader and a preview of the analysis, and file import
+1. **Collections:** the front page with all collections; and the page of one, with its cards, "Add card" form with a PDF reader and a preview of the analysis, and the import from Anki
 2. **Card:** sentences with highlighted words; rules and word details in a side panel
 3. **Rules:** catalog by category with example counts, and the rule page
 4. **Graph:** all sentences with selected rules, or opened from a sentence, a rule, or a word or phrase
@@ -586,7 +588,7 @@ Finish one milestone, with its tests passing, before starting the next.
 | 3 | Search API: US-7 | Every search example in US-7 is a passing test, and the time is measured with 100,000 generated sentences |
 | 4 | Frontend: texts, corrections, rule pages, search (US-1 to US-4, US-7, US-8) | I can add a text, correct it and find it again in the browser |
 | 5 | Vocabulary and graph: US-5, US-6 | All acceptance criteria of US-1 to US-8 are met |
-| 6 | File import: US-9 | I can import a CSV file with hundreds of rows, and every row is added, updated, skipped or listed as a problem |
+| 6 | Import: US-9 | I can import a text file from Anki with hundreds of notes, and every note is added, updated, skipped or listed as a problem |
 | 7 | Word graph: US-10 | I can choose a word, phrasal verb or collocation and see every sentence with it, in any form |
 | 8 | Sentence overview: US-11 | I can choose the number of sentences and several rules, and see which sentences connect these rules |
 | 9 | More rules in categories: US-12 | Every rule of section 6 has passing test sentences, and the rules are grouped everywhere I choose one |

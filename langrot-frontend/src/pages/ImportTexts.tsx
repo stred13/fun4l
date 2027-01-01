@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { request, useAction, type ImportResult, type Pending } from '../api'
+import { Link } from '../router'
 import { ErrorMessage } from '../ui'
 
 const MAX_BYTES = 5 * 1024 * 1024
 
 const DUPLICATES = [
   { value: 'SKIP', label: 'Skip it. Nothing that I already have changes.' },
-  { value: 'UPDATE', label: 'Update its note and source. Empty cells keep the saved value.' },
-  { value: 'ADD', label: 'Add it again as a new text.' },
+  { value: 'UPDATE', label: 'Update its note and source. Empty ones keep the saved value.' },
+  { value: 'ADD', label: 'Add it again as a new card.' },
 ]
 
-const count = (n: number) => `${n.toLocaleString('en')} ${n === 1 ? 'text' : 'texts'}`
+const count = (n: number) => `${n.toLocaleString('en')} ${n === 1 ? 'card' : 'cards'}`
 
 type Props = { collectionId: number; pending?: Pending; reloadPending: () => void; onChanged: () => void }
 
-/** Imports a CSV file and shows how many texts still wait for their analysis. */
+/** Imports a text file from Anki and shows how many texts still wait for their analysis. */
 export function ImportTexts({ collectionId, pending, reloadPending, onChanged }: Props) {
   const [file, setFile] = useState<File>()
   const [duplicates, setDuplicates] = useState('SKIP')
@@ -40,19 +41,28 @@ export function ImportTexts({ collectionId, pending, reloadPending, onChanged }:
   return (
     <>
       <details className="panel">
-        <summary>Import a file</summary>
-        <form onSubmit={start} aria-label="Import a file">
+        <summary>Import from Anki</summary>
+        <form onSubmit={start} aria-label="Import from Anki">
+          <ol>
+            <li>
+              In Anki, open <strong>File → Export</strong> and choose <strong>Notes in Plain Text (.txt)</strong>.
+            </li>
+            <li>
+              Turn <strong>Include HTML and media references</strong> off. Turn <strong>Include deck name</strong> and{' '}
+              <strong>Include tags</strong> on if you want them here.
+            </li>
+            <li>Choose the exported file below.</li>
+          </ol>
           <p>
-            Choose a CSV or text file with three columns: text, note and source. The note and source may be empty. Your
-            sentences may contain commas. Do not put a space after a comma between two columns.
+            The first field of a note becomes the text, the other fields the note, and the tags the source. Each deck
+            becomes a collection. Without a deck name, the cards go into this collection.
           </p>
-          <pre>{'text,note,source\nIf I had known, I would have come.,third conditional,a film'}</pre>
           <label>
             File
-            <input type="file" accept=".csv,.txt,text/csv,text/plain" onChange={(e) => setFile(e.target.files?.[0])} />
+            <input type="file" accept=".txt,text/plain" onChange={(e) => setFile(e.target.files?.[0])} />
           </label>
           <fieldset>
-            <legend>If I already have a text, in any collection</legend>
+            <legend>If I already have a card with the same text, in any collection</legend>
             {DUPLICATES.map(({ value, label }) => (
               <label key={value} className="radio">
                 <input
@@ -70,30 +80,40 @@ export function ImportTexts({ collectionId, pending, reloadPending, onChanged }:
             {busy ? 'Importing…' : 'Import all'}
           </button>
         </form>
-        <div role="status">{result && <Result result={result} />}</div>
+        <div role="status">{result && <Result result={result} collectionId={collectionId} />}</div>
       </details>
       <WaitingTexts state={pending} reload={reloadPending} onChanged={onChanged} />
     </>
   )
 }
 
-function Result({ result }: { result: ImportResult }) {
-  const { added, updated, skipped, problems } = result
+function Result({ result, collectionId }: { result: ImportResult; collectionId: number }) {
+  const { added, updated, skipped, collections, problems } = result
+  const elsewhere = collections.some(({ id }) => id !== collectionId)
   return (
     <>
       <p>
         <strong>Import finished:</strong> {count(added)} added, {updated.toLocaleString('en')} updated,{' '}
         {skipped.toLocaleString('en')} skipped.
       </p>
+      {elsewhere && (
+        <ul aria-label="Collections with new cards">
+          {collections.map(({ id, name, added }) => (
+            <li key={id}>
+              <Link href={`/collections/${id}`}>{name}</Link>: {count(added)}
+            </li>
+          ))}
+        </ul>
+      )}
       {problems.length > 0 && (
         <>
           <p className="error">
-            {problems.length === 1 ? '1 row was' : `${problems.length.toLocaleString('en')} rows were`} not imported:
+            {problems.length === 1 ? '1 note was' : `${problems.length.toLocaleString('en')} notes were`} not imported:
           </p>
           <ul>
             {problems.map((problem) => (
-              <li key={problem.row}>
-                Row {problem.row}: {problem.message}
+              <li key={problem.line}>
+                Line {problem.line}: {problem.message}
               </li>
             ))}
           </ul>

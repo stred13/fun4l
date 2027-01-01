@@ -73,7 +73,8 @@ export type ImportResult = {
   added: number
   updated: number
   skipped: number
-  problems: { row: number; message: string }[]
+  collections: { id: number; name: string; added: number }[]
+  problems: { line: number; message: string }[]
 }
 
 /** Texts that are saved but not analyzed yet. */

@@ -30,7 +30,7 @@ Your cards and words are kept when you stop the app.
 
 1. **Collections:** the front page shows your collections. Create as many as you like, open one and add cards to it. A card is a text with its note, source and grammar. Without another choice, cards go into the default collection. To move a card, open it and press **Edit**.
 2. **Cards:** open a collection, paste a text and press **Analyze** to see its grammar without saving it, or **Save** to analyze and keep it.
-3. **Import:** open **Import a file** in a collection to add many cards at once. Choose whether cards you already have are skipped, updated or added again.
+3. **Import:** open **Import from Anki** in a collection to add many cards at once. Choose whether cards you already have are skipped, updated or added again.
 4. **Grammar:** open a card and select a rule to highlight its words. Remove a wrong rule, or add a missing one. "Analyze again" keeps your corrections.
 5. **Words:** click a word in a sentence to see its base form and save it with a meaning.
 6. **Rules:** 53 rules, grouped into categories such as Tenses › Past. Read the explanations in English and Vietnamese, edit them, and see your own examples.
@@ -43,17 +43,20 @@ Your cards and words are kept when you stop the app.
 
 Choose a PDF file (up to 20 MB) in the **Add card** form. Its text appears in the form, so you can check it and remove parts before you press **Analyze** or **Save**. A text of more than 10,000 characters is saved as several cards. Scans do not work, because they are only pictures.
 
-### Import a file
+### Import from Anki
 
-The file is CSV, saved as UTF-8 (in Excel: "CSV UTF-8"), with the ending `.csv` or `.txt` and up to 5 MB. It has three columns, and the first row with their names is optional:
+1. In Anki, open **File → Export** and choose **Notes in Plain Text (.txt)**.
+2. Turn **Include HTML and media references** off. Turn **Include deck name** and **Include tags** on if you want them here.
+3. Open a collection here, then **Import from Anki**, and choose the file (up to 5 MB).
 
-```
-text,note,source
-If I had known, I would have come.,third conditional,a film
-It rains.,,
-```
+| In Anki | Here |
+| --- | --- |
+| First field | Text |
+| All other fields | Note |
+| Tags | Source |
+| Deck | Collection with the same name, created if you do not have it |
 
-Your sentences may contain commas: a comma **with a space after it** belongs to the sentence, and a comma **without a space** starts the next column. So write `Hello, world,my note,a film`, not `Hello, world, my note, a film`. Files with double quotes around the text, as spreadsheet programs write them, work too. A text with a line break must be in double quotes.
+Cards without a deck name go into the open collection. Cloze notes become normal sentences. Packages (`.apkg`), files with HTML and CSV files from other programs do not work.
 
 ## Back up your data
 

@@ -63,7 +63,7 @@ class CollectionTest extends IntegrationTest {
 	@Test
 	void importedAndLongTextsGoIntoTheChosenCollection() throws Exception {
 		int work = add("Work");
-		var file = new MockMultipartFile("file", "a.csv", "text/csv", "One.\nTwo.".getBytes(StandardCharsets.UTF_8));
+		var file = new MockMultipartFile("file", "a.txt", "text/plain", "One.\t\nTwo.\t".getBytes(StandardCharsets.UTF_8));
 		mvc.perform(multipart("/api/texts/import").file(file).param("collectionId", "" + work)).andExpect(status().isOk());
 		assertThat(textsIn(work)).isEqualTo(2);
 		// A text that I already have stays where it is.

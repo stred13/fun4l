@@ -1,6 +1,5 @@
 package com.fun4l.langrot_backend;
 
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
@@ -12,7 +11,7 @@ import java.util.stream.IntStream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.ResultMatcher;
@@ -32,16 +31,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class ImportTest extends IntegrationTest {
 
 	private ResultActions upload(byte[] file, String duplicates) throws Exception {
-		return mvc.perform(multipart("/api/texts/import").file(new MockMultipartFile("file", "texts.csv", "text/csv", file))
+		return mvc.perform(multipart("/api/texts/import").file(new MockMultipartFile("file", "notes.txt", "text/plain", file))
 			.param("duplicates", duplicates));
 	}
 
-	private ResultActions upload(String csv, String duplicates) throws Exception {
-		return upload(csv.getBytes(StandardCharsets.UTF_8), duplicates);
+	private ResultActions upload(String notes, String duplicates) throws Exception {
+		return upload(notes.getBytes(StandardCharsets.UTF_8), duplicates);
 	}
 
-	private ResultActions upload(String csv) throws Exception {
-		return upload(csv, "SKIP");
+	private ResultActions upload(String notes) throws Exception {
+		return upload(notes, "SKIP");
 	}
 
 	private static ResultMatcher counts(int added, int updated, int skipped,
@@ -61,6 +60,11 @@ class ImportTest extends IntegrationTest {
 				String.class);
 	}
 
+	private String collectionOf(String content) {
+		return jdbc.queryForObject("SELECT c.name FROM text t JOIN collection c ON c.id = t.collection_id WHERE t.content = ?",
+				String.class, content);
+	}
+
 	/** The background work must not reach into the next test. */
 	@AfterEach
 	void waitForAnalysis() throws Exception {
@@ -71,12 +75,19 @@ class ImportTest extends IntegrationTest {
 		}
 	}
 
+	@AfterEach
+	void onlyTheDefaultCollection() throws Exception {
+		waitForAnalysis();
+		jdbc.update("DELETE FROM text");
+		jdbc.update("DELETE FROM collection WHERE NOT is_default");
+	}
+
 	@Test
 	void importsEveryRowAndAnalyzesItInTheBackground() throws Exception {
 		analyzer.returns(sentence("We went home.").word("went", "go", "VERB").rule("past-simple", "went"));
-		String rows = IntStream.range(0, 300).mapToObj(i -> "Text " + i + ",note " + i + ",book\n")
+		String rows = IntStream.range(0, 300).mapToObj(i -> "Text " + i + "\tnote " + i + "\tbook\n")
 			.collect(Collectors.joining());
-		upload("text,note,source\n" + rows).andExpect(counts(300, 0, 0, 0));
+		upload("#separator:tab\n#html:false\n#tags column:3\n" + rows).andExpect(counts(300, 0, 0, 0));
 		assertThat(saved()).hasSize(300).startsWith("Text 0|note 0|book").endsWith("Text 299|note 299|book");
 
 		waitForAnalysis();
@@ -86,72 +97,68 @@ class ImportTest extends IntegrationTest {
 	}
 
 	@Test
-	void readsTheFormatOfSpreadsheets() throws Exception {
+	void readsAnExportOfNotesWithAllColumns() throws Exception {
 		upload("""
-				"Hello, she said ""hi"".",câu điều kiện,a film
-				"Two
-				lines",,
-				Only a text
-				He said "no" twice,a
+				#separator:tab
+				#html:false
+				#guid column:1
+				#notetype column:2
+				#deck column:3
+				#tags column:7
+				a!1	Basic	English::Film	If I had known, I would have come.	câu điều kiện		film  unit-3
+				b#2	Extra	Work	"She said ""hi"".
+				Then she left."	two sentences	in the office	
+				c	Basic	english::film	It rains.			
+				""").andExpect(counts(3, 0, 0, 0))
+			.andExpect(jsonPath("$.collections[*].name").value(contains("English::Film", "Work")))
+			.andExpect(jsonPath("$.collections[*].added").value(contains(2, 1)));
+		assertThat(saved()).containsExactly("If I had known, I would have come.|câu điều kiện|film, unit-3",
+				"She said \"hi\".\nThen she left.|two sentences\nin the office|-", "It rains.|-|-");
+		assertThat(collectionOf("It rains.")).isEqualTo("English::Film");
+	}
 
-				 Spaces around ,b ,c\s
-				""".replace("\n", "\r\n")).andExpect(counts(5, 0, 0, 0));
-		assertThat(saved()).containsExactly("Hello, she said \"hi\".|câu điều kiện|a film", "Two\nlines|-|-",
-				"Only a text|-|-", "He said \"no\" twice|a|-", "Spaces around|b|c");
+	@Test
+	void usesTheCollectionsThatIHaveAndTheOpenOneWithoutADeck() throws Exception {
+		int film = read(send(post("/api/collections"), Map.of("name", "Film")), "$.id");
+		String file = "#separator:tab\n#deck column:2\nOne.\tfilm\nTwo.\t\n";
+		mvc.perform(multipart("/api/texts/import").file(new MockMultipartFile("file", file.getBytes(StandardCharsets.UTF_8))))
+			.andExpect(counts(2, 0, 0, 0))
+			.andExpect(jsonPath("$.collections[0].id").value(film));
+		assertThat(collectionOf("One.")).isEqualTo("Film");
+		assertThat(collectionOf("Two.")).isEqualTo("Default collection");
+		// Nothing new, so no new collection.
+		upload("#separator:tab\n#deck:Other\nOne.\tnote\n").andExpect(counts(0, 0, 1, 0))
+			.andExpect(jsonPath("$.collections", hasSize(0)));
+		assertThat(jdbc.queryForObject("SELECT count(*) FROM collection", Long.class)).isEqualTo(2);
+		upload("#separator:tab\n#deck:Other\nThree.\tnote\n").andExpect(counts(1, 0, 0, 0));
+		assertThat(collectionOf("Three.")).isEqualTo("Other");
+	}
+
+	@Test
+	void readsFilesWithoutAHeader() throws Exception {
+		upload("\uFEFFHello, \"you\"\tnote\r\n\r\n# a comment\r\n\"#1 is\tthe best\"\t\r\nBye\r\n").andExpect(counts(3, 0, 0, 0));
+		assertThat(saved()).containsExactly("Hello, \"you\"|note|-", "#1 is\tthe best|-|-", "Bye|-|-");
 	}
 
 	@ParameterizedTest
-	@ValueSource(strings = { ";", "\t" })
-	void acceptsOtherSeparatorsWhenEveryRowHasThem(String separator) throws Exception {
-		upload("Hello, you;note;source\nBye;;\n".replace(";", separator)).andExpect(counts(2, 0, 0, 0));
-		assertThat(saved()).containsExactly("Hello, you|note|source", "Bye|-|-");
-	}
-
-	@Test
-	void commasInASentenceNeedNoQuotes() throws Exception {
-		upload("""
-				text,note,source
-				If I had known, I would have come.,third conditional,a film
-				Hello, world
-				I came, I saw, I won.
-				Well, yes.,short, but useful,a friend
-				It cost 1,000 euros, not 12,500.,numbers,
-				He said, "Go home, now", and left.,quote,book
-				No,space,here,note,source
-				It rains., ,film
-				"In quotes, too","a, b",c
-				""").andExpect(counts(9, 0, 0, 0));
-		assertThat(saved()).containsExactly("If I had known, I would have come.|third conditional|a film",
-				"Hello, world|-|-", "I came, I saw, I won.|-|-", "Well, yes.|short, but useful|a friend",
-				"It cost 1,000 euros, not 12,500.|numbers|-", "He said, \"Go home, now\", and left.|quote|book",
-				"No,space,here|note|source", "It rains.|-|film", "In quotes, too|a, b|c");
-	}
-
-	@Test
-	void spacesInTheHeaderMeanSpacesBetweenTheColumns() throws Exception {
-		upload("text, note, source\nIt rains., weather, film\n\"Hello, you\", greeting, friend\n")
-			.andExpect(counts(2, 0, 0, 0));
-		assertThat(saved()).containsExactly("It rains.|weather|film", "Hello, you|greeting|friend");
-	}
-
-	@Test
-	void aSemicolonInASentenceIsNotASeparator() throws Exception {
-		upload("I came; I saw; I won\nIt rains,note\n").andExpect(counts(2, 0, 0, 0));
-		assertThat(saved()).containsExactly("I came; I saw; I won|-|-", "It rains|note|-");
-	}
-
-	@ParameterizedTest
-	@ValueSource(strings = { "UTF-8", "UTF-16LE", "UTF-16BE" })
-	void understandsTheMarkAtTheStartOfAFile(String charset) throws Exception {
-		upload("\uFEFFtext,note,source\nIt rains,trời mưa,x".getBytes(Charset.forName(charset)), "SKIP")
+	@CsvSource(delimiter = '/', value = { "Comma/,", "semicolon/;", "PIPE/|", "colon/:", "';'/;" })
+	void readsOtherSeparatorsOfTheHeader(String name, String separator) throws Exception {
+		upload("#Separator:" + name + "\n#tags: all\n#tags column:3\nIt rains.;trời mưa;film all\n".replace(";", separator))
 			.andExpect(counts(1, 0, 0, 0));
-		assertThat(saved()).containsExactly("It rains|trời mưa|x");
+		assertThat(saved()).containsExactly("It rains.|trời mưa|film, all");
+	}
+
+	@Test
+	void clozeNotesAndSoundsBecomePlainText() throws Exception {
+		upload("She {{c1::has {{c2::lived}}::tense}} {{c1::here::place}} {{c12::since}} 2019.[sound:a.mp3]\t{{c1::x}} {{y}}\n")
+			.andExpect(counts(1, 0, 0, 0));
+		assertThat(saved()).containsExactly("She has lived here since 2019.|x {{y}}|-");
 	}
 
 	@Test
 	void skipsTextsThatExistInTheCollectionOrEarlierInTheFile() throws Exception {
 		addText(Map.of("content", "It rains.\n", "note", "mine"));
-		upload("It rains.,other,film\nNew,first,\nNew,second,\n").andExpect(counts(1, 0, 2, 0));
+		upload("It rains.\tother\nNew\tfirst\nNew\tsecond\n").andExpect(counts(1, 0, 2, 0));
 		assertThat(saved()).containsExactly("It rains.\n|mine|-", "New|first|-");
 	}
 
@@ -162,8 +169,8 @@ class ImportTest extends IntegrationTest {
 		int sentenceId = read(getText(id), "$.sentences[0].id");
 		send(post("/api/sentences/{id}/rules", sentenceId), Map.of("ruleId", "passive")).andExpect(status().isCreated());
 
-		upload("It rains.,,film\nNew,n,s\n", "UPDATE").andExpect(counts(1, 1, 0, 0));
-		upload("It rains.,better,\n", "UPDATE").andExpect(counts(0, 1, 0, 0));
+		upload("#tags column:3\nIt rains.\t\tfilm\nNew\tn\ts\n", "UPDATE").andExpect(counts(1, 1, 0, 0));
+		upload("It rains.\tbetter\n", "UPDATE").andExpect(counts(0, 1, 0, 0));
 		getText(id).andExpect(jsonPath("$.note").value("better"))
 			.andExpect(jsonPath("$.source").value("film"))
 			.andExpect(jsonPath("$.status").value("ANALYZED"))
@@ -175,40 +182,44 @@ class ImportTest extends IntegrationTest {
 	@Test
 	void addsTextsAgain() throws Exception {
 		addText(Map.of("content", "It rains."));
-		upload("It rains.,a,\nIt rains.,b,\n", "ADD").andExpect(counts(2, 0, 0, 0));
+		upload("It rains.\ta\nIt rains.\tb\n", "ADD").andExpect(counts(2, 0, 0, 0));
 		assertThat(saved()).containsExactly("It rains.|-|-", "It rains.|a|-", "It rains.|b|-");
 	}
 
 	@Test
-	void listsRowsWithProblemsAndImportsTheOthers() throws Exception {
-		upload("text,note,source\nGood one,,\n,only a note,\n\"Hello, you\",there,my,friend\n\n\"Hi\" there,,\n" + "a".repeat(10_001)
-				+ ",,\nGood two,,\n")
-			.andExpect(counts(2, 0, 0, 4))
-			.andExpect(jsonPath("$.problems[*].row").value(contains(3, 4, 6, 7)))
-			.andExpect(jsonPath("$.problems[0].message").value("The text is empty."))
-			.andExpect(jsonPath("$.problems[1].message").value(containsString("double quotes")))
-			.andExpect(jsonPath("$.problems[3].message").value(containsString("10,000")));
-		assertThat(saved()).containsExactly("Good one|-|-", "Good two|-|-");
+	void listsNotesWithProblemsAndImportsTheOthers() throws Exception {
+		upload("#separator:tab\n#deck column:3\n\"Good\none\"\t\n\tonly a note\n" + "a".repeat(10_001) + "\t\nBad deck\t\t"
+				+ "d".repeat(101) + "\nGood two\t\n")
+			.andExpect(counts(2, 0, 0, 3))
+			.andExpect(jsonPath("$.problems[*].line").value(contains(5, 6, 7)))
+			.andExpect(jsonPath("$.problems[0].message").value("The first field is empty."))
+			.andExpect(jsonPath("$.problems[1].message").value(containsString("10,000")))
+			.andExpect(jsonPath("$.problems[2].message").value(containsString("deck")));
+		assertThat(saved()).containsExactly("Good\none|-|-", "Good two|-|-");
 	}
 
 	@Test
 	void refusesFilesThatCannotBeRead() throws Exception {
-		for (String empty : List.of("", "\n\n", "text,note,source\n")) {
-			upload(empty).andExpect(status().isBadRequest())
-				.andExpect(jsonPath("$.detail").value("The file has no texts."));
+		for (String empty : List.of("", "\n\n", "#separator:tab\n#html:false\n")) {
+			refuses(empty.getBytes(StandardCharsets.UTF_8), "The file has no notes.");
 		}
-		upload("Good,,\n\"Never closed,,\nNext,,\n").andExpect(status().isBadRequest())
-			.andExpect(jsonPath("$.detail").value(containsString("Row 2")));
-		upload("café".getBytes(StandardCharsets.ISO_8859_1), "SKIP").andExpect(status().isBadRequest())
-			.andExpect(jsonPath("$.detail").value(containsString("UTF-8")));
-		upload("Good,,", "SOMETHING").andExpect(status().isBadRequest());
+		refuses("#separator:tab\n#html:true\n<b>Hi</b>\t\n".getBytes(StandardCharsets.UTF_8), "without “Include HTML");
+		refuses("text,note,source\nIt rains.,,\n".getBytes(StandardCharsets.UTF_8), "not a text file from Anki");
+		refuses("PK\u0003\u0004".getBytes(StandardCharsets.UTF_8), "Anki package");
+		refuses("Good\t\n\"Never closed\t\nNext\t\n".getBytes(StandardCharsets.UTF_8), "Line 2");
+		refuses("café\t".getBytes(StandardCharsets.ISO_8859_1), "UTF-8");
+		upload("Good\t", "SOMETHING").andExpect(status().isBadRequest());
 		assertThat(saved()).isEmpty();
+	}
+
+	private void refuses(byte[] file, String reason) throws Exception {
+		upload(file, "SKIP").andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value(containsString(reason)));
 	}
 
 	@Test
 	void keepsTheTextsWhenTheAnalyzerIsUnavailableAndAnalyzesThemLater() throws Exception {
 		analyzer.stop();
-		upload("One,,\nTwo,,\n").andExpect(counts(2, 0, 0, 0));
+		upload("One\t\nTwo\t\n").andExpect(counts(2, 0, 0, 0));
 		waitForAnalysis();
 		mvc.perform(get("/api/texts/pending")).andExpect(jsonPath("$.pending").value(2));
 

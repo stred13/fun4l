@@ -30,7 +30,7 @@ class TextImportController {
 		this.pending = pending;
 	}
 
-	/** Saves the rows at once and analyzes them in the background. */
+	/** Saves the notes at once and analyzes them in the background. */
 	@PostMapping(path = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	TextImportService.Result importFile(@RequestParam MultipartFile file,
 			@RequestParam(defaultValue = "SKIP") Duplicates duplicates,
