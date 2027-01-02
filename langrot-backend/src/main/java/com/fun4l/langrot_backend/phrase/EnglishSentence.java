@@ -14,7 +14,7 @@ import com.fun4l.langrot_backend.phrase.PhraseMatcher.Word;
 record EnglishSentence(String text, List<Word> words, Set<List<Integer>> particles) implements PhraseSentence {
 
 	/** How many other words may stand between two words of a phrase, as in "make a very important decision". */
-	private static final int MAX_GAP = 4;
+	static final int MAX_GAP = 4;
 
 	/** These are never an adverb, so the analyzer does not mark them as part of a phrasal verb. */
 	private static final Set<String> PREPOSITIONS = Set.of("about", "across", "after", "against", "at", "for", "from",

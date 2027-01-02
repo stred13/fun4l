@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.fun4l.langrot_backend.Language;
+import com.fun4l.langrot_backend.phrase.PhraseLanguage;
 import com.fun4l.langrot_backend.text.Span;
 
 /** Finds the sentences with a word, a phrasal verb or a collocation in any form. */
@@ -26,22 +26,6 @@ import com.fun4l.langrot_backend.text.Span;
 class PhraseSearch {
 
 	private static final int MAX_WORDS = 6;
-
-	/**
-	 * How the words of a phrase stand in a sentence.
-	 *
-	 * @param maxGap how many other words may stand between two words of a phrase, as in "make a very important decision"
-	 * @param articles words that do not count in a phrase, in German also "sich", which is "mich" in a sentence
-	 * @param following word classes that only belong to a phrase when they follow the word before them, as in "give it up"
-	 */
-	private record Order(int maxGap, Set<String> articles, Set<String> following) {
-	}
-
-	private static final Map<String, Order> ORDERS = Map.of(
-			Language.ENGLISH, new Order(4, Set.of("a", "an", "the"), Set.of("ADP", "PART")),
-			// The verb is often at the end, as in "weil ich schon lange auf den Bus warte".
-			Language.GERMAN, new Order(8, Set.of("der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem",
-					"einer", "eines", "jemand", "jemanden", "jemandem", "jemandes", "etwas", "sich"), Set.of()));
 
 	private final JdbcClient jdbc;
 
@@ -65,13 +49,13 @@ class PhraseSearch {
 
 	@Transactional(readOnly = true)
 	Found find(String words, String language) {
-		Order order = ORDERS.get(language);
+		PhraseLanguage rules = PhraseLanguage.of(language);
 		// Each part of the phrase has one or more base forms: "left" can be "leave" or "left".
-		List<Set<String>> parts = split(words, order).stream().map(word -> baseForms(word, language)).toList();
+		List<Set<String>> parts = split(words, rules).stream().map(word -> baseForms(word, language)).toList();
 		String label = parts.stream().map(forms -> String.join("/", forms)).collect(Collectors.joining(" "));
 		var sentences = new LinkedHashMap<Long, List<Span>>();
 		tokens(parts, language).forEach((sentenceId, tokens) -> {
-			List<Span> spans = places(order, parts, tokens);
+			List<Span> spans = places(rules, parts, tokens);
 			if (!spans.isEmpty()) {
 				sentences.put(sentenceId, spans);
 			}
@@ -79,14 +63,14 @@ class PhraseSearch {
 		return new Found(language, label, sentences);
 	}
 
-	private static List<String> split(String words, Order order) {
+	private static List<String> split(String words, PhraseLanguage rules) {
 		List<String> all = Stream
 			.of(Normalizer.normalize(words, Normalizer.Form.NFC).toLowerCase(Locale.ROOT).split("[\\s\\x00]+"))
 			.map(word -> word.replaceAll("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$", ""))
 			.filter(word -> !word.isEmpty())
 			.toList();
-		List<String> withoutArticles = all.stream().filter(word -> !order.articles().contains(word)).toList();
-		List<String> parts = withoutArticles.isEmpty() ? all : withoutArticles;
+		List<String> counted = all.stream().filter(word -> !rules.ignoredWords().contains(word)).toList();
+		List<String> parts = counted.isEmpty() ? all : counted;
 		if (parts.isEmpty() || parts.size() > MAX_WORDS) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Give a word, or a phrase of up to 6 words.");
 		}
@@ -136,10 +120,10 @@ class PhraseSearch {
 	}
 
 	/** Every place where the sentence has the whole phrase, in the order of the sentence. */
-	private static List<Span> places(Order order, List<Set<String>> parts, List<Token> tokens) {
+	private static List<Span> places(PhraseLanguage rules, List<Set<String>> parts, List<Token> tokens) {
 		return tokens.stream()
 			.filter(token -> parts.getFirst().contains(token.lemma()))
-			.flatMap(token -> closest(order, parts, tokens, List.of(token)).stream())
+			.flatMap(token -> closest(rules, parts, tokens, List.of(token)).stream())
 			.map(Token::span)
 			.distinct()
 			.sorted(Comparator.comparingInt(Span::start))
@@ -147,7 +131,7 @@ class PhraseSearch {
 	}
 
 	/** Adds the other parts so that the words are as close together as possible. Empty if a part is missing. */
-	private static List<Token> closest(Order order, List<Set<String>> parts, List<Token> tokens,
+	private static List<Token> closest(PhraseLanguage rules, List<Set<String>> parts, List<Token> tokens,
 			List<Token> chosen) {
 		if (chosen.size() == parts.size()) {
 			return chosen;
@@ -155,9 +139,9 @@ class PhraseSearch {
 		Token previous = chosen.getLast();
 		return tokens.stream()
 			.filter(token -> parts.get(chosen.size()).contains(token.lemma()) && !chosen.contains(token))
-			.filter(token -> Math.abs(token.index() - previous.index()) <= order.maxGap() + 1)
-			.filter(token -> token.index() > previous.index() || !order.following().contains(token.pos()))
-			.map(token -> closest(order, parts, tokens,
+			.filter(token -> Math.abs(token.index() - previous.index()) <= rules.maxGap() + 1)
+			.filter(token -> token.index() > previous.index() || !rules.mustFollow(token.pos()))
+			.map(token -> closest(rules, parts, tokens,
 					Stream.concat(chosen.stream(), Stream.of(token)).toList()))
 			.filter(match -> !match.isEmpty())
 			.min(Comparator.comparingInt(PhraseSearch::length))

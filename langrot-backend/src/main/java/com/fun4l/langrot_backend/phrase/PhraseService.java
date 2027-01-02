@@ -126,7 +126,7 @@ class PhraseService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
 					"Write the base form of the verb as one word, such as “aufstehen”.");
 		}
-		if (kind == Kind.VERB_PREPOSITION && (words != 2 || !PhraseWords.endsWithPreposition(key))) {
+		if (kind == Kind.VERB_PREPOSITION && (words != 2 || PhraseLanguage.of(language).mainWord(List.of(key.split(" "))) != 0)) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
 					"Write the base form of the verb and its preposition, such as “warten auf”.");
 		}

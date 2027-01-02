@@ -17,7 +17,7 @@ import com.fun4l.langrot_backend.phrase.PhraseMatcher.Word;
 record GermanSentence(String text, List<Word> words, Set<List<Integer>> marks) implements PhraseSentence {
 
 	/** How many other words may stand between the verb and the rest, because objects and times go there. */
-	private static final int MAX_GAP = 8;
+	static final int MAX_GAP = 8;
 
 	/** How many may stand between the rest: "zur freien Verfügung", "in der Tat". */
 	private static final int MAX_INNER_GAP = 3;

@@ -11,9 +11,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
-import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.text.Span;
 
 /**
@@ -76,12 +74,12 @@ class PhraseSuggestions {
 		/** The pairs as the learner reads them. German nouns keep their capital letter. */
 		final Map<String, String> texts = new HashMap<>();
 
-		final boolean german;
+		final PhraseLanguage language;
 
 		long total;
 
 		Counts(String language) {
-			german = language.equals(Language.GERMAN);
+			this.language = PhraseLanguage.of(language);
 		}
 
 		/** Each pair counts once in a sentence. */
@@ -93,12 +91,11 @@ class PhraseSuggestions {
 				total++;
 				int noun = nounOf(sentence, i);
 				if (noun >= 0 && isUseful(word) && isUseful(sentence.get(noun))) {
-					// The German base form of a verb stands at the end: "Entscheidung treffen".
-					List<Word> words = german && word.pos().equals("VERB") ? List.of(sentence.get(noun), word)
-							: List.of(word, sentence.get(noun));
+					List<Word> words = language.isVerbAfterNoun() && word.pos().equals("VERB")
+							? List.of(sentence.get(noun), word) : List.of(word, sentence.get(noun));
 					String pair = words.get(0).lemma() + " " + words.get(1).lemma();
 					texts.putIfAbsent(pair, words.stream()
-						.map(one -> german && one.pos().equals("NOUN") ? StringUtils.capitalize(one.lemma()) : one.lemma())
+						.map(one -> language.written(one.lemma(), one.pos()))
 						.collect(Collectors.joining(" ")));
 					found.putIfAbsent(pair, new Place(sentenceId, words.stream().map(Word::span).sorted(BY_START).toList()));
 				}
@@ -109,7 +106,8 @@ class PhraseSuggestions {
 		private int nounOf(List<Word> sentence, int first) {
 			// "Dass sie eine Entscheidung trifft", "eine Entscheidung zu treffen"
 			int before = first > 1 && sentence.get(first - 1).pos().equals("PART") ? first - 2 : first - 1;
-			if (german && sentence.get(first).pos().equals("VERB") && before >= 0 && sentence.get(before).pos().equals("NOUN")
+			if (language.isVerbAfterNoun() && sentence.get(first).pos().equals("VERB") && before >= 0
+					&& sentence.get(before).pos().equals("NOUN")
 					&& sentence.get(first).span().start() <= sentence.get(before).span().end() + 4) {
 				return before;
 			}

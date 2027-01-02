@@ -64,7 +64,7 @@ public class PhraseFinder {
 
 	/** The same for a sentence that is not saved as a text. The phrase can come from {@link #search}. */
 	public List<Span> places(Phrase phrase, String text, List<Analysis.Word> words, List<List<Span>> particles) {
-		PhraseMatcher matcher = phrase.id() == UNKNOWN ? new PhraseMatcher(List.of(phrase))
+		PhraseMatcher matcher = phrase.id() == UNKNOWN ? new PhraseMatcher(phrase.language(), List.of(phrase))
 				: matcher(phrase.language());
 		return places(phrase, matcher.find(text, words.stream()
 			.map(word -> new PhraseMatcher.Word(new Span(word.start(), word.end()), word.form(), word.lemma(), word.pos(),
@@ -135,7 +135,7 @@ public class PhraseFinder {
 	}
 
 	private synchronized PhraseMatcher matcher(String language) {
-		return matchers.computeIfAbsent(language, key -> new PhraseMatcher(load(key)));
+		return matchers.computeIfAbsent(language, key -> new PhraseMatcher(key, load(key)));
 	}
 
 	/** Call this after every change to the phrases has been saved. */

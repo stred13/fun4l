@@ -11,24 +11,26 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 
-import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.text.Span;
 
 /** Finds known phrases in a sentence, in any form and also when other words are between their words. */
 final class PhraseMatcher {
 
-	/** The first word in English. In German the verb, which has the most different forms. */
+	private final PhraseLanguage language;
+
 	private final Map<String, List<Phrase>> byMainWord = new HashMap<>();
 
-	PhraseMatcher(Collection<Phrase> phrases) {
+	/** @param phrases phrases of this language */
+	PhraseMatcher(String language, Collection<Phrase> phrases) {
+		this.language = PhraseLanguage.of(language);
 		for (Phrase phrase : phrases) {
 			byMainWord.computeIfAbsent(mainWord(phrase), word -> new ArrayList<>()).add(phrase);
 		}
 	}
 
-	private static String mainWord(Phrase phrase) {
+	private String mainWord(Phrase phrase) {
 		List<String> words = phrase.words();
-		return phrase.language().equals(Language.GERMAN) ? words.get(GermanSentence.verbOf(words)) : words.getFirst();
+		return words.get(language.mainWord(words));
 	}
 
 	Stream<Phrase> phrases() {
@@ -67,12 +69,10 @@ final class PhraseMatcher {
 
 	/** @param particles the verbs with their particles or prepositions that the analyzer found */
 	List<Found> find(String text, List<Word> words, List<List<Span>> particles) {
-		PhraseSentence english = new EnglishSentence(text, words, startsOf(particles));
-		PhraseSentence german = new GermanSentence(text, words, startsOf(particles));
+		PhraseSentence sentence = language.sentence(text, words, startsOf(particles));
 		var matches = new ArrayList<Match>();
 		for (int i = 0; i < words.size(); i++) {
 			for (Phrase phrase : candidates(words.get(i))) {
-				PhraseSentence sentence = phrase.language().equals(Language.GERMAN) ? german : english;
 				List<Integer> places = sentence.places(phrase, i);
 				if (!places.isEmpty()) {
 					matches.add(new Match(phrase, places));

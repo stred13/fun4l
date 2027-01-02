@@ -44,9 +44,9 @@ public record Phrase(long id, String language, Kind kind, String text, String ke
 		return List.of(key.split(" "));
 	}
 
-	/** The words to look up before the order is checked. In German, "auf" may also be a "darauf" and "in" an "im". */
+	/** The words to look up before the order is checked. */
 	public List<String> lookupWords() {
-		return language.equals(Language.GERMAN) ? GermanSentence.withoutPrepositions(words()) : words();
+		return PhraseLanguage.of(language).lookupWords(words());
 	}
 
 }
