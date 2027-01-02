@@ -111,4 +111,4 @@ cd langrot-backend
 
 To run the backend from an IDE, first start the other parts with `docker compose up -d db langrot-analyzer` and stop the one in Docker with `docker compose stop langrot-backend`. Then run `LangrotBackendApplication`.
 
-The full specification is in [docs/SPEC.md](docs/SPEC.md).
+The full specification is in [docs/SPEC.md](docs/SPEC.md). How the app is built, with diagrams, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
