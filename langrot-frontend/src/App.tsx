@@ -10,6 +10,8 @@ import { SearchPage } from './pages/SearchPage'
 import { TextPage } from './pages/TextPage'
 import { VocabularyPage } from './pages/VocabularyPage'
 import { WordPage } from './pages/WordPage'
+import { useLanguage, type Language } from './language'
+import { LanguageSwitch } from './LanguageSwitch'
 import { Link, useLocation } from './router'
 import { SearchBox } from './SearchBox'
 import { Loading } from './ui'
@@ -17,13 +19,14 @@ import { Loading } from './ui'
 // The graph library is big, so it is only loaded with the graph.
 const GraphPage = lazy(() => import('./pages/GraphPage'))
 
-function screen(pathname: string): ReactNode {
+/** A list starts again when the language changes. The other pages have the language of their content. */
+function screen(pathname: string, language: Language): ReactNode {
   const [, section, id] = pathname.split('/')
   if (section === 'collections' && id) return <CollectionPage key={id} id={id} />
-  if (!section || section === 'collections' || (section === 'texts' && !id)) return <CollectionsPage />
+  if (!section || section === 'collections' || (section === 'texts' && !id)) return <CollectionsPage key={language} />
   if (section === 'texts' && id) return <TextPage key={id} id={id} />
-  if (section === 'rules') return id ? <RulePage key={id} id={id} /> : <RulesPage />
-  if (section === 'vocabulary') return id ? <WordPage key={id} id={id} /> : <VocabularyPage />
+  if (section === 'rules') return id ? <RulePage key={id} id={id} /> : <RulesPage key={language} />
+  if (section === 'vocabulary') return id ? <WordPage key={id} id={id} /> : <VocabularyPage key={language} />
   if (section === 'graph') {
     return (
       <Suspense fallback={<Loading />}>
@@ -31,9 +34,9 @@ function screen(pathname: string): ReactNode {
       </Suspense>
     )
   }
-  if (section === 'phrases') return id ? <PhrasePage key={id} id={id} /> : <PhrasesPage />
-  if (section === 'library') return <LibraryPage />
-  if (section === 'search') return <SearchPage />
+  if (section === 'phrases') return id ? <PhrasePage key={id} id={id} /> : <PhrasesPage key={language} />
+  if (section === 'library') return <LibraryPage key={language} />
+  if (section === 'search') return <SearchPage key={language} />
   return (
     <>
       <h1>Page not found</h1>
@@ -44,6 +47,7 @@ function screen(pathname: string): ReactNode {
 
 export function App() {
   const { pathname } = useLocation()
+  const language = useLanguage()
   const first = pathname.split('/')[1]
   // The texts belong to the collections.
   const section = !first || first === 'texts' ? 'collections' : first
@@ -69,10 +73,11 @@ export function App() {
           {tab('graph', 'Graph')}
           {tab('vocabulary', 'Vocabulary')}
         </nav>
+        <LanguageSwitch />
         <SearchBox />
       </header>
       <main id="main" tabIndex={-1}>
-        {screen(pathname)}
+        {screen(pathname, language)}
       </main>
     </>
   )

@@ -1,21 +1,23 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type Phrase, type Suggestion } from '../api'
+import { inLanguage, useLanguage } from '../language'
 import { Link, navigate, useLocation } from '../router'
 import { Pager } from '../Pager'
 import { SentenceText } from '../SentenceText'
 import { ErrorMessage, Loading, pageFrom, useTitle } from '../ui'
 import { PhraseForm } from './PhraseForm'
-import { KIND_LABELS } from './PhraseMeanings'
+import { KINDS, kindsOf, KIND_LABELS } from './PhraseMeanings'
 
 const openPhrase = (phrase: Phrase) => navigate(`/phrases/${phrase.id}`)
 
-/** All phrasal verbs and collocations. The address holds the search and the filters. */
+/** All phrases of the language. The address holds the search and the filters. */
 export function PhrasesPage() {
+  const language = useLanguage()
   useTitle('Phrases')
   return (
     <>
       <h1>Phrases</h1>
-      <p>Phrasal verbs and collocations that the app finds in your cards.</p>
+      <p>{kindsOf(language)} that the app finds in your cards.</p>
       <details className="panel">
         <summary>Add a phrase</summary>
         <PhraseForm onSaved={openPhrase} />
@@ -27,6 +29,7 @@ export function PhrasesPage() {
 }
 
 function PhraseList() {
+  const language = useLanguage()
   const { params } = useLocation()
   const page = pageFrom(params)
   const filters = new URLSearchParams()
@@ -40,7 +43,7 @@ function PhraseList() {
     if (toPage > 0) next.set('page', String(toPage))
     return next.size > 0 ? `?${next}` : ''
   }
-  const { data, error } = useLoad<Page<Phrase>>(`/phrases${address(filters, page)}`)
+  const { data, error } = useLoad<Page<Phrase>>(inLanguage(`/phrases${address(filters, page)}`, language))
 
   function filter(name: string, value: string) {
     const next = new URLSearchParams(filters)
@@ -57,9 +60,12 @@ function PhraseList() {
         <label>
           Kind
           <select value={filters.get('kind') ?? ''} onChange={(e) => filter('kind', e.target.value)}>
-            <option value="">Phrasal verbs and collocations</option>
-            <option value="PHRASAL_VERB">Phrasal verbs</option>
-            <option value="COLLOCATION">Collocations</option>
+            <option value="">{kindsOf(language)}</option>
+            {KINDS[language].map(({ kind, many }) => (
+              <option key={kind} value={kind}>
+                {many}
+              </option>
+            ))}
           </select>
         </label>
         <label>
@@ -75,14 +81,14 @@ function PhraseList() {
       <ul className="cards">
         {data?.items.map((phrase) => (
           <li key={phrase.id}>
-            <Link href={`/phrases/${phrase.id}`} lang="en">
+            <Link href={`/phrases/${phrase.id}`} lang={language}>
               {phrase.text}
             </Link>{' '}
             <span className="badge">{KIND_LABELS[phrase.kind]}</span>{' '}
             {phrase.source === 'MINE' && <span className="badge">Added by me</span>}
             <p lang="en">{phrase.meanings[0]?.definition}</p>
             {phrase.meaningVi && <p lang="vi">{phrase.meaningVi}</p>}
-            <p className="quiet small" lang="en">
+            <p className="quiet small" lang={language}>
               {phrase.meanings[0]?.example}
             </p>
           </li>
@@ -111,13 +117,14 @@ function SearchField({ query, onSearch }: { query: string; onSearch: (query: str
 
 /** Guesses from my sentences, which I can add with a definition or ignore. */
 function Suggestions() {
-  const { data, error, setData } = useLoad<Suggestion[]>('/phrases/suggestions')
+  const language = useLanguage()
+  const { data, error, setData } = useLoad<Suggestion[]>(inLanguage('/phrases/suggestions', language))
   const [adding, setAdding] = useState<string>()
   const action = useAction()
 
   const ignore = (text: string) =>
     action.run(async () => {
-      await request('POST', '/phrases/suggestions/ignore', { text })
+      await request('POST', '/phrases/suggestions/ignore', { text, language })
       setData((data ?? []).filter((suggestion) => suggestion.text !== text))
     })
 
@@ -134,7 +141,7 @@ function Suggestions() {
       <ul className="cards">
         {data?.map((suggestion) => (
           <li key={suggestion.text}>
-            <strong lang="en">{suggestion.text}</strong>{' '}
+            <strong lang={language}>{suggestion.text}</strong>{' '}
             <span className="quiet small">in {suggestion.count} sentences</span>
             <ul className="meanings">
               {suggestion.examples.map((example) => (

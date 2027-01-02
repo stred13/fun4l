@@ -29,10 +29,12 @@ class PostgresSearchService implements SearchService {
 	private static final String TERMS = """
 			SELECT f_unaccent(term) AS term, ARRAY(
 			  WITH RECURSIVE base AS (
-			    (SELECT lemma FROM sentence_word WHERE f_unaccent(lower(form)) = f_unaccent(term) ORDER BY lemma LIMIT 1)
+			    (SELECT lemma FROM sentence_word
+			     WHERE language = :language AND f_unaccent(lower(form)) = f_unaccent(term) ORDER BY lemma LIMIT 1)
 			    UNION ALL
 			    SELECT (SELECT w.lemma FROM sentence_word w
-			            WHERE f_unaccent(lower(w.form)) = f_unaccent(term) AND w.lemma > base.lemma
+			            WHERE w.language = :language AND f_unaccent(lower(w.form)) = f_unaccent(term)
+			              AND w.lemma > base.lemma
 			            ORDER BY w.lemma LIMIT 1)
 			    FROM base WHERE base.lemma IS NOT NULL
 			  )
@@ -51,6 +53,7 @@ class PostgresSearchService implements SearchService {
 			  SELECT s.id, s.text_id, s.position, %s AS basis
 			  FROM sentence s
 			  WHERE %s
+			    AND s.language = :language
 			    AND (:ruleId::text IS NULL OR EXISTS (
 			      SELECT FROM sentence_rule r WHERE r.sentence_id = s.id AND r.rule_id = :ruleId AND NOT r.removed))
 			), page AS (
@@ -86,7 +89,7 @@ class PostgresSearchService implements SearchService {
 
 	@Override
 	@Transactional(readOnly = true)
-	public Results search(String query, String ruleId, int page) {
+	public Results search(String query, String language, String ruleId, int page) {
 		String words = plainWords(query);
 		if (words.length() < MIN_LENGTH) {
 			return new Results(new PageView<>(List.of(), page, 0, 0), false, List.of(), List.of());
@@ -98,18 +101,19 @@ class PostgresSearchService implements SearchService {
 			.singleRow();
 		List<Term> terms = jdbc.sql(TERMS)
 			.param("terms", words)
+			.param("language", language)
 			.query((row, i) -> new Term(row.getString("term"),
 					List.of((String[]) row.getArray("base_forms").getArray())))
 			.list();
 		String tsQuery = terms.stream().map(Term::toTsQuery).collect(Collectors.joining(" & "));
 
-		var sentences = matching(tsQuery, ruleId, page);
+		var sentences = matching(tsQuery, language, ruleId, page);
 		boolean similarOnly = false;
 		if (sentences.totalItems() == 0) {
-			sentences = similar(terms, ruleId, page);
+			sentences = similar(terms, language, ruleId, page);
 			similarOnly = sentences.totalItems() > 0;
 		}
-		return new Results(sentences, similarOnly, rules(tsQuery), vocabulary(tsQuery));
+		return new Results(sentences, similarOnly, rules(tsQuery, language), vocabulary(tsQuery, language));
 	}
 
 	/** Lowercase words with one space between them. Words without a letter or digit are dropped. */
@@ -120,16 +124,16 @@ class PostgresSearchService implements SearchService {
 			.collect(Collectors.joining(" "));
 	}
 
-	private PageView<SentenceHit> matching(String tsQuery, String ruleId, int page) {
+	private PageView<SentenceHit> matching(String tsQuery, String language, String ruleId, int page) {
 		return sentences("ts_rank(s.tsv, to_tsquery('simple', :query))", "s.tsv @@ to_tsquery('simple', :query)",
-				"basis", Map.of("query", tsQuery), ruleId, page);
+				"basis", Map.of("query", tsQuery), language, ruleId, page);
 	}
 
 	/**
 	 * Every word must match as usual or look like a word in the sentence. The most similar come first, unless there are
 	 * so many that comparing them all again is slow.
 	 */
-	private PageView<SentenceHit> similar(List<Term> terms, String ruleId, int page) {
+	private PageView<SentenceHit> similar(List<Term> terms, String language, String ruleId, int page) {
 		var scores = new ArrayList<String>();
 		var conditions = new ArrayList<String>();
 		var params = new HashMap<String, Object>();
@@ -137,7 +141,7 @@ class PostgresSearchService implements SearchService {
 			scores.add("word_similarity(:word" + i + ", basis)");
 			String looksAlike = ":word" + i + " <% f_unaccent(lower(s.body))";
 			params.put("word" + i, terms.get(i).text());
-			if (exists(terms.get(i))) {
+			if (exists(terms.get(i), language)) {
 				conditions.add("(s.tsv @@ to_tsquery('simple', :query" + i + ") OR " + looksAlike + ")");
 				params.put("query" + i, terms.get(i).toTsQuery());
 			}
@@ -147,22 +151,25 @@ class PostgresSearchService implements SearchService {
 		}
 		String score = "CASE WHEN (SELECT count(*) FROM hit) <= " + MAX_COMPARED + " THEN " + String.join(" + ", scores)
 				+ " ELSE 0 END";
-		return sentences("f_unaccent(lower(s.body))", String.join(" AND ", conditions), score, params, ruleId, page);
+		return sentences("f_unaccent(lower(s.body))", String.join(" AND ", conditions), score, params, language, ruleId, page);
 	}
 
-	private boolean exists(Term term) {
-		return jdbc.sql("SELECT EXISTS (SELECT FROM sentence WHERE tsv @@ to_tsquery('simple', :query))")
+	private boolean exists(Term term, String language) {
+		return jdbc
+			.sql("SELECT EXISTS (SELECT FROM sentence WHERE tsv @@ to_tsquery('simple', :query) AND language = :language)")
+			.param("language", language)
 			.param("query", term.toTsQuery())
 			.query(Boolean.class)
 			.single();
 	}
 
 	private PageView<SentenceHit> sentences(String basis, String condition, String score, Map<String, ?> params,
-			String ruleId, int page) {
+			String language, String ruleId, int page) {
 		long[] total = { 0 };
 		var items = new ArrayList<SentenceHit>();
 		jdbc.sql(SENTENCES.formatted(basis, condition, score))
 			.params(params)
+			.param("language", language)
 			.param("ruleId", ruleId)
 			.param("limit", PAGE_SIZE)
 			.param("offset", (long) page * PAGE_SIZE)
@@ -176,27 +183,32 @@ class PostgresSearchService implements SearchService {
 		return new PageView<>(items, page, Math.toIntExact((total[0] + PAGE_SIZE - 1) / PAGE_SIZE), total[0]);
 	}
 
-	private List<RuleHit> rules(String tsQuery) {
+	private List<RuleHit> rules(String tsQuery, String language) {
 		return jdbc.sql("""
 				SELECT id, name, structure
 				FROM grammar_rule, to_tsquery('simple', :query) AS query,
 				  LATERAL (SELECT setweight(to_tsvector('simple', f_unaccent(lower(name))), 'A') ||
 				    setweight(to_tsvector('simple', f_unaccent(lower(explanation_en || ' ' || explanation_vi))), 'D') AS tsv)
-				WHERE tsv @@ query
+				WHERE tsv @@ query AND language = :language
 				ORDER BY ts_rank(tsv, query) DESC, name
-				""").param("query", tsQuery).query(RuleHit.class).list();
+				""").param("query", tsQuery).param("language", language).query(RuleHit.class).list();
 	}
 
-	private List<VocabularyHit> vocabulary(String tsQuery) {
+	private List<VocabularyHit> vocabulary(String tsQuery, String language) {
 		return jdbc.sql("""
 				SELECT id, lemma, pos, meaning_en, meaning_vi, status
 				FROM vocabulary, to_tsquery('simple', :query) AS query,
 				  LATERAL (SELECT setweight(to_tsvector('simple', f_unaccent(lower(lemma))), 'A') ||
 				    setweight(to_tsvector('simple', f_unaccent(lower(concat_ws(' ', meaning_en, meaning_vi)))), 'D') AS tsv)
-				WHERE tsv @@ query
+				WHERE tsv @@ query AND language = :language
 				ORDER BY ts_rank(tsv, query) DESC, lemma, pos
 				LIMIT :limit
-				""").param("query", tsQuery).param("limit", PAGE_SIZE).query(VocabularyHit.class).list();
+				""")
+			.param("query", tsQuery)
+			.param("language", language)
+			.param("limit", PAGE_SIZE)
+			.query(VocabularyHit.class)
+			.list();
 	}
 
 }

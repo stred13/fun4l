@@ -1,17 +1,19 @@
 import { useLoad, type Page, type SavedWord } from '../api'
 import { STATUS_LABELS, wordClass } from '../grammar-terms'
+import { inLanguage, useLanguage } from '../language'
 import { Link, navigate, useLocation } from '../router'
 import { Pager } from '../Pager'
 import { Loading, pageFrom, useTitle } from '../ui'
 
 export function VocabularyPage() {
   useTitle('Vocabulary')
+  const language = useLanguage()
   const { params } = useLocation()
   const status = params.get('status') ?? ''
   const page = pageFrom(params)
   const address = (p: number, s = status) =>
     `/vocabulary?${new URLSearchParams({ ...(s && { status: s }), page: String(p) })}`
-  const { data, error } = useLoad<Page<SavedWord>>(address(page))
+  const { data, error } = useLoad<Page<SavedWord>>(inLanguage(address(page), language))
   return (
     <>
       <h1>Vocabulary</h1>
@@ -30,7 +32,7 @@ export function VocabularyPage() {
       <ul className="cards">
         {data?.items.map((word) => (
           <li key={word.id}>
-            <Link href={`/vocabulary/${word.id}`} lang="en">
+            <Link href={`/vocabulary/${word.id}`} lang={language}>
               {word.lemma}
             </Link>{' '}
             <span className="quiet small">{wordClass(word.pos)}</span>{' '}

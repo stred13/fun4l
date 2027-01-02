@@ -14,8 +14,8 @@ public interface GrammarRuleRepository extends JpaRepository<GrammarRule, String
 	@Query("""
 			select new com.fun4l.langrot_backend.rule.RuleViews$Summary(r.id, r.name, r.structure, r.level, r.basic, r.category, r.subcategory,
 			  (select count(tag) from SentenceRule tag where tag.rule = r and not tag.removed))
-			from GrammarRule r order by r.position""")
-	List<RuleViews.Summary> findAllWithExampleCount();
+			from GrammarRule r where r.language = :language order by r.position""")
+	List<RuleViews.Summary> findAllWithExampleCount(String language);
 
 	@Query(value = """
 			select tag from SentenceRule tag join fetch tag.sentence s join fetch s.text t

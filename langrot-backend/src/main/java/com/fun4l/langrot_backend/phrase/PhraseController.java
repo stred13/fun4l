@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.phrase.Phrase.Kind;
 import com.fun4l.langrot_backend.phrase.Phrase.Meaning;
 import com.fun4l.langrot_backend.phrase.Phrase.Source;
@@ -59,7 +60,8 @@ class PhraseController {
 	record NewPhrase(@NotNull(message = "must be chosen") Kind kind,
 			@NotBlank(message = "must not be blank") @Size(max = 100, message = "must have at most 100 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String text,
 			@NotNull(message = "must not be missing") @Size(min = 1, max = 10, message = "must have 1 to 10 entries") List<@Valid @NotNull MeaningInput> meanings,
-			@Size(max = 500, message = "must have at most 500 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String meaningVi) {
+			@Size(max = 500, message = "must have at most 500 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String meaningVi,
+			@Pattern(regexp = Language.PATTERN, message = Language.MESSAGE) String language) {
 	}
 
 	/** Leave a field out to keep it. Send an empty Vietnamese meaning to clear it. */
@@ -68,20 +70,23 @@ class PhraseController {
 			@Size(max = 500, message = "must have at most 500 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String meaningVi) {
 	}
 
-	record Ignored(@NotBlank(message = "must not be blank") @Size(max = 200, message = "is too long") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String text) {
+	record Ignored(
+			@NotBlank(message = "must not be blank") @Size(max = 200, message = "is too long") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String text,
+			@Pattern(regexp = Language.PATTERN, message = Language.MESSAGE) String language) {
 	}
 
 	@GetMapping
-	PageView<Phrase> list(@RequestParam(required = false) Kind kind, @RequestParam(required = false) Source source,
+	PageView<Phrase> list(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language,
+			@RequestParam(required = false) Kind kind, @RequestParam(required = false) Source source,
 			@RequestParam(required = false) @Pattern(regexp = NO_NUL) String q,
 			@RequestParam(defaultValue = "0") @Min(0) int page) {
-		return phrases.list(kind, source, q, page);
+		return phrases.list(language, kind, source, q, page);
 	}
 
 	@PostMapping
 	ResponseEntity<Phrase> add(@Valid @RequestBody NewPhrase request) {
-		Phrase phrase = phrases.add(request.kind(), request.text(), MeaningInput.toMeanings(request.meanings()),
-				request.meaningVi());
+		Phrase phrase = phrases.add(Language.orDefault(request.language()), request.kind(), request.text(),
+				MeaningInput.toMeanings(request.meanings()), request.meaningVi());
 		return ResponseEntity.created(URI.create("/api/phrases/" + phrase.id())).body(phrase);
 	}
 
@@ -107,14 +112,14 @@ class PhraseController {
 	}
 
 	@GetMapping("/suggestions")
-	List<PhraseSuggestions.Suggestion> suggestions() {
-		return suggestions.find();
+	List<PhraseSuggestions.Suggestion> suggestions(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language) {
+		return suggestions.find(language);
 	}
 
 	@PostMapping("/suggestions/ignore")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	void ignore(@Valid @RequestBody Ignored request) {
-		suggestions.ignore(request.text());
+		suggestions.ignore(Language.orDefault(request.language()), request.text());
 	}
 
 }

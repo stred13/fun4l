@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { request, useAction, type ImportResult, type Pending } from '../api'
+import { request, useAction, type Collection, type ImportResult, type Pending } from '../api'
+import { LANGUAGES } from '../language'
 import { Link } from '../router'
 import { ErrorMessage } from '../ui'
 
@@ -13,10 +14,11 @@ const DUPLICATES = [
 
 const count = (n: number) => `${n.toLocaleString('en')} ${n === 1 ? 'card' : 'cards'}`
 
-type Props = { collectionId: number; pending?: Pending; reloadPending: () => void; onChanged: () => void }
+type Props = { collection: Collection; pending?: Pending; reloadPending: () => void; onChanged: () => void }
 
 /** Imports a text file from Anki and shows how many texts still wait for their analysis. */
-export function ImportTexts({ collectionId, pending, reloadPending, onChanged }: Props) {
+export function ImportTexts({ collection, pending, reloadPending, onChanged }: Props) {
+  const collectionId = collection.id
   const [file, setFile] = useState<File>()
   const [duplicates, setDuplicates] = useState('SKIP')
   const [result, setResult] = useState<ImportResult>()
@@ -62,7 +64,7 @@ export function ImportTexts({ collectionId, pending, reloadPending, onChanged }:
             <input type="file" accept=".txt,text/plain" onChange={(e) => setFile(e.target.files?.[0])} />
           </label>
           <fieldset>
-            <legend>If I already have a card with the same text, in any collection</legend>
+            <legend>If I already have a card with the same text, in any {LANGUAGES[collection.language]} collection</legend>
             {DUPLICATES.map(({ value, label }) => (
               <label key={value} className="radio">
                 <input

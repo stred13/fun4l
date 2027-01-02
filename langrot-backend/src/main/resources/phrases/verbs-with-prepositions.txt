@@ -1,0 +1,180 @@
+# Written for this app. The case after the preposition is in the definition.
+# One meaning per line: phrase | definition | example
+abhängen von | To be decided by something else, or to need it (von + dative). | Das hängt vom Wetter ab.
+abraten von | To say that something is not a good idea (von + dative). | Der Arzt rät mir von der Reise ab.
+achten auf | To pay attention to something (auf + accusative). | Bitte achten Sie auf die Stufe!
+anfangen mit | To start something (mit + dative). | Wir fangen mit einer leichten Übung an.
+ankommen auf | To be decided by something: es kommt darauf an (auf + accusative). | Es kommt auf den Preis an.
+anpassen an | To change so that something fits (an + accusative). | Die Tiere passen sich an die Kälte an.
+antworten auf | To answer a question or a letter (auf + accusative). | Er antwortet nie auf meine Briefe.
+arbeiten an | To spend time making or improving something (an + dative). | Sie arbeitet an einem neuen Buch.
+sich ärgern über | To be annoyed about something (über + accusative). | Ich ärgere mich über den Lärm.
+aufhören mit | To stop doing something (mit + dative). | Hör bitte mit dem Lärm auf!
+aufpassen auf | To look after someone or something (auf + accusative). | Die Oma passt auf die Kinder auf.
+sich aufregen über | To get angry about something (über + accusative). | Er regt sich über die hohen Preise auf.
+ausgeben für | To spend money on something (für + accusative). | Sie gibt viel Geld für Kleidung aus.
+sich auskennen mit | To know a lot about something (mit + dative). | Kennst du dich mit Computern aus?
+sich austauschen über | To talk with each other about what you know or think (über + accusative). | Die Lehrer tauschen sich über ihre Erfahrungen aus.
+ausgehen von | To take something as true (von + dative). | Ich gehe von einem Irrtum aus.
+sich auswirken auf | To have an effect on something (auf + accusative). | Der Stress wirkt sich auf die Gesundheit aus.
+sich bedanken bei | To say thank you to someone (bei + dative). | Ich bedanke mich bei meinen Eltern.
+sich bedanken für | To say thank you for something (für + accusative). | Sie bedankt sich für das Geschenk.
+sich befassen mit | To work on a topic (mit + dative). | Das Buch befasst sich mit der Geschichte Europas.
+befreien von | To make someone free from something (von + dative). | Die Tablette befreite sie von den Schmerzen.
+beginnen mit | To start something (mit + dative). | Wir beginnen mit dem ersten Kapitel.
+beitragen zu | To help to make something happen (zu + dative). | Musik trägt zur guten Stimmung bei.
+sich beklagen über | To say that you are not happy with something (über + accusative). | Die Gäste beklagen sich über das Essen.
+sich bemühen um | To try hard to get something (um + accusative). | Er bemüht sich um eine neue Stelle.
+berichten über | To give information about something (über + accusative). | Die Zeitung berichtet über den Unfall.
+berichten von | To tell someone about something you have seen or done (von + dative). | Sie berichtet von ihrer Reise.
+sich beschäftigen mit | To spend time on something (mit + dative). | Wir beschäftigen uns heute mit dem Passiv.
+sich beschweren bei | To complain to someone (bei + dative). | Er beschwerte sich bei seinem Chef.
+sich beschweren über | To complain about something (über + accusative). | Die Nachbarn beschweren sich über die Musik.
+bestehen auf | To say firmly that you want something (auf + dative). | Ich bestehe auf einer Antwort.
+bestehen aus | To be made of something (aus + dative). | Die Gruppe besteht aus zehn Personen.
+sich beteiligen an | To take part in something (an + dative). | Viele Schüler beteiligen sich an dem Projekt.
+beten für | To pray for someone or something (für + accusative). | Wir beten für die Opfer.
+sich bewerben bei | To apply to a company (bei + dative). | Sie bewirbt sich bei einer großen Firma.
+sich bewerben um | To apply for a job or a place (um + accusative). | Er bewirbt sich um eine Stelle in Wien.
+sich beziehen auf | To be about or refer to something (auf + accusative). | Meine Frage bezieht sich auf den letzten Satz.
+bitten um | To ask for something (um + accusative). | Darf ich Sie um Hilfe bitten?
+brauchen für | To need something for a purpose (für + accusative). | Wir brauchen drei Eier für den Kuchen.
+danken für | To thank someone for something (für + accusative). | Ich danke dir für deine Hilfe.
+denken an | To have someone or something in your mind (an + accusative). | Ich denke oft an dich.
+denken über | To have an opinion about something (über + accusative). | Wie denkst du über den Plan?
+diskutieren mit | To discuss with someone (mit + dative). | Er diskutiert gern mit seinem Bruder.
+diskutieren über | To discuss something (über + accusative). | Wir diskutieren über die Politik.
+einladen zu | To invite someone to something (zu + dative). | Sie lädt uns zu ihrer Hochzeit ein.
+sich einigen auf | To agree on something (auf + accusative). | Wir einigten uns auf einen Preis.
+sich einmischen in | To get involved in something that is not your business (in + accusative). | Misch dich nicht in den Streit ein!
+einziehen in | To move into a new home (in + accusative). | Morgen ziehen wir in die neue Wohnung ein.
+sich entscheiden für | To choose something (für + accusative). | Sie entscheidet sich für das rote Kleid.
+sich entscheiden gegen | To choose not to have or do something (gegen + accusative). | Er entschied sich gegen den Job.
+sich entschließen zu | To decide to do something (zu + dative). | Sie entschloss sich zu einer langen Reise.
+sich entschuldigen bei | To say sorry to someone (bei + dative). | Entschuldige dich bei deiner Schwester!
+sich entschuldigen für | To say sorry for something (für + accusative). | Ich entschuldige mich für den Fehler.
+entstehen aus | To come from something and grow out of it (aus + dative). | Aus der Idee entstand ein Film.
+sich entwickeln zu | To become something over time (zu + dative). | Das Dorf entwickelte sich zu einer großen Stadt.
+erfahren von | To hear about something for the first time (von + dative). | Ich habe erst gestern von dem Unfall erfahren.
+sich erholen von | To get well or strong again after something (von + dative). | Er erholt sich von seiner Krankheit.
+sich erinnern an | To remember someone or something (an + accusative). | Erinnerst du dich an unseren Lehrer?
+erkennen an | To know who or what it is by something (an + dative). | Ich erkenne ihn an seiner Stimme.
+sich erkundigen nach | To ask for information about something (nach + dative). | Sie erkundigt sich nach dem Weg.
+erschrecken vor | To get a fright because of something (vor + dative). | Das Kind erschrickt vor dem Hund.
+erwarten von | To think that someone should do something (von + dative). | Was erwartest du von mir?
+erzählen von | To tell someone about something (von + dative). | Opa erzählt von seiner Kindheit.
+erzählen über | To tell someone facts about something (über + accusative). | Er erzählt viel über sein Land.
+erziehen zu | To bring up a child so that it becomes something (zu + dative). | Sie erziehen ihre Kinder zur Ehrlichkeit.
+fliehen vor | To run away from someone or something (vor + dative). | Viele Menschen fliehen vor dem Krieg.
+folgen auf | To come after something (auf + accusative). | Auf den Regen folgt die Sonne.
+fragen nach | To ask about something or for something (nach + dative). | Ein Tourist fragt nach dem Weg.
+sich freuen auf | To look forward to something (auf + accusative). | Ich freue mich auf das Wochenende.
+sich freuen über | To be happy about something that has happened (über + accusative). | Sie freut sich über die Blumen.
+sich fürchten vor | To be afraid of something (vor + dative). | Das Kind fürchtet sich vor der Dunkelheit.
+gehören zu | To be a part of something (zu + dative). | Spinnen gehören nicht zu den Insekten.
+gelten für | To be valid for someone or something (für + accusative). | Die Regel gilt für alle Schüler.
+geraten in | To get into a bad situation (in + accusative). | Das Schiff geriet in einen Sturm.
+sich gewöhnen an | To get used to something (an + accusative). | Ich gewöhne mich langsam an das Wetter.
+glauben an | To believe in something (an + accusative). | Glaubst du an Gott?
+gratulieren zu | To say happy birthday or well done (zu + dative). | Wir gratulieren dir zum Geburtstag!
+greifen nach | To reach for something (nach + dative). | Das Baby greift nach dem Löffel.
+halten für | To think that someone or something is so (für + accusative). | Ich halte ihn für einen Lügner.
+halten von | To have an opinion about something (von + dative). | Was hältst du von meinem Plan?
+sich halten an | To do what a rule or a plan says (an + accusative). | Bitte halten Sie sich an die Regeln!
+handeln mit | To buy and sell something (mit + dative). | Die Firma handelt mit alten Möbeln.
+handeln von | To be about something, of a story (von + dative). | Der Film handelt von einer jungen Frau.
+sich handeln um | To be: es handelt sich um (um + accusative). | Es handelt sich um einen Fehler.
+helfen bei | To help with something (bei + dative). | Hilfst du mir bei den Hausaufgaben?
+herrschen über | To rule a country or a people (über + accusative). | Der König herrschte über ein großes Reich.
+hinweisen auf | To tell someone about something important (auf + accusative). | Das Schild weist auf die Gefahr hin.
+hoffen auf | To wish that something will happen (auf + accusative). | Wir hoffen auf besseres Wetter.
+hören auf | To do what someone says (auf + accusative). | Der Hund hört nicht auf seinen Herrn.
+hören von | To get news from someone or about something (von + dative). | Hast du etwas von Anna gehört?
+sich informieren über | To get information about something (über + accusative). | Ich informiere mich über den Kurs.
+sich interessieren für | To want to know more about something (für + accusative). | Sie interessiert sich für Kunst.
+kämpfen für | To fight for something (für + accusative). | Die Frauen kämpften für ihre Rechte.
+kämpfen gegen | To fight against something (gegen + accusative). | Die Ärzte kämpfen gegen das Virus.
+kämpfen um | To fight in order to get or keep something (um + accusative). | Die Mannschaft kämpft um den Sieg.
+klagen über | To complain about something, mostly pain (über + accusative). | Er klagt über Kopfschmerzen.
+sich konzentrieren auf | To give all your attention to something (auf + accusative). | Konzentrier dich auf deine Arbeit!
+sich kümmern um | To look after someone or something (um + accusative). | Er kümmert sich um seine kranke Mutter.
+lachen über | To laugh about something (über + accusative). | Alle lachen über den Witz.
+leben von | To live on money or food (von + dative). | Sie leben von einer kleinen Rente.
+leiden an | To have an illness (an + dative). | Er leidet an einer seltenen Krankheit.
+leiden unter | To feel bad because of something (unter + dative). | Sie leidet unter dem Stress.
+liegen an | To be the reason: es liegt an (an + dative). | Das liegt an dem schlechten Wetter.
+nachdenken über | To think carefully about something (über + accusative). | Ich muss über deine Frage nachdenken.
+passen zu | To go well with something (zu + dative). | Die Schuhe passen gut zu dem Kleid.
+protestieren gegen | To protest against something (gegen + accusative). | Die Studenten protestieren gegen das Gesetz.
+reagieren auf | To do or say something because of something else (auf + accusative). | Wie hat er auf die Nachricht reagiert?
+rechnen mit | To expect something (mit + dative). | Wir rechnen mit vielen Gästen.
+reden mit | To talk with someone (mit + dative). | Ich rede morgen mit meinem Chef.
+reden über | To talk about something (über + accusative). | Sie reden immer über Fußball.
+reden von | To mention something when you talk (von + dative). | Er redet nur von seiner Arbeit.
+retten vor | To save someone from a danger (vor + dative). | Der Hund rettete ihn vor dem Feuer.
+riechen nach | To have the smell of something (nach + dative). | Hier riecht es nach frischem Brot.
+sagen zu | To say something to someone, or to have an opinion about it (zu + dative). | Was sagst du zu meiner neuen Frisur?
+schicken an | To send something to someone (an + accusative). | Er schickt einen Brief an seine Tante.
+schießen auf | To shoot at someone or something (auf + accusative). | Der Jäger schießt auf einen Vogel.
+schimpfen über | To say angry things about something (über + accusative). | Er schimpft über die Politiker.
+schmecken nach | To have the taste of something (nach + dative). | Das Eis schmeckt nach Zitrone.
+schreiben an | To write to someone (an + accusative). | Sie schreibt eine Karte an ihre Freundin.
+schreiben über | To write about something (über + accusative). | Er schreibt über seine Reise nach Japan.
+schützen vor | To keep someone safe from something (vor + dative). | Die Creme schützt vor der Sonne.
+sich sehnen nach | To want something very much (nach + dative). | Sie sehnt sich nach ihrer Heimat.
+sorgen für | To make sure that something is there, or to look after someone (für + accusative). | Die Lampe sorgt für gutes Licht.
+sich spezialisieren auf | To become an expert in something (auf + accusative). | Die Ärztin spezialisiert sich auf Herzkrankheiten.
+spielen mit | To play with someone or something (mit + dative). | Die Katze spielt mit dem Ball.
+sprechen mit | To speak with someone (mit + dative). | Kann ich mit Frau Weber sprechen?
+sprechen über | To talk about a topic (über + accusative). | Wir sprechen heute über das Klima.
+sprechen von | To mention something when you speak (von + dative). | Alle sprechen von dem neuen Film.
+staunen über | To be surprised and impressed by something (über + accusative). | Die Kinder staunen über den großen Elefanten.
+sterben an | To die of an illness or an injury (an + dative). | Er starb an einer schweren Krankheit.
+stimmen für | To vote for someone or something (für + accusative). | Die meisten stimmten für den Vorschlag.
+stimmen gegen | To vote against someone or something (gegen + accusative). | Zwei Mitglieder stimmten gegen den Plan.
+stinken nach | To have a bad smell of something (nach + dative). | Seine Kleidung stinkt nach Rauch.
+stoßen auf | To find something by chance (auf + accusative). | Die Arbeiter stießen auf eine alte Mauer.
+streben nach | To try hard to get something (nach + dative). | Alle Menschen streben nach Glück.
+sich streiten mit | To argue with someone (mit + dative). | Er streitet sich oft mit seinem Bruder.
+sich streiten über | To argue about something (über + accusative). | Sie streiten sich über die Rechnung.
+sich streiten um | To argue about who gets something (um + accusative). | Die Kinder streiten sich um das Spielzeug.
+suchen nach | To look for something (nach + dative). | Die Polizei sucht nach dem Täter.
+teilnehmen an | To take part in something (an + dative). | Ich nehme an einem Deutschkurs teil.
+telefonieren mit | To talk to someone on the phone (mit + dative). | Sie telefoniert jeden Tag mit ihrer Mutter.
+träumen von | To dream about something (von + dative). | Er träumt von einem eigenen Haus.
+sich trennen von | To leave a partner, or to give something away (von + dative). | Sie trennte sich von ihrem Mann.
+überreden zu | To talk to someone until they do something (zu + dative). | Er überredete mich zu einem Spaziergang.
+überzeugen von | To make someone believe something (von + dative). | Sie überzeugte uns von ihrer Idee.
+sich umdrehen nach | To turn your head to look at someone (nach + dative). | Alle drehten sich nach dem Mann um.
+sich unterhalten mit | To have a conversation with someone (mit + dative). | Ich unterhalte mich gern mit meiner Nachbarin.
+sich unterhalten über | To have a conversation about something (über + accusative). | Wir haben uns über den Film unterhalten.
+sich unterscheiden von | To be different from something (von + dative). | Das Original unterscheidet sich von der Kopie.
+sich verabreden mit | To arrange to meet someone (mit + dative). | Ich habe mich mit einem Freund verabredet.
+sich verabschieden von | To say goodbye to someone (von + dative). | Wir verabschiedeten uns von den Gästen.
+verbinden mit | To join something to something else, or to think of them together (mit + dative). | Eine Brücke verbindet die Insel mit dem Land.
+verfügen über | To have something that you can use (über + accusative). | Das Hotel verfügt über ein Schwimmbad.
+vergleichen mit | To look at how things are the same or different (mit + dative). | Vergleichen Sie den Text mit dem Bild.
+sich verlassen auf | To be sure that someone will help or that something will work (auf + accusative). | Auf meine Freunde kann ich mich verlassen.
+sich verlieben in | To start to love someone (in + accusative). | Er verliebte sich in eine Kollegin.
+verstehen von | To know about something (von + dative). | Verstehst du etwas von Autos?
+sich verstehen mit | To have a good relationship with someone (mit + dative). | Sie versteht sich gut mit ihren Kollegen.
+verstoßen gegen | To break a rule or a law (gegen + accusative). | Das verstößt gegen das Gesetz.
+vertrauen auf | To believe that something is good or will help (auf + accusative). | Sie vertraut auf ihre Erfahrung.
+verwechseln mit | To take someone or something for another (mit + dative). | Man verwechselt mich oft mit meiner Schwester.
+verzichten auf | To do without something (auf + accusative). | Er verzichtet auf Zucker.
+sich vorbereiten auf | To get ready for something (auf + accusative). | Sie bereitet sich auf die Prüfung vor.
+wählen zwischen | To choose one of two or more things (zwischen + dative). | Sie können zwischen zwei Menüs wählen.
+warnen vor | To tell someone about a danger (vor + dative). | Die Polizei warnt vor Taschendieben.
+warten auf | To stay until someone or something comes (auf + accusative). | Ich warte auf den Bus.
+sich wehren gegen | To defend yourself against something (gegen + accusative). | Die Bewohner wehren sich gegen die neue Straße.
+sich wenden an | To ask someone for help or information (an + accusative). | Wenden Sie sich bitte an die Information.
+werben für | To advertise something (für + accusative). | Der Sänger wirbt für eine Bank.
+wissen von | To know about something (von + dative). | Wir wussten nichts von seinen Plänen.
+sich wundern über | To be surprised about something (über + accusative). | Ich wundere mich über seine Antwort.
+zeigen auf | To point at something (auf + accusative). | Der Lehrer zeigt auf die Karte.
+zielen auf | To aim at something (auf + accusative). | Er zielte auf die Mitte der Scheibe.
+zittern vor | To shake because of cold or fear (vor + dative). | Der Hund zittert vor Angst.
+zusammenhängen mit | To be connected with something (mit + dative). | Der Unfall hängt mit dem Nebel zusammen.
+zusammenstoßen mit | To crash into something (mit + dative). | Das Auto stieß mit einem Lastwagen zusammen.
+zweifeln an | To not be sure that something is true or good (an + dative). | Niemand zweifelt an seiner Ehrlichkeit.
+zwingen zu | To make someone do something they do not want (zu + dative). | Der Regen zwang uns zu einer Pause.

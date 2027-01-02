@@ -28,6 +28,9 @@ public class FakeAnalyzer {
 
 	private int calls;
 
+	/** The language of the last request. */
+	private String language;
+
 	FakeAnalyzer() {
 		start();
 		returns();
@@ -39,6 +42,10 @@ public class FakeAnalyzer {
 
 	int calls() {
 		return calls;
+	}
+
+	String language() {
+		return language;
 	}
 
 	void returns(Sentence... sentences) {
@@ -69,7 +76,7 @@ public class FakeAnalyzer {
 		port = server.getAddress().getPort();
 		server.createContext("/analyze", exchange -> {
 			calls++;
-			exchange.getRequestBody().readAllBytes();
+			language = json.readTree(exchange.getRequestBody().readAllBytes()).get("language").asString();
 			byte[] body = json.writeValueAsBytes(
 					Map.of("sentences", sentences.stream().map(Sentence::toJson).toList()));
 			exchange.getResponseHeaders().add("Content-Type", "application/json");

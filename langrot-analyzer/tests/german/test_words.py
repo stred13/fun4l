@@ -20,6 +20,13 @@ from tests.conftest import utf16_slice
         ("Als ich ankam, regnete es.", "ankam", "ankommen"),
         ("Er hat mich angerufen.", "angerufen", "anrufen"),
         ("Er versucht aufzuhören.", "aufzuhören", "aufhören"),
+        ("Hör bitte mit dem Lärm auf!", "Hör", "aufhören"),
+        ("Hast du das Paket schon abgeschickt?", "abgeschickt", "abschicken"),
+        ("Der Wind lässt langsam nach.", "lässt", "nachlassen"),
+        ("Der Film fängt gleich an.", "fängt", "anfangen"),
+        ("Es tut mir leid.", "tut", "leidtun"),
+        ("Warum stattest du ihm keinen Besuch ab?", "stattest", "abstatten"),
+        ("Sie kannte ihn von Anfang an.", "kannte", "kennen"),
         ("Das Haus gehört mir.", "gehört", "gehören"),
         ("Ich habe das nie gehört.", "gehört", "hören"),
         ("Die Kinder spielen im Garten.", "Kinder", "Kind"),
@@ -29,6 +36,14 @@ from tests.conftest import utf16_slice
 def test_base_forms(text, form, lemma):
     [sentence] = analyze(text, "de")
     assert [w["lemma"] for w in sentence["words"] if w["form"] == form] == [lemma]
+
+
+def test_both_parts_of_a_separable_verb_are_the_same_word():
+    [sentence] = analyze("Ich stehe um sechs Uhr auf.", "de")
+    assert [(w["form"], w["pos"]) for w in sentence["words"] if w["lemma"] == "aufstehen"] == [
+        ("stehe", "VERB"),
+        ("auf", "VERB"),
+    ]
 
 
 def test_a_command_is_a_verb():

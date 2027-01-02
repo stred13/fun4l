@@ -1,6 +1,6 @@
 # Grammar Graph
 
-A personal web app for learning English grammar and vocabulary from your own sentences. Paste a text, and the app finds the grammar rules and words in each sentence. You can correct the result, save words, search your collection and explore it as a graph.
+A personal web app for learning English and German grammar and vocabulary from your own sentences. Paste a text, and the app finds the grammar rules and words in each sentence. You can correct the result, save words, search your collection and explore it as a graph.
 
 ## Run the app
 
@@ -28,16 +28,18 @@ Your cards and words are kept when you stop the app.
 
 ## Use the app
 
+Choose **English** or **German** at the top. Collections, cards, rules, words, phrases, the graph, search and the library then show only this language. The browser remembers your choice.
+
 1. **Collections:** the front page shows your collections. Create as many as you like, open one and add cards to it. A card is a text with its note, source and grammar. Without another choice, cards go into the default collection. To move a card, open it and press **Edit**.
 2. **Cards:** open a collection, paste a text and press **Analyze** to see its grammar without saving it, or **Save** to analyze and keep it.
 3. **Import:** open **Import from Anki** in a collection to add many cards at once. Choose whether cards you already have are skipped, updated or added again.
 4. **Grammar:** open a card and select a rule to highlight its words. Remove a wrong rule, or add a missing one. "Analyze again" keeps your corrections.
 5. **Words:** click a word in a sentence to see its base form and save it with a meaning.
-6. **Rules:** 53 rules, grouped into categories such as Tenses › Past. Read the explanations in English and Vietnamese, edit them, and see your own examples.
-7. **Graph:** the Graph page shows all your sentences. Choose how many, and tick grammar rules to see which sentences use them. Or press **Show in the graph** on a sentence or a rule, then select nodes to add more. Or type a word, phrasal verb or collocation on the Graph page: *give up* shows every sentence with *gave up*, *has given it up* and so on. You can also click a word in a card and press **Make a phrase with this word**.
+6. **Rules:** 53 rules for English and 50 for German, grouped into categories such as Tenses › Past. Read the explanations in English and Vietnamese, edit them, and see your own examples.
+7. **Graph:** the Graph page shows all your sentences. Choose how many, and tick grammar rules to see which sentences use them. Or press **Show in the graph** on a sentence or a rule, then select nodes to add more. Or type a word or phrase on the Graph page: *give up* shows every sentence with *gave up*, *has given it up* and so on. You can also click a word in a card and press **Make a phrase with this word**.
 8. **Search:** type at least 2 characters. *go* also finds *went*, and *dieu kien* finds *điều kiện*.
-9. **Library:** press **Get content** to download about 20,000 sentences (Tatoeba) and 12,000 conversations (DailyDialog). Filter them by type, topic, grammar rule, and word or phrase, and press **Save to my cards** to keep the good ones. Only the download needs internet. DailyDialog is for non-commercial use only.
-10. **Phrases:** about 2,300 phrasal verbs and collocations with definitions and examples. The app finds them in your cards and in the library. Add your own, write a Vietnamese meaning, or look at the suggestions from your sentences.
+9. **Library:** press **Get content** to download about 20,000 sentences (Tatoeba) and 12,000 conversations (DailyDialog). For German there are about 20,000 sentences (Tatoeba) and no conversations. Filter them by type, topic, grammar rule, and word or phrase, and press **Save to my cards** to keep the good ones. Only the download needs internet. DailyDialog is for non-commercial use only.
+10. **Phrases:** about 2,300 English phrasal verbs and collocations, and about 1,180 German separable verbs, verbs with a preposition and collocations, with definitions and examples. The app finds them in your cards and in the library. Add your own, write a Vietnamese meaning, or look at the suggestions from your sentences.
 
 ### Read a PDF
 

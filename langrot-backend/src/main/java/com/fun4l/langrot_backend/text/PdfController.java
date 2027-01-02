@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.fun4l.langrot_backend.Language;
+
 @RestController
 @RequestMapping("/api/texts")
 class PdfController {
@@ -42,7 +44,8 @@ class PdfController {
 			@NotBlank(message = "must not be blank") @Size(max = PdfReader.MAX_LENGTH, message = "must have at most 500,000 characters") @Pattern(regexp = TextController.NO_NUL, message = TextController.NO_NUL_MESSAGE) String content,
 			@Pattern(regexp = TextController.NO_NUL, message = TextController.NO_NUL_MESSAGE) String note,
 			@Pattern(regexp = TextController.NO_NUL, message = TextController.NO_NUL_MESSAGE) String source,
-			Long collectionId) {
+			Long collectionId,
+			@Pattern(regexp = Language.PATTERN, message = Language.MESSAGE) String language) {
 	}
 
 	record Saved(int parts) {
@@ -51,7 +54,8 @@ class PdfController {
 	@PostMapping("/parts")
 	@ResponseStatus(HttpStatus.CREATED)
 	Saved saveParts(@Valid @RequestBody LongTextRequest request) {
-		int parts = texts.createParts(request.content(), request.note(), request.source(), request.collectionId());
+		int parts = texts.createParts(request.language(), request.content(), request.note(), request.source(),
+				request.collectionId());
 		pending.start();
 		return new Saved(parts);
 	}

@@ -32,6 +32,9 @@ public class CorrectionService {
 		GrammarRule rule = rules.findById(ruleId)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
 					"There is no rule with id " + ruleId + "."));
+		if (!rule.getLanguage().equals(sentence.getLanguage())) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The rule is for another language.");
+		}
 		int length = sentence.getBody().length();
 		if (!matches.stream()
 			.allMatch(match -> !match.isEmpty() && match.stream()

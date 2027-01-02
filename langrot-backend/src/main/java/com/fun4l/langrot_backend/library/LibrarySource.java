@@ -3,7 +3,7 @@ package com.fun4l.langrot_backend.library;
 import java.io.IOException;
 import java.util.List;
 
-/** An open collection of English content. */
+/** An open collection of content in one language. */
 interface LibrarySource {
 
 	enum Type {
@@ -17,6 +17,8 @@ interface LibrarySource {
 	}
 
 	String id();
+
+	String language();
 
 	String name();
 

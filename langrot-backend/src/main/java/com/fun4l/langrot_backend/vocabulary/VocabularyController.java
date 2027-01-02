@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.vocabulary.VocabularyService.WordSentence;
 import com.fun4l.langrot_backend.vocabulary.VocabularyService.WordView;
 import com.fun4l.langrot_backend.web.PageView;
@@ -43,7 +44,8 @@ class VocabularyController {
 			@NotBlank(message = "must not be blank") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String lemma,
 			@NotBlank(message = "must not be blank") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String pos,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String meaningEn,
-			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String meaningVi) {
+			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String meaningVi,
+			@Pattern(regexp = Language.PATTERN, message = Language.MESSAGE) String language) {
 	}
 
 	/** Leave a field out to keep it. Send an empty meaning to clear it. */
@@ -53,15 +55,17 @@ class VocabularyController {
 
 	@PostMapping
 	ResponseEntity<WordView> save(@Valid @RequestBody NewWord word) {
-		var saved = vocabulary.save(word.lemma(), word.pos(), word.meaningEn(), word.meaningVi());
+		var saved = vocabulary.save(Language.orDefault(word.language()), word.lemma(), word.pos(), word.meaningEn(),
+				word.meaningVi());
 		return ResponseEntity.created(URI.create("/api/vocabulary/" + saved.id())).body(saved);
 	}
 
 	@GetMapping
-	PageView<WordView> list(@RequestParam(required = false) WordStatus status,
+	PageView<WordView> list(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language,
+			@RequestParam(required = false) WordStatus status,
 			@RequestParam(required = false) String lemma, @RequestParam(required = false) String pos,
 			@RequestParam(defaultValue = "0") @Min(0) @Max(1_000_000) int page) {
-		return vocabulary.list(status, lemma, pos, page);
+		return vocabulary.list(language, status, lemma, pos, page);
 	}
 
 	@GetMapping("/{id}")

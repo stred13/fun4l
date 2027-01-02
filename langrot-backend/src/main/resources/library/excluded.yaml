@@ -1,5 +1,6 @@
 # Tatoeba sentences that are not good examples for a learner (US-14). Tags that start with @ ask for a correction, so
 # sentences with one are left out too.
+tagPrefixes: ['@']
 tags: [vulgar, vulgar (in parts), sexual, offensive, rude, slur, racist, sexist, homophobic, transphobic, misogynistic,
   derogatory, hate speech, propaganda, drugs, weed, violence, insane, 'false', untrue, archaic, old-fashioned, dated, poetic,
   poetry, not a sentence, non-sentence, not really a sentence, incomplete sentence, unnatural,

@@ -7,7 +7,7 @@ export type Call = { method: string; path: string; body: unknown }
 
 type Answer = unknown | ((call: Call) => unknown)
 
-export const mine: Collection = { id: 1, name: 'My texts', isDefault: true, texts: 0 }
+export const mine: Collection = { id: 1, language: 'en', name: 'My texts', isDefault: true, texts: 0 }
 
 /** An answer with an error status. */
 export class Problem {
@@ -72,6 +72,7 @@ export function rule(name: string, text: string, ...words: string[]): RuleTag {
 export function text(more: Partial<TextDetail> = {}): TextDetail {
   return {
     id: 1,
+    language: 'en',
     content: 'It rains.',
     note: null,
     source: null,

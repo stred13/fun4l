@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type SavedWord, type WordSentence } from '../api'
 import { STATUS_LABELS, wordClass } from '../grammar-terms'
+import { useLanguageOf } from '../language'
 import { graphOf, Link, navigate, useLocation } from '../router'
 import { Pager } from '../Pager'
 import { SentenceText } from '../SentenceText'
@@ -12,6 +13,7 @@ export function WordPage({ id }: { id: string }) {
   const [editing, setEditing] = useState(false)
   const action = useAction()
   useTitle(word?.lemma ?? 'Word')
+  useLanguageOf(word)
   if (!word) return <Loading error={error} />
 
   const otherStatus = word.status === 'KNOWN' ? 'LEARNING' : 'KNOWN'
@@ -29,7 +31,7 @@ export function WordPage({ id }: { id: string }) {
   return (
     <>
       <Link href="/vocabulary">← All words</Link>
-      <h1 lang="en">{word.lemma}</h1>
+      <h1 lang={word.language}>{word.lemma}</h1>
       <p>
         {wordClass(word.pos)} <span className="badge">{STATUS_LABELS[word.status]}</span>
       </p>

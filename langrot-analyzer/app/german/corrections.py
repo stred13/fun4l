@@ -59,6 +59,8 @@ def correct(doc: Doc) -> Doc:
         _correct_ihr(sent)
         for token in sent:
             _correct_tag(token)
+            _correct_participle(token)
+        _put_question_on_top(sent)
         for token in sent:
             _correct_infinitive(token)
         for token in sent:
@@ -98,6 +100,8 @@ def _command(sent: Span) -> Token | None:
     following = verb.nbor(1) if verb.i + 1 < sent.end else None
     if following is not None and (following.text == "Sie" or following.lower_ == "wir"):
         return verb if PRESENT in meanings or verb.lower_ == "seien" else None
+    if IMPERATIVE in meanings and verb.tag_ != "VVFIN" and _has_particle_at_end(verb, meanings[IMPERATIVE]):
+        return verb  # 'Hör bitte mit dem Lärm auf!'
     if IMPERATIVE not in meanings or verb.dep_ != "ROOT":
         return None
     # 'Vergiss das nicht!' can only be a command, even if the model takes 'das' for the subject.
@@ -107,9 +111,18 @@ def _command(sent: Span) -> Token | None:
     # 'Ruhe bitte!' is a noun, although 'ruhe' is also a command. 'Gib mir ...' has an object, so it is a verb.
     has_object = any(t.dep_ in {"oa", "da", "svp"} for t in verb.children)
     before_verb_word = following is not None and (
-        following.tag_ in {"PPER", "PRF", "PIS", "PTKVZ", "PTKNEG"} or following.lower_ in {"niemanden", "nichts"}
+        following.tag_ in {"PPER", "PRF", "PIS", "PTKVZ", "PTKNEG", "ART", "PPOSAT", "PDAT"} or following.lower_ in {"niemanden", "nichts"}
     )
     return verb if verb.tag_ != "NN" or has_object or before_verb_word else None
+
+
+def _has_particle_at_end(verb: Token, verbs: set[str]) -> bool:
+    clause = []
+    for token in verb.doc[verb.i + 1 : verb.sent.end]:
+        if token.is_punct or token.tag_ == "KON":
+            break
+        clause.append(token)
+    return bool(clause) and any(particle_of(clause[-1].lower_ + base) for base in verbs)
 
 
 def _correct_tag(token: Token) -> None:
@@ -118,6 +131,7 @@ def _correct_tag(token: Token) -> None:
     is_finite = bool(FINITE & set(meanings))
     if token.i != token.sent.start and token.is_title:
         return
+    following = token.nbor(1) if token.i + 1 < token.sent.end else None
     if token.tag_ in {"VVINF", "VVFIN"} and not meanings and infinitive_with_zu(token.lower_):
         token.tag_ = "VVIZU"
     elif token.tag_ == "VVIZU" and "zu" not in token.lower_:
@@ -130,8 +144,10 @@ def _correct_tag(token: Token) -> None:
         token.tag_ = _HELPER_FORMS[token.lower_]
     elif token.i == token.sent.start:
         # 'Kommst du ...' at the start of a question can look like a name.
-        if token.tag_ in {"NN", "NE"} and token.i + 1 < token.sent.end and token.nbor(1).tag_ == "PPER":
+        if following is not None and (token.tag_ in {"NN", "NE"} and following.tag_ == "PPER" or following.lower_ == "du"):
             token.tag_ = "VVFIN"
+    elif token.tag_ in {"NE", "FM", "XY"} or following is not None and following.lower_ == "du":
+        token.tag_ = "VVFIN"  # A name has a capital letter: 'Der Regen lässt nach.'
     elif token.tag_ in {"ADJA", "ADJD", "ADV", "NE", "NN", "XY"} and token.dep_ != "nk" and subject_of(token) is not None:
         token.tag_ = "VVFIN"
     if token.tag_.startswith("V") and token.pos_ not in {"VERB", "AUX"}:
@@ -141,6 +157,17 @@ def _correct_tag(token: Token) -> None:
         token.tag_ = "VVPP"
     elif token.tag_ == "VVPP" and meanings and PARTICIPLE not in meanings and FINITE & set(meanings):
         token.tag_ = "VVFIN"
+
+
+def _correct_participle(token: Token) -> None:
+    """In 'Hast du den Brief schon abgeschickt?', the model can take the participle for an adjective."""
+    if token.tag_ != "ADJD" or PARTICIPLE not in readings(token.lower_) or any(t.tag_ == "ADV" for t in token.children):
+        return
+    for helper in reversed(token.doc[token.sent.start : token.i]):
+        if helper.is_punct or helper.tag_[0] == "V":
+            if helper.tag_ == "VAFIN" and "haben" in readings(helper.lower_).get(PRESENT, ()):
+                token.tag_, token.pos_, token.dep_, token.head = "VVPP", "VERB", "oc", helper
+            return
 
 
 def _correct_infinitive(token: Token) -> None:
@@ -177,6 +204,22 @@ def _is_participle_after_helper(token: Token) -> bool:
     return _HELPER_FORMS.get(helper) == "VAFIN" and not any(
         "werden" in verbs for verbs in readings(helper).values()
     ) or helper == "worden"
+
+
+def _put_question_on_top(sent: Span) -> None:
+    """In 'Erinnerst du dich an ihn?', the model can take 'du' for the word on which all others depend."""
+    verb = next((t for t in sent[:-1] if t.tag_ == "VVFIN" and t.nbor(1).lower_ == "du"), None)
+    top = sent.root
+    if verb is None or top.tag_[0] == "V" or verb.head == top and verb.dep_ == "oc":
+        return
+    subject = verb.nbor(1)
+    others = [t for t in (top, *top.children, *subject.children) if t not in {verb, subject}]
+    verb.head, verb.dep_ = verb, "ROOT"
+    subject.head, subject.dep_ = verb, "sb"
+    for token in others:
+        token.head = verb
+        if token == top:
+            token.dep_ = "oa"
 
 
 def _put_helper_on_top(helper: Token) -> None:
@@ -274,10 +317,15 @@ def tense_of(verb: Token) -> str | None:
 
 def _correct_particle(token: Token) -> None:
     """Find the particle in 'Er macht das Licht an.' if the model calls it a preposition or adverb."""
-    if token.dep_ == "svp" or token.tag_ not in {"APPR", "ADV", "PTKA", "PTKZU", "ADJD", "APZR", "PROAV"}:
+    is_known = token.tag_ == "PTKVZ"
+    if is_known and token.dep_ == "svp" and token.head.tag_.endswith("FIN"):
+        return
+    # 'leid' in 'Es tut mir leid' can be called a noun, and 'kennen' in 'Wir lernten uns kennen' an infinitive.
+    others = {"APPR", "ADV", "PTKA", "PTKZU", "ADJD", "APZR", "PROAV", "VVINF"}
+    if not is_known and token.tag_ not in others and not (token.tag_ == "NN" and token.is_lower):
         return
     following = token.nbor(1) if token.i + 1 < len(token.doc) else None
-    if token.lower_ not in PARTICLES or any(True for _ in token.children):
+    if token.lower_ not in PARTICLES or not is_known and any(True for _ in token.children):
         return
     if following is not None and not following.is_punct and following.tag_ != "KON":
         return
@@ -285,15 +333,36 @@ def _correct_particle(token: Token) -> None:
         if verb.is_punct and verb.text == ",":
             return
         if verb.tag_.endswith("FIN"):
-            if particle_of(token.lower_ + verb.lemma_):
+            if not _is_end_of_time(token) and _whole_verb(token, verb):
                 token.tag_, token.pos_, token.dep_, token.head = "PTKVZ", "ADP", "svp", verb
             return
 
 
+def _whole_verb(particle: Token, verb: Token) -> str | None:
+    """'ab' and 'stattest' give 'abstatten', although 'statten' alone is no verb."""
+    if particle_of(particle.lower_ + verb.lemma_):
+        return particle.lower_ + verb.lemma_
+    form = verb.lower_
+    stems = [form.removesuffix(ending) for ending in ("est", "et", "st", "t", "e", "en") if form.endswith(ending)]
+    verbs = (particle.lower_ + stem + ending for stem in (*stems, form) for ending in ("en", "n"))
+    return None if is_verb(verb.lemma_) else next((v for v in verbs if particle_of(v)), None)
+
+
+def _is_end_of_time(token: Token) -> bool:
+    """True for 'an' in 'von Anfang an', which does not belong to the verb."""
+    return token.lower_ == "an" and token.i - token.sent.start > 1 and token.nbor(-2).lower_ == "von"
+
+
 def _join_particle(token: Token) -> None:
+    """Make one verb of 'stehe' and 'auf', so that a learner can save and look up 'aufstehen' from both."""
     if token.dep_ == "svp" and token.tag_ == "PTKVZ" and token.head.tag_.endswith("FIN"):
-        verb = token.lower_ + token.head.lemma_
+        if _is_end_of_time(token):
+            token.tag_, token.pos_, token.dep_ = "APZR", "ADP", "ac"
+            return
+        # The list does not have every verb: 'rumfeiern'.
+        verb = _whole_verb(token, token.head) or token.lower_ + token.head.lemma_
         token.lemma_ = token.head.lemma_ = verb
+        token.pos_ = "VERB"
 
 
 def _correct_other_base_form(token: Token) -> None:

@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.fun4l.langrot_backend.rule.RuleCatalog;
@@ -25,23 +27,31 @@ class RuleCatalogTest extends IntegrationTest {
 	RuleCatalog catalog;
 
 	/** The tables in the spec are the source of truth for the ids, the categories and which rules are basic. */
-	@Test
-	void hasExactlyTheRulesOfTheSpecInTheirCategories() throws IOException {
+	@ParameterizedTest
+	@CsvSource({ "en, 53", "de, 50" })
+	void hasExactlyTheRulesOfTheSpecInTheirCategories(String language, int count) throws IOException {
 		var spec = new ArrayList<String>();
 		String category = "";
+		String languageOfTable = "en";
 		for (String line : Files.readAllLines(Path.of("../docs/SPEC.md"))) {
-			if (line.startsWith("#### ")) {
+			if (line.equals("### German rules")) {
+				languageOfTable = "de";
+			}
+			else if (!languageOfTable.equals(language)) {
+				continue;
+			}
+			else if (line.startsWith("#### ")) {
 				category = line.substring(5);
 			}
 			else if (line.matches("\\| `[a-z0-9-]+` \\|.*\\|( yes)? \\|")) {
-				spec.add(category + " / " + line.split("`")[1] + (line.endsWith("| yes |") ? " basic" : ""));
+				spec.add(category + " / " + (language.equals("de") ? "de-" : "") + line.split("`")[1] + (line.endsWith("| yes |") ? " basic" : ""));
 			}
 		}
-		assertThat(spec).hasSize(53);
+		assertThat(spec).hasSize(count);
 		assertThat(jdbc.queryForList("""
 				SELECT category || coalesce(': ' || subcategory, '') || ' / ' || id || CASE WHEN basic THEN ' basic' ELSE '' END
-				FROM grammar_rule ORDER BY position
-				""", String.class)).containsExactlyElementsOf(spec);
+				FROM grammar_rule WHERE language = ? ORDER BY position
+				""", String.class, language)).containsExactlyElementsOf(spec);
 	}
 
 	@Test

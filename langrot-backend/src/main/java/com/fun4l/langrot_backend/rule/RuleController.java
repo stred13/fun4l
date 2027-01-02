@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.web.PageView;
 
 @RestController
@@ -33,8 +34,8 @@ class RuleController {
 	}
 
 	@GetMapping
-	List<RuleViews.Summary> list() {
-		return rules.list();
+	List<RuleViews.Summary> list(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language) {
+		return rules.list(language);
 	}
 
 	@GetMapping("/{id}")

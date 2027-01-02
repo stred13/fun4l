@@ -12,29 +12,64 @@ _REFLEXIVE = {"ich": {"mich", "mir"}, "du": {"dich", "dir"}, "wir": {"uns"}, "ih
 # for prepositions with both cases: 'auf den Bus warten', but 'auf dem Bahnhof warten'.
 _PAIRS = {
     "an": {
-        "Acc": "denken erinnern glauben gewöhnen schreiben wenden",
-        "Dat": "arbeiten leiden liegen teilnehmen zweifeln",
+        "Acc": "anpassen denken erinnern gewöhnen glauben halten schicken schreiben wenden",
+        "Dat": "arbeiten beteiligen erkennen leiden liegen sterben teilnehmen zweifeln",
     },
     "auf": {
-        "Acc": "achten ankommen antworten aufpassen freuen hoffen konzentrieren reagieren verlassen verzichten "
-        "vorbereiten warten",
+        "Acc": "achten ankommen antworten aufpassen auswirken beziehen einigen folgen freuen hinweisen hoffen hören "
+        "konzentrieren reagieren schießen spezialisieren stoßen verlassen vertrauen verzichten vorbereiten "
+        "warten zeigen zielen",
         "Dat": "bestehen",
     },
-    "aus": {"Dat": "bestehen"},
-    "bei": {"Dat": "bedanken bewerben entschuldigen helfen"},
-    "für": {"Acc": "bedanken danken entscheiden entschuldigen interessieren kämpfen sorgen"},
-    "in": {"Acc": "verlieben"},
-    "mit": {"Dat": "anfangen aufhören beginnen beschäftigen rechnen sprechen telefonieren unterhalten vergleichen"},
-    "nach": {"Dat": "fragen riechen schmecken suchen"},
-    "über": {
-        "Acc": "ärgern aufregen beschweren diskutieren freuen informieren lachen nachdenken reden sprechen streiten "
-        "unterhalten wundern",
+    "aus": {
+        "Dat": "bestehen entstehen",
     },
-    "um": {"Acc": "bewerben bitten handeln kümmern"},
-    "unter": {"Dat": "leiden"},
-    "von": {"Dat": "abhängen erzählen handeln träumen überzeugen verabschieden"},
-    "vor": {"Dat": "fürchten warnen"},
-    "zu": {"Dat": "einladen führen gehören gratulieren"},
+    "bei": {
+        "Dat": "bedanken beschweren bewerben entschuldigen helfen",
+    },
+    "für": {
+        "Acc": "ausgeben bedanken beten brauchen danken entscheiden entschuldigen gelten halten interessieren "
+        "kämpfen sorgen stimmen werben",
+    },
+    "gegen": {
+        "Acc": "entscheiden kämpfen protestieren stimmen verstoßen wehren",
+    },
+    "in": {
+        "Acc": "einmischen einziehen geraten verlieben",
+    },
+    "mit": {
+        "Dat": "anfangen aufhören auskennen befassen beginnen beschäftigen diskutieren handeln rechnen reden spielen "
+        "sprechen streiten telefonieren unterhalten verabreden verbinden vergleichen verstehen verwechseln "
+        "zusammenhängen zusammenstoßen",
+    },
+    "nach": {
+        "Dat": "erkundigen fragen greifen riechen schmecken sehnen stinken streben suchen umdrehen",
+    },
+    "über": {
+        "Acc": "ärgern aufregen austauschen beklagen berichten beschweren denken diskutieren erzählen freuen "
+        "herrschen informieren klagen lachen nachdenken reden schimpfen schreiben sprechen staunen streiten "
+        "unterhalten verfügen wundern",
+    },
+    "um": {
+        "Acc": "bemühen bewerben bitten handeln kämpfen kümmern streiten",
+    },
+    "unter": {
+        "Dat": "leiden",
+    },
+    "von": {
+        "Dat": "abhängen abraten ausgehen befreien berichten erfahren erholen erwarten erzählen halten handeln hören "
+        "leben reden sprechen träumen trennen überzeugen unterscheiden verabschieden verstehen wissen",
+    },
+    "vor": {
+        "Dat": "erschrecken fliehen fürchten retten schützen warnen zittern",
+    },
+    "zu": {
+        "Dat": "beitragen einladen entschließen entwickeln erziehen führen gehören gratulieren passen sagen "
+        "überreden zwingen",
+    },
+    "zwischen": {
+        "Dat": "wählen",
+    },
 }
 _CASES_OF = {
     (preposition, verb): case
@@ -46,6 +81,10 @@ _CASES_OF = {
 
 # The model's own answer is not reliable for these: 'mit dir gehen' is no fixed pair.
 _TOO_GENERAL = {"sein", "haben", "gehen", "kommen", "fahren", "machen", "stehen", "liegen", "bleiben"}
+
+
+# In 'Sie hält den Brief von ihrem Vater', the preposition belongs to the letter.
+_WITH_ANY_OBJECT = {"erfahren", "erwarten", "halten", "hören", "leben", "sagen", "spielen", "verstehen", "wissen", "zeigen"}
 
 
 @rule("separable-verb")
@@ -113,6 +152,10 @@ def _verb_and_preposition(word):
     else:
         return None
     verb = word.head
+    # In 'Glaubst du an Gott?' and 'einen Brief an die Tante schicken', the model connects 'an' with the word before it.
+    is_indirect = verb.pos_ in {"NOUN", "PRON"} and verb.i < word.i and verb.head.tag_.startswith("V")
+    if is_indirect and not (verb.pos_ == "NOUN" and verb.head.lemma_ in _WITH_ANY_OBJECT):
+        verb = verb.head
     if not verb.tag_.startswith("V"):
         return None
     group = group_of(verb)
@@ -120,6 +163,8 @@ def _verb_and_preposition(word):
         verb = group.main
     expected = _CASES_OF.get((preposition, verb.lemma_))
     if expected is None:
+        if is_indirect:
+            return None
         return verb if word.dep_ == "op" and verb.lemma_ not in _TOO_GENERAL else None
     noun = next((t for t in word.children if t.dep_ == "nk"), None)
     article = next((t for t in noun.children if t.morph.get("Case")), noun) if noun is not None else None

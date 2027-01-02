@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { RuleTag, Sentence, Span, Word } from './api'
+import { useLanguage } from './language'
 
 /** The words of a rule in the order of the sentence, each one once. */
 export function spansOf(rule: Pick<RuleTag, 'matches'>): Span[] {
@@ -32,6 +33,7 @@ type Props = {
 
 /** Shows a sentence with some words highlighted. */
 export function SentenceText({ text, highlights, words = [], selectedWords = [], onSelectWord, tabStops = true }: Props) {
+  const language = useLanguage()
   const wordAt = new Map(words.map((word) => [word.start, word]))
   const highlighted = new Set(highlights.map((span) => span.start))
   const pieces = [...words, ...highlights.filter((span) => !wordAt.has(span.start))].sort((a, b) => a.start - b.start)
@@ -60,5 +62,5 @@ export function SentenceText({ text, highlights, words = [], selectedWords = [],
     position = end
   }
   parts.push(text.slice(position))
-  return <span lang="en">{parts}</span>
+  return <span lang={language}>{parts}</span>
 }

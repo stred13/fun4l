@@ -1,0 +1,928 @@
+# From Wiktionary (https://en.wiktionary.org), CC BY-SA 4.0, shortened. Read with wiktextract (https://kaikki.org).
+# Made by tools/build_german_phrases.py. One meaning per line: phrase | definition | example
+abbeißen | To bite off | Sie biss ein kleines Stück vom Apfel ab.
+abbeißen | To pursue, to strive after, to strive to | Davon solltest Du dir ruhig etwas abbeißen!
+abbekommen | To get a share of something (pleasant or unpleasant) | Er wollte auch von den Geschenken etwas abbekommen, aber es waren nicht genug da.
+abbestellen | To cancel a subscription | Ich werde die Zeitung abbestellen.
+abbiegen | To turn, to turn off | Biegen Sie jetzt links ab.
+abbiegen | To bend, to turn (of a road, street, path, etc.) | Die Straße biegt vor uns nach links ab.
+abbinden | To lace | Binde den Finger lieber ab.
+abbinden | To set | Der Beton hat noch nicht abgebunden.
+abbinden | To thicken | Diese Soße ist zu flüssig, du solltest sie mit Sahne abbinden.
+abblättern | To chip off, to peel off, to flake off | Die Farbe blätterte ab.
+abbrechen | To break off (remove by breaking) | Der Sturm brach die Spitzen und Äste vieler Bäume ab.
+abbrechen | To be broken off | Der Tassengriff bricht ab.
+abbrechen | To terminate, to end, to stop (especially suddenly or unexpectedly) | Der Athlet musste das Training wegen einer Verletzung abbrechen.
+abdecken | To cover | Ich muss noch die Leiche abdecken.
+abdecken | To cover costs | Das deckt kaum die Kosten ab.
+abdecken | To uncover, untile | Der Sturm deckte die Dächer ab.
+abdrehen | To veer | Das Schiff drehte nach Westen ab.
+abdrehen | To peel off | Der Tower befahl dem Flugzeug abzudrehen.
+abdrehen | To twist off | Sie drehte den Stengel vom Apfel ab.
+abdrehen | To cut off the supply of something (originally referring only to water and gas supply which is shut off by closing a valve, later extended to power supply and figuratively flow of funds) | Wenn man die Rechnung nicht zahlt, wird das Gas abgedreht.
+abdriften | To lapse, to fall into, to get caught up in a state or environment framed as negative | In den letzten Jahren driftete die Mannschaft in die Bedeutungslosigkeit ab.
+abfahren | To depart, to leave | Ihr Zug fährt um fünf Uhr ab.
+abfahren | To carry off, to remove | Der Müll wird zweimal pro Woche abgefahren.
+abfahren | To go for; to be crazy about, for; to be a fan of or infatuated with [with auf ‘someone/something’] | Sie fährt voll auf Kultfilme ab.
+abfahren | To drive along (a stretch of road in search of something); to patrol | Lass uns die Strecke noch mal abfahren, vielleicht finden wir ihn doch.
+abfangen | To intercept, to stop (to prevent a strike or projectile from reaching its target) | Die Rakete konnte abgefangen werden.
+abfassen | To catch someone in the act | Der Jugendliche wurde beim Autodiebstahl abgefasst.
+abflauen | To calm down, abate | Der Sturm ist abgeflaut.
+abgeben | To give up, relinquish, let go, concede, hand over, etc. (power, money, valuable objects, etc.) | Der Diktator gibt die Macht nicht freiwillig ab, obwohl er die Unterstützung des Volkes verloren hat.
+abgeben | To give away, give out (samples, promotional goods, bags, etc., also items for charity) | Die Bank gibt mit jedem neuen Konto einen kostenlosen Kalender ab.
+abgeben | To hand in, to turn in, to drop off, to deliver, to return | Ich muss nach dem Auszug aus der Wohnung den Schlüssel abgeben.
+abgeben | To turn in | Ich habe meine Hausaufgaben bei der Lehrerin abgegeben.
+abgehen | To come off, to come loose, to wear off | Der Knopf ist abgegangen.
+abgehen | To leave (esp. an educational institution; not necessarily by graduating) | Ich muss von der Schule abgehen.
+abgehen | To exit the stage | Das Stück ist zu Ende, die Darsteller gehen von der Bühne ab.
+abgehen | To go down, to happen | Was geht denn zwischen euch beiden ab?
+abgewöhnen | To give up, to break (a habit) | Sie gewöhnen sich das Trinken ab.
+abgewöhnen | To make sombody give up (a habit) | Wir werden ihm das Rauchen abgewöhnen.
+abhandeln | To strike a deal to buy | Ich habe ihm seine Briefmarken abgehandelt.
+abhandenkommen | To go missing, to lose | Mir ist mein Computer abhandengekommen.
+abhauen | To leave abruptly, to do a runner | Ich hau jetzt ab.
+abhelfen | To remedy, to respond to | Hilft die Behörde Ihrem Einspruch nicht ab, wird die Sache über die Staatsanwaltschaft dem Amtsgericht vorgelegt.
+abholen | To collect, to pick up (e.g. a person or package waiting at a location, with oneself having arrived form elsewhere) | Mama holt mich immer von der Schule ab.
+abholen | To engage with, to relate to (one's constituents; especially in not ignoring their everyday problems) | Die Leute fühlen sich von seiner Politik nicht abgeholt.
+abhängen | To depend (as a necessary condition) | Es hängt vom Wetter ab.
+abhängen | To take down | Ich habe die Bilder abgehängt.
+abhängen | To outpace, to shake off, to leave behind | Der schnelle Läufer hat die Konkurrenten abgehängt.
+abhören | To inspect, explore something by listening | Ich habe die ganze Wand abgehört, aber ich konnte das Gespräch im Nebenzimmer nicht verstehen.
+abhören | To auscultate | Der Arzt hat mir die Lunge abgehört.
+abhören | To tap, wiretap, to record or listen to in secret | Das Gespräch wurde abgehört.
+abhören | To listen to a recording (in an organised way, so as to determine the content, transcribe it, etc.) | Wir haben über fünf Stunden Material, das wir noch abhören müssen.
+abjagen | To take, to snatch away, to steal | Es gelang ihm seinem Teamkollegen die Führung abzujagen.
+abkaufen | To buy into, buy (to believe something) | Tut mir leid, aber das kaufe ich dir nicht ab.
+abklappern | To go down the list, to canvass, to trawl (to visit locations of interest from a list, systematically and often only briefly) | Wir mussten viele Geschäfte abklappern, um das richtige Modell zu finden.
+abklatschen | To obtain an encore from someone by clapping | Die Zuschauer haben dem Magier noch einen Zaubertrick abgeklatscht.
+abkommen | To start (a competition, event, etc) (in a particular way) | Der Läufer kam gut vom Start ab.
+abkönnen | To be able to (with)stand or endure something or someone | Hör mit dem Fingerschnippen auf! Das kann ich nicht ab.
+abkühlen | To cool off, to cool down | Ich habe im Urlaub im Ozean abgekühlt.
+abladen | To put away or down the freight | Die Ware ist vom Lastwagen abgeladen worden.
+abladen | To empty by put away the freight from the inner of | Der Lastwagen ist abgeladen worden.
+abladen | To pass on, to ascribe the responsibility for (to do a labelling speech act compared to literal unloading) | Schuld abladen verboten!
+abladen | By pass on and thus make affected by (in a manner which is compared to literal unloading) | Als er nach Hause kam, hat er seinen Groll abgeladen.
+ablassen | To drain; to let off, to let out | Ich lasse schon mal das Wasser aus dem Pool ab.
+ablassen | To let go, to desist, to refrain from doing something | Im letzten Moment ließ er von mir ab.
+ablegen | Take (an exam, an oath); to make (a confession) | Ich lege am Montag eine Prüfung ab.
+ablehnen | To decline, refuse, reject, turn down | Das Angebot wurde abgelehnt.
+ablöschen | To deglaze | Die Zwiebeln goldbraun anrösten und dann mit Weißwein ablöschen.
+abmachen | To agree on, to settle on, to make (an appointment) | Abgemacht!
+abnagen | To gnaw | Ein Eichhörnchen kann bis zu fünfzig Fichtenzapfen pro Tag abnagen.
+abnagen | To gnaw something off something | Sie nagten das Fleisch von den Knochen ab.
+abnehmen | To take away, to take over, to take off (to remove something from someone's hands or possession) | Wenn das Paket zu schwer ist, kann ich es dir abnehmen.
+abnehmen | To hear and accept | Der Priester nahm ihr die Beichte ab.
+abnehmen | To believe | Das nehme ich ihr nicht ab!.
+abnehmen | To check, to inspect (to be presented with something and examine it) | Ich bin schon ausgezogen, aber der Vermieter hat die Wohnung noch nicht abgenommen.
+abperlen | To drip off, trickle down | Das Wasser perlt am Zelt ab.
+abperlen | To bounce off, roll off | Jegliche Art von Kritik ist an ihr abgeperlt.
+abputzen | To clean something off | Sie putzte sich die Schuhe vor dem Eintreten ab.
+abraten | To discourage, dissuade | Davon würde ich (dir) abraten.
+abrechnen | To settle up; to establish (and balance) all earnings and costs | Wenn alle Kosten feststehen, können wir abrechnen.
+abrechnen | To sum up; cash up; to make a final account or bill of something; to include something in such a bill | Der Vermieter muss jährlich die Nebenkosten abrechnen.
+abrechnen | To subtract | Davon musst du noch unsere Ausgaben abrechnen.
+abrechnen | To settle a score with someone or something; to make one's final reckoning; to get even; to have closure or revenge | In seiner Siegesrede rechnete der Kandidat mit seinen Kritikern ab.
+abrollen | To roll off (of a vehicle) | Das Auto drohte auf der steilen Straße abzurollen.
+abrollen | To roll (to round the sole of a foot during walking) | Es ist wichtig, den Fuß gleichmäßig abzurollen.
+abrollen | To roll off, to roll out of | Judoka wissen, wie sie sich bei einem Sturz abrollen müssen, um Verletzungen zu vermeiden.
+abrollen | To unwind, to unroll | Sie rollten das Kabel von der Spule ab.
+abrunden | To round off; to top off (complete or finish something, give it a satisfying form) | Nach den Grenzkorrekturen hielt der König sein Reich für abgerundet.
+absagen | To cancel, to call off (an activity or event) | Wegen der hohen Kosten hat das Unternehmen seine Teilnahme an dem Projekt abgesagt.
+abschleppen | To pick up (a person in a pub etc.) | Ich habe fremde Schuhe im Schuhregal gesehen und wusste: Meine Tochter hat schon wieder irgendein Mädchen abgeschleppt.
+abschließen | To end, to finish or complete (one's studies, a task) | Vor einem Jahr habe ich meine Ausbildung abgeschlossen.
+abschließen | To lock; to seal off | Ich schließe die Tür ab.
+abschließen | To conclude (a contract, a deal), to finalise/finalize (a contract, an agreement) | Ich schließe den Vertrag mit der neuen Firma ab.
+abschneiden | To score, to perform, to do (well, poorly, badly, etc.) | Patrick hat bei der Prüfung sehr gut abgeschnitten.
+abschotten | To partition (off) using bulkheads | Wir müssen die beschädigten Sektionen abschotten, damit das Schiff nicht sinkt.
+abschreiben | To transcribe, copy (reproduce writing) | Der Mönch schrieb das im Verfall begriffene Werk Zeichen für Zeichen ab.
+abschreiben | To plagiarize, copy | Die Schülerin schrieb die halbe Klausur von ihrer Nachbarin ab.
+abschreiben | To write off | Er kann die gesamten Unkosten von der Steuer abschreiben.
+abschreiben | To consider something a write-off, as in colloquial use; to call defeat | Den kannst du abschreiben.
+abschweifen | To digress | Schweifen wir nicht vom Thema ab.
+abschätzen | To estimate, to judge (especially a value/amount/distance or the outcome of something) | Die Folgen für den Arbeitsmarkt lassen sich schwer abschätzen.
+absetzen | To send off | Er hat den Notruf schon abgesetzt.
+abspielen | To play (a tape, a movie, an audio or video file etc.); to replay | Dieses Gerät kann auch Videodateien abspielen.
+abspielen | To pass, to play off | Er war gezwungen, den Ball abzuspielen.
+abspielen | To happen, to go like (of a story, occurrence, event) | Heute spielt sich hier nichts mehr ab.
+abspringen | To abandon, leave in the lurch | Wir hatten einen guten Bewerber, aber der ist uns abgesprungen.
+absteigen | To dismount; to get off something that one stands or sits on; chiefly used when the object is implied; with the preposition von, the simplex steigen is preferred | Steig vom Rad! Los, komm schon, steig ab!
+absteigen | To arrive (at a hotel etc.) in order to stay for one or more nights | Wir sind in einem kleinen Gasthof abgestiegen und reisen morgen weiter.
+absteigen | To sink; to descend; to become lower | Es besteht eine absteigende Tendenz.
+absteigen | To be relegated; to sink to a lower league | Wenn wir das letzte Spiel verlieren, steigen wir definitiv ab.
+abstellen | To place, to leave | Bitte stellen Sie das Paket hier ab.
+abstellen | To put away | Wenn wir den Besen nicht mehr brauchen, stellen wir ihn einfach in der Abstellkammer ab.
+abstellen | To park, to leave | Hier dürfen keine LKW abgestellt werden.
+abstellen | To put away from; to place to oneside | Er hat das Bett von der Wand abgestellt.
+abstempeln | To mark, to label, to brand (hastily), to write off | Gleich am ersten Schultag wurde Klaus als Klassenclown abgestempelt.
+abstimmen | To vote | Wir stimmen heute über einen neuen Namen für den Verein ab.
+abstimmen | To run something by someone, to get approval for | Wer eher gehen muss, sollte das mit dem Chef abstimmen.
+abstimmen | To coordinate (matters), to get on the same page | Wir müssen uns da abstimmen.
+abstoßen | To repel | Das Mittel stößt Mücken ab.
+abstoßen | To reject | Das Spenderherz wurde abgestoßen.
+abstoßen | To shed | Im Herbst stoßen die Bäume ihre Blätter ab.
+abstoßen | To push off, to push away | Mit dem Ruder stieß er das Boot vom Ufer ab.
+absägen | To saw off | Der Ast hat uns die Sicht versperrt, deshalb haben wir ihn abgesägt.
+absägen | To oust, to freeze out (to remove a someone from a position, especially by withdrawing political support as part of a power struggle) | Nachdem sie die versprochenen Reformen nicht durchsetzen konnte, wurde sie beim Parteitag abgesägt.
+abtragen | To carry off, to remove, denude | Die Arbeiter trugen den Schutt ab.
+abtragen | To take down, tear down | Die alte Fabrik wird nächstes Jahr abgetragen.
+abtragen | To clear up, clear away | Wir haben das Mahl jetzt beendet. Das Hausmädchen kann nun abtragen.
+abtragen | To degrade, wear down | Ich kaufe erst eine neue Hose, wenn ich diese hier abgetragen habe.
+abtransportieren | To transport away | Die Demonstranten werden abtransportiert.
+abtreten | To kick away | Den Eiszapfen habe ich abgetreten.
+abtreten | To wipe off (the soles of one’s shoes) | Bitte Schuhe abtreten!
+abtreten | To wear out (one’s shoes) | Die Schuhe sind schon ganz schön abgetreten.
+abtreten | To step away, walk off | Er trat von der Bühne ab.
+abtrinken | To drink or take a sip from an overfull glass or container | Nachdem ich etwas von meinem Glas abgetrunken hatte, konnte ich es tragen ohne etwas zu verschütten.
+abtrocknen | To make dry, e.g. by wiping with a towel | Kannst du bitte das Geschirr abtrocknen?
+abtrocknen | To dry off (to become dry) | Die Wäsche ist dank des Windes zügig abgetrocknet.
+abwarten | To await; to wait for | Unser Zug muss noch die Ankunft eines anderen Zuges abwarten.
+abwerben | To entice, to poach | Unsere Konkurrenz hat uns letztes Jahr drei unserer besten Mitarbeiten abgeworben.
+abwimmeln | To fob off, to get rid of a request, a caller, visitor etc., often by means of pretext | Die Nachbarn wollten mich schon wieder zu ihrer Teerunde einladen, aber ich habe sie möglichst freundlich abgewimmelt.
+abzeichnen | To draw a copy of something, to depict something as closely as possible as a drawing | Ich habe versucht, die Karte aus dem Atlas abzuzeichnen.
+abziehen | To subtract, to deduct | Das wird von deinem Lohn abgezogen.
+anbahnen | To be in the offing, to be imminent, to brew (to be likely to happen in the not-too-far future, based on present indicators) | Im Tarifstreit bahnt sich eine Einigung an.
+anbelangen | To concern, to touch a matter | Was das anbelangt, ...
+anbieten | To offer, to provide | Sie bietet immer ihren Gästen Kekse an.
+anbieten | To offer for sale or rent | Das Hotel bietet Zimmer für 200 Euro an.
+anbieten | To lend oneself to, to be suitable for | Die Musik bietet sich zum Tanzen an.
+anbieten | To make sense | Es bietet sich geradezu an, dass wir in Zukunft mehr mit- als gegeneinander arbeiten.
+anbrennen | To get burnt | Pass auf! Der Fisch brennt an.
+anbrennen | To be burnt slightly; to have been affected by fire | Das Papier ist an der Seite leicht angebrannt.
+anbrennen | To singe; to burn slightly; to cause to be affected by fire | Er hatte die schwachsinnige Idee, den Schrank von der Seite anzubrennen, um ihn „rustikaler“ zu machen.
+andauern | To continue, to go on, to last (without interruption up to the point of reference) | Die Proteste dauern seit Wochen an.
+andichten | To ascribe or to attribute [with dative ‘to someone’ and accusative ‘a quality’] (usually a negative quality and unfairly) | Du wagst es, mir die Faulheit anzudichten?
+anecken | To behave in a way that causes offense or disagreement, to rub people the wrong way | Er ist mit seinen Aussagen auch bei Parteikollegen angeeckt.
+anerkennen | To acknowledge, to recognize, to accept (as legally, morally or scientifically valid or sufficient) | Obwohl Sie von der Sache nicht so viel verstehen, müssen wir Ihre Leistung anerkennen.
+anfahren | To start moving (of a vehicle; only of the very initial movement) | Der Zug fuhr langsam an.
+anfahren | To approach, to come driving | Der Zug kommt angefahren.
+anfahren | To drive towards, to go to (a destination, typically as part of a schedule or range of operation) | Es gibt mehrere ICEs, die München anfahren.
+anfahren | To rebuke, to snap at someone | Ich wurde vom Chef angefahren, dass ich zu langsam wäre.
+anfallen | To set upon, to attack suddenly (especially of animals or persons compared to animals) | Einmal hat mich im Wald ein Wildschwein angefallen.
+anfallen | To assail, overwhelm | Wo sie auch hingeht, wird sie von Paparazzi angefallen.
+anfallen | To befall, grip, overwhelm suddenly (of moods, feelings) | Wie ich da so saß, fiel mich eine tiefe Verzweiflung an.
+anfallen | To arise, be incurred, to accumulate | Bei der Produktion fällt sehr viel Ausschuss an.
+anfangen | To begin; to commence | Das Konzert fängt gleich an.
+anfangen | To start | Wann hast du angefangen zu rauchen?
+anfangen | To begin, to start | Morgen fangen wir mit dem Projekt an.
+anfangen | To start; to keep talking about | Er fängt ständig von seinen Hunden an.
+anfassen | To touch | Nicht anfassen!
+anfechten | To contest | Hunderte Händler des unter Gläubigerschutz arbeitenden US-Autobauers Chrysler wollen ihre Vertragsauflösung anfechten.
+anfreunden | To make friends, to befriend | Möchtest du dich mit mir anfreunden?
+anfreunden | To get used | Ich brauche noch Zeit, um mich mit der Idee anzufreunden, nach Europa zu ziehen.
+anfühlen | To feel | Das fühlt sich weich an.
+anführen | To lead; to command | Der Kapitan führt die Mannschaft an.
+anführen | To cite, to state, to point out | Sie konnten keine Belege anführen.
+angeben | To state, supply, give, report (data, e.g. one’s details in a form, an answer in a survey, a source for a quote) | Bitte geben Sie Ihren vollständigen Namen an.
+angeben | To brag, boast, show off | Bei seinen Kollegen gab er mit seinem neuen Auto an.
+angehen | To concern, regard | Was Ihre erste Frage angeht, so ist das Gegenstand laufender Forschung.
+angehen | To tackle (a problem); to start (a project); to enter into; to get to work | Die Mannschaft muss die Saison mit dezimiertem Kader angehen.
+angehen | To turn on, start, be started | Wenn der Fernseher von selber angeht, schalt ihn einfach wieder aus.
+angehen | To have a go at someone, to attack someone (verbally or physically) | Warum gehst du mich denn so an?
+angewöhnen | To take to, to form a habit, to get used to a habit | Ich habe mir angewöhnt früh aufzustehen.
+angucken | To inspect, diagnose | Gib mir den kaputten Laptop mal mit, dann guck ich mir das übers Wochenende an.
+anhaben | To wear; to have on (a piece of clothing) see usage notes | Er hat keine Sandalen an.
+anhaben | To have turned on; to have on (an electronic device) | Ich hatte das Radio an.
+anhaben | To harm, to hurt | Der Hund kann dir nichts anhaben.
+anhalten | To stop (cease moving) | Wir müssen an der roten Ampel anhalten.
+anhalten | To continue, to last | Das schlechte Wetter hält an.
+anhalten | To stop, to hold, to keep from moving | Ich halte den Wagen an.
+anhängen | To weigh on; to burden | Der Verlust ihres kleinen Bruders hing ihr über viele Jahre hinweg an.
+anhängen | To hang on; to be devoted to; to feel a sense of belonging to (a belief, idea, person, group) | Trotz des Kriegsausbruchs hängt sie dem Ideal an, dass man Frieden ohne Waffen schaffen muss.
+anhängen | To hitch up; to couple | Der Wohnwagen wurde angehängt und dann fuhren wir los.
+anhängen | To attach; to add | Ausführlichere Informationen finden Sie im angehängten Dokument.
+anhören | To listen to the end, to hear out | Mein Plan mag verrückt sein, aber hört mich an.
+anhören | To listen to something | Ich höre mir deine Idee an.
+anhören | To notice, to be able to tell (a quality based on someone's speech); to be apparent (with subject and object switched) | Man hört dir an, dass du müde bist.
+anhören | To sound | Dein Angebot hört sich gar nicht mal so schlecht an.
+anklagen | To indict (to make a formal accusation or indictment against (a party) by the findings of a jury) | Er wird verhaftet und wegen Mordes angeklagt.
+anklingeln | To make a missed call, to drop call (US), to beep (Africa), (to get the other person to call back) | Rufst du mich zurück, sobald ich dich heute Nachmittag anklingele?
+ankommen | To arrive | Wir sind am Flughafen angekommen und der Flug hat Verspätung.
+ankommen | To depend | Es kommt darauf an.
+ankommen | To be a match for, to stand a chance against | Gegen dieses riesige Monster kommen wir nicht an.
+ankommen | To be received, to do | Ich bin gespannt, wie die Serie im deutschen Fernsehen ankommen wird.
+ankönnen | To be able to take (on); to be at least even to; to be able to beat | Gegen so’n kleinen Dicken werd ich ja noch ankönnen.
+ankündigen | To announce | Es wurde angekündigt, dass der Zug ein paar Minuten Verspätung habe.
+anlegen | To create | Heute wurden einige Wiktionary-Einträge angelegt.
+anlegen | To put on (clothing, jewelry, etc.), to strap on | Die Beamten legten ihm Handschellen an und brachten ihn weg.
+anlegen | To start a fight | Da klettert man einmal im Zoo über den Zaun, und schon legt man sich mit irgendwelchen Schweinen an. Unglaublich.
+anlegen | To lay in, set aside (a supply, a reserve, a stock) | Die Leute legen Vorräte an Lebensmitteln und Frischwasser an, um sich auf den Sturm vorzubereiten.
+anlesen | To read the first few pages of something | Ich habe das neue Drehbuch bisher nur angelesen, jedoch erscheint es mir schon jetzt vielversprechend.
+anliegen | To lie close (to some implied surface), to touch, to fit (tightly) | Die Hose liegt eng an.
+anlügen | To lie to, to tell someone a lie, to tell someone lies | Er lügt mich immer an.
+anmachen | To switch on, to turn on (a lamp, a stove, an electronic device, etc.) | Könnt ihr bitte eure Kamera anmachen?
+anmalen | To draw (onto a surface) | Die Kinder haben in der Pause wieder Gesichter an die Wandtafel angemalt.
+anmalen | To paint (to coat an object with liquid paint) | Ich male gerade mein Zimmer weiß an.
+anmalen | To paint (something of artistic value) | Das Kind ist beschäftigt; es malt gerade Bilderbücher an.
+anmalen | To make up, to apply makeup | Schau mal das Mädel dort. Die hat sich aber angemalt!
+anmelden | To log in | Melden Sie sich an und öffnen Sie den Posteingang, um Ihre E-Mails zu prüfen.
+anmelden | To register | Er hat seinen Wohnsitz bei der Gemeinde angemeldet.
+anmuten | To appear, to seem (something) | Er mutet mir einsam an.
+annehmen | To assume, to suppose (as given) | Mein Fehler. Ich nahm an, sie sei ledig.
+annehmen | To take on, to assume (a role, form, etc.) | Dieser Streit nimmt den Charakter eines Grenzkrieges an.
+annehmen | To take care of, to take on | Kommissar Schneider nimmt sich des Falles an.
+annehmen | To reach, to attain (some degree) | Die Zahl der Diebstähle hat extreme Ausmaße angenommen.
+anpassen | To adapt, to adjust | Der Preis wird entsprechend der Wechselkurse angepasst.
+anpassen | To adapt to, to adjust to | Keine Sorge, du wirst dich schnell an deine neuen Gegebenheiten anpassen.
+anrichten | To wreak, to cause, to do (harm) | Ich fürchte, wir haben hier mehr Schaden als Gutes angerichtet.
+anrufen | To call, to ring (by telephone or similar technology) | Ich habe ihn gerade angerufen.
+anschließen | To connect, to attach | Die Kamera kann direkt an einen Monitor angeschlossen werden.
+anschließen | To join | Ich schließe mich dem Protest an.
+anschreiben | To write to (to address someone in writing, especially via mail) | Sie musste ihn mehrmals anschreiben, weil sie keine Antwort erhielt.
+anschreiben | To charge (something to someone's account) | Er läßt schon wieder beim Laden anschreiben.
+anschreiben | To begin to write (to produce a mark when used as a writing instrument) | Ein hochwertiger Füller sollte sofort anschreiben.
+ansehen | To look at, to have a look at (taking in information in doing so) | Sieh dir diese riesige Tomate an.
+ansehen | To look at (especially a person; implying eye contact or direction of gaze without analyzing) | Sie sah ihn erstaunt an.
+ansehen | To regard, to consider, to look on (something in a certain way or having a certain quality) | Ich sehe ihren Schutz als unsere Verantwortung an.
+ansehen | To watch (a movie, a television program, sports, etc) | Siehst du gerne Fußball im Fernsehen an?
+ansetzen | To set, to place, ready (an implement or tool in the required position for its usage, implying an intent to start using it, e.g. a chisel on stone, a pen on paper, a bottle on the lips) | Bevor du die Bohrmaschine ansetzt, solltest du sichergehen, dass dort in der Wand keine Stromleitung verläuft.
+ansetzen | To schedule, to set (a meeting, a procedure, an election) | In diesem Fall wird ein Ersatztermin angesetzt.
+ansetzen | To set someone on something or someone, to set someone to some task (e.g. tracking dogs on a person, detectives or lawyers on a case, workers on a problem) | Die Firma hat ihre Anwälte darauf angesetzt, das zu verhindern.
+ansetzen | To begin, to attempt (an act, especially movement, either being interrupted or not yet having had the chance to fully perform it) | Er setzte zu einer Antwort an, wurde aber unterbrochen.
+ansiedeln | To cause to live or be based in a place (e.g. people, businesses, wild animals); to settle; to locate; to establish; to introduce | Es wurde beschlossen, den Wald zu roden und die Neuankömmlinge dort anzusiedeln.
+ansiedeln | To set up a home or base in a place; to settle down; to locate | In dem neu ausgewiesenen Gewerbegebiet siedeln sich immer mehr Firmen an.
+anspitzen | To sharpen (something with a point, especially a pencil) | Wenn der Stift stumpf wird, musst du ihn anspitzen.
+ansprechen | To appeal to | Das Gemälde sprach beim König an.
+ansprechen | To respond (of a patient, etc.) | Die Bremse spricht schon bei leisester Berührung an.
+anspringen | To jump at, pounce | Ich wurde von einem Hund angesprungen.
+anspringen | To start up, to turn on (e.g. of engines) | Der Wagen springt nicht an.
+anspringen | To join in, to jump at the chance, to take the bait [with auf (+ accusative) ‘to/of something said or offered’] | Ich habe es einmal kurz erwähnt, und sofort sind alle darauf angesprungen.
+anstarren | To stare at | Heute im Zug hat mich eine Frau angestarrt.
+anstehen | To stand in a queue | Entschuldigung. Stehen Sie an?
+anstehen | To be pending, to be upcoming, to be on the agenda, to be due | Demnächst stehen wieder Wahlen an.
+anstoßen | To clink glasses, to propose a toast | Darauf stoßen wir an!
+anstreichen | To paint, to coat with paint | Ich will das Haus weiß anstreichen.
+anstreichen | To mark | Alle Fehler wurden rot angestrichen.
+anstrengen | To make an effort, to work hard at something, to labour | Sie haben sich sehr angestrengt und es rechtzeitig geschafft.
+anstrengen | To exert, to strain, to exhaust | Lautes Singen strengt die Stimme an.
+antanzen | To approach or arrive dancing | Als er uns auf der Tanzfläche gesehen hat, kam er sofort angetanzt.
+antanzen | To go and arrive (somewhere), typically against one’s wishes | Wir mussten da alle um sechs Uhr morgens antanzen.
+antanzen | To approach (someone) dancing, usually in a flirting (or otherwise harrassing) manner | Er hat sie angetanzt, aber sie hat ihn weggeschickt.
+antreten | To kick against (a device or machine) to start it; to kick start (a motorcycle) | Er hat das Licht mit dem Fuß angetreten.
+anwerben | To recruit | Er kündigte zwei Wochen nachdem er angeworben wurde.
+anwinkeln | To bend slightly | Winkel deine Beine an!
+anziehen | To get dressed | Ich ziehe mich an.
+anziehen | To dress (in a specific manner) | Sie zieht sich sehr elegant an.
+anziehen | To put on; to dress oneself in | Ich ziehe (mir) meinen Pulli an.
+anziehen | To dress (someone) | Ich ziehe ihn an.
+aufbauen | To build, to construct, to erect | Alle Organismen sind aus Zellen aufgebaut.
+aufbauen | To rebuild, to reconstruct | Die Familie entschloss sich, das Haus nach dem Brand neu aufzubauen.
+aufbekommen | To be given (a task, an assignment) | Ich habe für morgen nichts aufbekommen.
+aufbessern | To improve somewhat, to raise from a low to an intermediate level | Der skandalumwitterte Minister versuchte alles, um seinen angeschlagenen Ruf aufzubessern.
+aufbessern | To supplement | Die vierfache Mutter bessert das Familieneinkommen mit einem Teilzeitjob auf.
+aufbinden | To tie up; to tie on | Ich binde mir die Haare auf.
+aufblasen | To puff up, to put on airs, to be pompous, to show off | Blas dich doch nicht so auf!
+aufbrechen | To break open, through | Die Polizei musste die Tür aufbrechen, um in die Wohnung zu gelangen.
+aufbrechen | To be broken through | Achtung! Das Eis bricht auf.
+aufbrechen | To break camp, to leave, to depart, to head off | Im September brach die Expedition in die Antarktis auf.
+auffahren | To drive onto, to enter (a highway or similar separated roadway through a dedicated ramp) | Aufgrund einer Baustelle ist es hier aktuell nicht möglich, auf die Autobahn auffahren.
+auffahren | To rear-end | Der Fahrer konnte nicht mehr bremsen und fuhr auf den vorderen Wagen auf.
+auffahren | To closely approach from behind (in vehicles), to tailgate | Er war dem vorausfahrenden Fahrzeug bis auf wenige Zentimeter aufgefahren.
+auffallen | To stand out, to be noticeable | Keine Sorge, der Pickel fällt nicht auf.
+auffallen | To catch (someone's) eye, to be noticeable [with dative ‘to someone’] (idiomatically translated by English notice with the dative object as the subject) | Mir ist aufgefallen, dass du nichts gegessen hast.
+auffassen | To understand (something as, or in a certain way), to interpret, consider | Wie muss ich das auffassen?
+auffressen | To eat up, to consume (until nothing is left) | Heuschrecken plagten diese Gebiete, indem sie alle Früchte auffraßen.
+aufführen | To list (to give as a concrete instance or example) | IMDB hat diesen Film als den schlechtesten Film aller Zeiten aufgeführt.
+aufführen | To conduct oneself; to behave, to act (in a certain way, now especially in a negative way) | Ich kann den Typen nicht ernstnehmen, der führt sich doch auf wie ein Kleinkind.
+aufgeben | To give up on (one's efforts) | Er gab es auf, die schwierige Aufgabe zu lösen.
+aufgeben | To give up | Sich selbst aufgeben.
+aufgeben | To abandon, to forsake, to relinquish | Die Stadt wurde auf Grund des starken Wassermangels aufgegeben.
+aufgeben | To lose hope, to resign, to quit | Die Suche nach der vermissten Person wurde von der Polizei aufgegeben.
+aufgehen | To open, come undone | Die Schnürsenkel gehen immer auf.
+aufgehen | To rise, expand (of dough etc.) | Der Teig muss erst aufgehen.
+aufgehen | To rise, come up (of a celestial body) | Der Mond geht auf.
+aufhaben | To be open | Bis wann haben heute die Läden auf?
+aufhaben | To have (something) open, opened | Du hast den Hosenstall auf.
+aufhaben | To wear (a piece of headwear) | Er hatte eine Mütze auf.
+aufhaben | To have, have to do (especially homework) | Haben wir in Mathe was auf?
+aufhalsen | To saddle, to burden | Ich habe ihr viel Arbeit aufgehalst.
+aufheben | To pick up (something lying on the ground) | Er hob seinen Hut wieder auf, der ihm vom Kopf geweht wurde.
+aufheben | To keep something for the future (emphasis on not throwing away) | Ein Brötchen hab ich schon gegessen und das andere heb ich mir für später auf.
+aufheben | To abolish (rule, law, etc.) | Die Prohibition wurde aufgehoben.
+aufhören | To stop; to quit; to cease | Der Regen hört bestimmt gleich auf.
+aufhören | To stop talking about something | Kannst du nicht mal davon aufhören? Das ist Jahre her.
+aufklaren | To clear up, to turn clear (sky) | Es klart auf. Or: Der Himmel klart auf.
+aufkommen | To arise, to appear (in a somewhat spontaneous manner without a specified origin; of wind, but also of moods, feelings, ideas within a group or person) | Ein Sturm kommt auf.
+aufkommen | To come up (in conversation) | Wenn die Frage aufkommt, ...
+aufkommen | To come into use, to become widely spread or known (of practices, technologies, trends, words, etc.) | Der Brauch ist erst im 18. Jahrhundert aufgekommen.
+aufkommen | To hit the ground (after a jump or fall) | Ich bin gestolpert und mit dem Knie aufgekommen, deshalb habe ich da einen blauen Fleck.
+aufkreuzen | To turn up, to show up | Die ersten Leute müssten jederzeit aufkreuzen.
+auflachen | To suddenly laugh | In der Sendung muss er mehrfach auflachen.
+auflehnen | To rebel | Die Sklaven lehnten sich gegen ihren Besitzer auf.
+aufleuchten | To light up (suddenly or for a short amount of time); become bright; to flash | Ich liebe es, wenn deine Augen vor Freude aufleuchten.
+aufmachen | To open (a container, a door or window) | Mach mir auf!
+aufmachen | To open for business | Ich liebe den neuen Laden, der kürzlich aufgemacht hat.
+aufnehmen | To pick up, lift up | Wenn du die Tüte aufnimmst, achte darauf, dass du die Unterseite abstützt.
+aufnehmen | To receive, to accommodate, to take in (guests), to admit (to a hospital etc.) | Sie nimmt oft Pensionsgäste auf, da ihr Haus sehr groß ist.
+aufnehmen | To accept (into a country, a group of people), to take in, to allow into | Nach einem kurzen Ritual wurde ich in den Stamm aufgenommen.
+aufnehmen | To record (picture, sound, video), to take (a photograph, a dictation) | Ich werde das Fußballspiel auf Video aufnehmen.
+aufpassen | To look after, to take care of | Könntest du kurz auf meinen Hund aufpassen?
+aufpassen | To be attentive | Er soll mit seinem Geld aufpassen.
+aufrappeln | (sich mühsam erheben, aufstehen): to pick oneself up | Sie war beim Rennen gestürzt, hatte sich aber sofort wieder aufgerappelt und war als Dritte ins Ziel gelaufen.
+aufrappeln | (einen Schwächezustand oder eine Krankheit überwinden): to recover | Nachdem sie lange krank war, hat sie sich nun endlich wieder aufgerappelt.
+aufrappeln | (sich zu etwas überwinden, sich aufraffen): to pull oneself together | Obwohl ich müde war und eigentlich keine Lust hatte, rappelte ich mich trotzdem auf und ging zum Treffen.
+aufrechnen | To offset | Der Käufer kann nur mit unbestrittenen Forderungen aufrechnen.
+aufschauen | To look up to, to idolize | Er schaut zu seinem Vater auf.
+aufscheuchen | To scare up (animals), to flush (birds), to startle | Mein Hund hat vor ein paar Tagen eine Wildente aufgescheucht.
+aufschreiben | To write down, mark down, to make a note (of something) | Ich schreibe etwas auf.
+aufsitzen | To fall for, to be deceived by [with dative] | Er ist einem Betrug/Betrüger aufgesessen.
+aufspüren | To detect, trace, track down or sniff out | Die Hunde haben die Hasen aufgespürt.
+aufsuchen | To go to (toilet, W.C., restroom) | Ich suche die Toilette auf.
+auftauchen | To come up (of a subject or name in conversation, a difficulty in a project, etc.) | Die Frage tauchte nicht auf, als ich mit ihr redete.
+auftauchen | To turn up, to show up, to appear (in media, at some location, in some period of time, among a group of similar things, etc.) | Videos der mysteriösen Frau tauchten vor ein paar Tagen im Internet auf.
+auftauchen | To surface (from underwater) | Man kann Wale in der Bucht auftauchen sehen.
+auftragen | To assign a task to someone | Mir wurde aufgetragen, dir dieses Geschenk zu überreichen.
+auftragen | To wear (clothing) as a hand-me-down | Die Zeiten, in denen er die Kleider seiner Geschwister auftragen musste, waren vorbei.
+auftragen | To apply some liquid or fluid | Sie trug ihren rosafarbenen Lippenstift auf ihre Lippen auf.
+auftragen | To be noticable, to draw attention | Ich trage lieber dunkle Hosen, weil sie nicht so sehr auftragen.
+auftreten | To occur, appear, arise (suddenly) | Dieses Problem kann auftreten, wenn Cookies im Browser deaktiviert sind.
+auftreten | To perform, appear, go on stage/onstage, | Dieser Künstler tritt überall in Europa auf.
+auftreten | To behave in a certain way, to appear | Wir müssen etwas bescheidener auftreten.
+aufwachen | To awake, to wake up | Heute Morgen bin ich mit einem Kater aufgewacht.
+aufwachsen | To grow up | Er wuchs in Amerika auf und ging dann nach Afrika.
+aufwickeln | To coil, to wind | Die Garnspule ist runtergefallen, jetzt musst du den Faden wieder aufwickeln.
+aufwiegen | To outweigh, to offset | Werden die Vorteile diese enormen Kosten aufwiegen?
+aufzeichnen | To record, to note | Ich zeichne meine Gedanken oft in einem Tagebuch auf.
+aufziehen | To wind up (a clock, etc.) | Die Uhr muss mal wieder aufgezogen werden.
+aufziehen | To tease (often in good humor, but can include bullying) | Wir haben ihn oft wegen seines Akzents aufgezogen.
+aufzwingen | To force, impose something (up)on someone | Der unterworfenen Bevölkerung wurde eine neue Religion aufgezwungen.
+aufzwingen | To force something open | Mit einiger Mühe konnten sie die Türe aufzwingen.
+aufzwingen | Something forces itself upon someone | Plötzlich zwangen sich ihm dunkle Gedanken auf.
+aufzwingen | To force oneself to get up | Sie fühlte sich hundeelend, aber zwang sich für die Kinder auf.
+ausarbeiten | To flesh out, to elaborate (on), to work out (details) | Gute Idee! Würden Sie die noch ein wenig ausarbeiten und mir dann nochmal vorlegen?
+ausbaden | To handle the consequences of, to pay the price for | Du hast das versaut, also musst du es auch ausbaden.
+ausbleiben | To be absent | Das konnte ja nicht ausbleiben.
+ausborgen | To borrow | Kann ich diesen Bleistift ausborgen?
+ausbreiten | To spread, spread out | Die Wellen breiteten sich über dem Teich aus.
+ausbreiten | To spread, spread out | Die Zeltunterlage wird auf dem Boden ausgebreitet.
+ausdenken | To come up with, to think up, to make up (a story, a plan, a strategy, lies etc.) | Ich habe mir den Plan ausgedacht.
+ausdrücken | To squeeze, to squeeze out | Benutz die Saftpresse, aber drück die Schalen dann noch mal kräftig mit der Hand aus.
+ausdrücken | To stub out (a cigarette) | Er drückte seine Zigarette aus.
+ausdrücken | To express | Ich weiß nicht, wie ich das ausdrücken soll.
+ausdrücken | To express (oneself) | Er kann sich sowohl mit Worten als auch mit Gestik sehr gut ausdrücken.
+auseinandersetzen | To deal with, to occupy oneself with, to look into, to think about | Du musst dich damit auseinandersetzen, dass es so nicht weitergehen kann.
+auseinandersetzen | To explain, to make understandable | Ich weiß nicht, wie ich Ihnen das auseinandersetzen kann, ohne in alle Details zu gehen.
+auseinandersetzen | To disassemble, to take apart | Erst hat er das Teil probeweise eingebaut und dann alles wieder auseinandergesetzt.
+auseinandersetzen | To seat (someone) away from (someone else) | Hört auf zu schwätzen, sonst muss ich euch beide auseinandersetzen.
+ausfällen | To precipitate | Welche Verbindung löst sich und wie kann sie wieder ausgefällt und nachgewiesen werden?
+ausführen | To take (a pet, especially a dog) for a walk | Heute früh habe ich meinen Hund ausgeführt.
+ausführen | To export (sell to another country) | Entwicklungsländer führen oft landwirtschaftliche Produkte oder Rohstoffe aus.
+ausführen | To treat or explain in detail, to elaborate on | Ich führte meine Meinung mit Beispielen aus.
+ausgeben | To spend, to expend; to pay out | Er wollte kein Geld dafür ausgeben.
+ausgeben | To dispense | Rezeptpflichtige Medikamente dürfen nur in Apotheken ausgegeben werden.
+ausgeben | To impersonate, to pass as, to pose as, to pretend to be | Sie gab sich als Ärztin aus.
+ausgehen | To go out (to leave one's abode to go to public places) | Ich gehe nicht in die Disko, weil ich tanzen will, sondern weil ich ausgehen will.
+ausgehen | To run out (to be completely used up or consumed) | Das Geld für den Hausbau ist ausgegangen.
+ausgehen | To fall out (to come out without being made to do so) | Meine Haare sind mir schon ausgegangen.
+aushalten | To stand, to take, to endure | Ich kann dein ewiges Gemecker nicht mehr lange aushalten.
+aushalten | To stand, to bear, to take, to tolerate | Ich halte es nicht mehr aus.
+aushalten | To withstand, to endure | Manche Metalle halten sehr hohe Temperaturen aus, ohne zu schmelzen.
+auskennen | To know one's way around | Ich kenne mich in dieser Stadt/auf dieser Insel aus.
+auskennen | To know a lot (about); to have profound and systematic knowledge (of) | Die kennen sich bestimmt super mit dem Thema aus.
+ausklinken | To leave, withdraw, drop out | Ich werde mich mal ausklinken.
+auskommen | To get along | Ich komme gut mit meinen Kollegen aus.
+auskommen | To be able to get by | Wir kommen mit den Zutaten aus, die wir haben.
+auslassen | To leave out, omit | Sie ließ die Fragen aus, die sie nicht sofort beantworten konnte.
+auslassen | To melt (butter etc.); to render down (bacon, fat etc.) | Butter im Topf auslassen und dann die Zwiebeln hinzugeben.
+auslassen | To let out (clothes) | Die Hose können wir im Gesäß noch etwas auslassen.
+auslassen | To vent, air, to take out | Schön, dass ich mal meinen ganzen Ärger auslassen konnte.
+auslaufen | To expire; to be no longer valid | Die Gültigkeit ihres Passes ist ausgelaufen.
+auslaufen | To leak; to flow out; to run out; to run dry, to empty | Aus dem Tank lief Öl aus.
+auslaufen | To debouch, to leave a port; harbour etc. | Das Schiff lief aus dem Hafen aus.
+auslegen | To interpret, construe (in a certain manner) | Hat sie wirklich etwas Schlechtes gesagt oder hast du das nur so ausgelegt?
+auslegen | To advance, to lend (money or items) | Könntest du mir die Rechnung inzwischen auslegen? Ich geb dir das Geld heute Abend zurück.
+ausleihen | To borrow | Man kann Bücher aus der Bibliothek ausleihen.
+ausmachen | To turn off, switch off | Er macht den Fernseher aus.
+ausmachen | To put out, to extinguish | Ich mache die Kerze aus.
+ausmachen | To agree (to), to settle on; to schedule, to make (an appointment) | So war das nicht ausgemacht!
+ausmachen | To make a difference | Es macht viel aus.
+ausmessen | To measure, to size, to gauge (area, space, capacity, etc.) | Sie haben das Zimmer nicht richtig ausgemessen, deswegen ist jetzt der Teppichboden zu klein.
+ausprobieren | To try out | Ich probiere gerne neue Restaurants aus.
+ausrauben | To rob, to steal (leaving nothing behind) | Die Diebe haben alles ausgeraubt.
+ausreden | To finish speaking | Lass mich doch mal ausreden!
+ausreißen | To tear out | Ich habe mir beim Kämmen ein Haar ausgerissen.
+ausrichten | To pass on (a message) | Nein, Herr Müller ist nicht hier, soll ich ihm etwas ausrichten?
+ausräumen | To clear out | Sie räumte sämtliche Küchenschränke aus.
+ausräumen | To clear up (i.e. a misconception) | Bitte, lass mich das Missverständnis ausräumen.
+ausscheiden | To excrete, to eliminate | Mit dem Urin werden unter anderem Abfallstoffe aus dem Körper ausgeschieden.
+ausscheiden | To leave, to be eliminated | Wer unfair kämpft, muss ausscheiden.
+ausscheiden | To be ruled out, to be excluded | Diese Lösung scheidet für mich aus.
+ausschimpfen | To scold, to berate, to tell off | Ihre Mutter schimpfte sie aus.
+ausschlafen | Sleep late, sleep in | Am Wochenende schlafe ich aus.
+ausschlafen | Sleep off | Geh nach Hause und schlaf deinen Rausch aus!
+ausschlagen | To swing (of a pendulum etc.) | Das Pendel der Uhr hat/ist früher immer ausgeschlagen, aber es bewegt sich nicht mehr.
+ausschlagen | To stop beating/chiming | Nach einhundert Lebensjahren hatte Theos Herz heute Morgen ausgeschlagen.
+ausschweifen | To digress | Um nicht zu weit auszuschweifen, gehe ich im Folgenden nur auf einen Gedankenansatz näher ein.
+aussehen | To look, seem | Du siehst müde aus.
+aussehen | To look, seem: [with nach (+ dative) ‘like someone/something’] | Schau dir die dunklen Wolken an! Das sieht nach Regen aus.
+aussehen | To look good or bad; depending on intonation | Das sieht aus! — Ich find schon, dass das aussieht.
+aussehen | To look out, to watch out | Er saß am Ufer und sah nach den Booten aus.
+aussetzen | To release | Sie nehmen verletzte Tiere auf, pflegen sie und setzen sie später wieder aus.
+aussetzen | To miss a turn | Du musst eine Runde aussetzen.
+aussiedeln | To leave one’s area of settlement, to resettle, emigrate | Nach dem Fall der Sowjetunion sind viele Russlanddeutsche ausgesiedelt.
+aussprechen | To pronounce (sound a word, give it a pronunciation) | Die Süddeutschen sprechen die Buchstaben b, d, g stimmlos aus.
+aussprechen | To be pronounced; to have a certain pronunciation | Wie spricht sich das aus?
+aussprechen | To pronounce (e.g. a verdict; but not used as freely as in English) | Das Gericht hat eine sehr milde Strafe ausgesprochen.
+aussprechen | To utter; to articulate (especially something awkward or hitherto secret) | Sie sprach aus, was wir alle dachten.
+ausstopfen | To stuff a void, to make (look) full | Ich habe mich als Frau verkleidet und den BH mit Apfelsinen ausgestopft.
+ausstopfen | To stuff (animals), to practice taxidermy | Das Wohnzimmer war voll mit ausgestopften Tieren.
+aussuchen | To select, to choose, to pick | Hast du ein Kleid für die Party ausgesucht?
+austreten | To leave, retire from, quit | Er ist aus dem Chor ausgetreten.
+austreten | To stamp out (a fire, etc.) | Habt ihr das Lagerfeuer ausgetreten?
+austrinken | To finish | Ich habe gerade meinen Tee ausgetrunken.
+ausufern | To get out of control, to get out of hand (in terms of volume, complexity or lack of focus; often becoming unmanageable as a result) | Die Anforderungen für den Neubau sind in den letzten Jahren ganz schön ausgeufert.
+auswaschen | To wash out (a container, a brush, etc.) | Wir müssen die Mülleimer auswaschen; die sind voller Maden.
+auswaschen | To wash out (a stain, etc.); to remove by washing | Den Fleck kann ich auswaschen.
+auswaschen | To be washed out; to fade through washing (chiefly of dyes) | Dein neues Hemd ist schlechte Qualität; die Farbe wäscht sich schon aus.
+ausweichen | To dodge, to avoid (hitting), to (just) miss, to swerve around | Ich wich dem Schlag aus.
+ausweisen | To expel, to banish (from a country) | Sie wurden ausgewiesen.
+ausweisen | To identify someone as something | Dieses Zertifikat weist sie als Experten auf diesem Gebiet aus.
+ausweisen | Show, display | Der Betrag wird auf der Rechnung ausgewiesen.
+ausweisen | To prove one's identity | Er konnte sich ausweisen.
+ausweiten | To expand, to widen, to extend, to stretch | Die Suche wurde auf das gesamte Dorf ausgeweitet.
+auswirken | To affect, to impact (to have an effect on, positively or negatively) | Wie wirkt sich das auf unsere Gesundheit aus?
+ausziehen | To move out, to vacate | Herr Müller ist vor einer Woche ausgezogen.
+ausziehen | To extend, to pull out (something to its full length, from a previously collapsed state) | Das Sofa lässt sich ausziehen.
+beibringen | To teach | Dann wird den Kindern das Lesen beigebracht.
+beibringen | To break (news, information) carefully to | Dass sein Urlaub gestrichen ist, müssen wir ihm schonend beibringen.
+beibringen | To inflict on, inflict with | Er hat seinem Gegner eine schwere Platzwunde über dem Auge beigebracht.
+beibringen | To bring, to provide as evidence | Wenn Sie am Prüfungstag krank sind, müssen Sie ein ärztliches Attest beibringen.
+beimengen | To add, mix in | Manchmal mengten wir dem Weizenmehl etwas Roggenmehl bei.
+beimessen | To attach, to attribute, to ascribe | Du solltest diesem Zwischenfall nicht zu große Bedeutung beimessen.
+beitreten | To join (to become a member of) | Ich bin dem Club beigetreten.
+beiwohnen | To attend; to be present | Ich habe der damaligen Sitzung nicht beigewohnt.
+dafürkönnen | To be able to help it | Sie kann nichts dafür.
+dafürkönnen | To be blamed for something, to be at fault | Was kann ich denn dafür?
+dastehen | To look, to come across as | Wie stehe ich dann da?
+davonlaufen | To run away | Uns läuft die Zeit davon.
+davonrennen | To run away (from something) | Sie rennt vor ihren Feinden davon.
+dazwischenfunken | To butt in, interject, interrupt, interfere something, e.g. a conversation. | Kannst du nicht aufhören ständig dazwischenzufunken?
+dichtmachen | To close down, to close up, to shutter | Der Laden hat dichtgemacht.
+drangehen | To approach, touch, handle, use something (with pronominal adverb or an + accusative) | Geh da bloß nicht dran!
+drangehen | To accept a call, to pick up, answer | Ich habe ihn angerufen, aber er ist nicht drangegangen.
+drankommen | To touch inadvertently | Das war keine Absicht. Ich muss da irgendwie drangekommen sein.
+drankommen | To manage to reach | Bring mir mal den Stuhl. Ich komm nicht an das Brett dran.
+drankommen | To manage to obtain; to come by; to get at | Teuer sind die nicht besonders, aber es ist schwer, da dranzukommen.
+drankommen | To have one's go/turn | Du kommst als Nächstes dran.
+draufgehen | To go on (something) | Ach, ein Karussell! Willst du da mal draufgehen?
+draufgehen | To attack, to lead the charge, to go for it | Der Hauptmann war bei seinen Männern beliebt, weil er immer vorne draufging.
+draufgehen | To play pressing or active defence by running towards the player with the ball | Wir müssen draufgehen, um sie nicht ins Spiel kommen zu lassen.
+draufhaben | To be able to; to know one's stuff (used sometimes with etwas or nichts) | Der Junge hat nichts drauf.
+draufkommen | To guess, find out | Von alleine wäre ich da nicht draufgekommen.
+draufstehen | To like it, to love it | Du stehst drauf, wenn ich dir die Schultern massiere.
+drüberkönnen | To be able to get over something | Der Zaun muss hoch genug sein, damit niemand drüberkann.
+durchblicken | To understand | Ich blicke da nicht durch.
+durchblättern | To leaf through, thumb through (a book etc.) | Sie hat die Zeitung durchgeblättert.
+durchbrennen | To continue to burn; to burn through (some period of time) | Die Kerze hat die ganze Nacht durchgebrannt.
+durchbrennen | To burn through | Die Schutzhülle hat nicht funktioniert. Die Flamme ist einfach durchgebrannt.
+durchbrennen | To blow; to blow out (of a fuse, wire) | Die Glühbirne ist durchgebrannt.
+durchbrennen | To run away, especially with a lover; to elope | Seine Frau ist mit ihrem Jogalehrer durchgebrannt.
+durchbringen | To be able to bring (something) through | Die Toreinfahrt ist zwar schmal, aber ich bringe meinen Wagen schon durch.
+durchbringen | To cause (something or someone) to pass an exam, a test, an inspection; win an election; etc. | Die Parteiführung wird bei der kommenden Ausschussvorsitzendenwahl versuchen, ihren Wunschkandidaten durchzubringen.
+durchbringen | To overcome opposition so as to make (a cause) advance in proceedings, to get (a bill) passed | Die zerstrittene Regierungskoalition brachte nur wenige Gesetzesvorhaben durch.
+durchbringen | To provide (someone, an animal, etc.) with (usually the bare minimum of) sustenance, to allow (someone) the minimum needed to get by | Unsere Almosen haben die Waise und ihren Hund mehr schlecht als recht durchgebracht.
+durchführen | To perform, to conduct (a study, a ceremony, an operation, etc.) | Die Inspektorin führte ihre Untersuchung im Januar durch.
+durchführen | To implement, to carry out, to execute, to put into action (a decision, measures, etc.) | Ich bin entschlossen, alle notwendigen Reformen durchzuführen.
+durchgehen | To go through; to walk through | Das Tor ist offen. Sie können einfach durchgehen.
+durchgehen | To go all the way (to); to reach as far as | Die Straße geht durch bis Kirchdorf.
+durchgehen | To bolt | Die Pferde sind wegen der lauten Musik durchgegangen.
+durchgehen | To pass; to be accepted | Der Antrag ist durchgegangen.
+durchkriechen | To crawl through | Der Durchmesser des Kriechtunnels muss groß genug sein, damit die Kinder durchkriechen können.
+durchkönnen | To be able to go/get/pass through | Wo können wir hier durch?
+durchmachen | To stay up all night, especially for a party all night | Wir machen durch bis morgen früh.
+durchnehmen | To cover, to teach about | In Geschichte nehmen wir diese Woche die Vergangenheit durch.
+durchschütteln | To give something a good shake, to churn, to shake up (e.g. by shaking a container enough to mix its contents, or by causing a bumpy, uneven ride or drive that forces passengers to hold on tight) | Die Fahrt über das Kopfsteinpflaster hat uns gut durchgeschüttelt.
+durchsickern | To leak out; to leak (information) | Das Geheimnis ist durchgesickert.
+durchzählen | To count up | Zähl doch bitte das Geld in der Kasse noch einmal durch!
+einbiegen | To turn | Biegen Sie jetzt links ein.
+einbilden | To imagine (falsely) | Was bildet er sich ein?
+einbrechen | To break in (for example, to steal something) | Jemand ist in die Wohnung eingebrochen.
+einbrocken | To get someone into trouble | Das hast du dir selbst eingebrockt.
+eindringen | To intrude | Das Hochwasser dringt in den Keller ein.
+einfallen | To occur (to someone), to come (to someone); to come to mind [with dative ‘to someone’] (idiomatically translated by English think of with the dative object as the subject) | Laß dir was einfallen!
+einfallen | To invade | Die Soldaten fielen in das Land ein.
+einfallen | To collapse, to fall in | Wegen der schweren Flut sind die Wände des Hauses eingefallen.
+einfassen | To frame, enclose, hedge in, surround with a boundary | Der Hof wird an zwei Seiten von Häusern und an zweien von freistehenden Mauern eingefasst.
+einflüstern | To whisper (something) in someone’s ear, to prompt | Ich habe einfach alles gesagt, was sie mir eingeflüstert hat.
+einflüstern | To insinuate, to suggest (especially something negative) | Wer wohl dem Chef diesen Unsinn wieder eingeflüstert hat!
+einfühlen | To empathize; to put oneself in someone's shoes | Ich habe mich in ihn eingefühlt.
+einführen | To introduce, to begin (a new law, custom, style, etc.) | Marco Polo soll die Pasta in der westlichen Welt eingeführt haben.
+eingeben | To enter, input | Sie müssen das Passwort eingeben.
+eingehen | To arrive (of everything that can be received such postal items, reports, messages and payments) | Gestern ist wieder ein Brief eingegangen.
+eingehen | To contract, to shrivel; (especially of clothes) to shrink in the wash | Im Spätsommer fangen die Blätter an einzugehen.
+eingehen | To discuss; to treat; to elaborate on | Ich gehe auf dieses Thema jetzt nicht ein, aber wir kommen darauf zurück.
+eingehen | To respond to; to take (a question on [with auf (+ accusative)]) | Er hätte auf diese unverschämte Frage gar nicht eingehen sollen.
+eingestehen | To admit, confess, concede, acknowledge | Dem Verbrecher wurde eine mildere Strafe angeboten, wenn er seine Schuld eingesteht.
+eingliedern | To integrate | Sie hat sich gut in den Klassenverband eingegliedert.
+einhalten | To keep, stick to, follow, observe, maintain, abide by, comply with: an appointment, promise etc. | Ich kann leider den Termin um 11 Uhr nicht einhalten.
+einhalten | To keep, stick to, follow, observe, maintain, abide by, comply with: a plan, course, speed etc. | Achte darauf, immer dieselbe Geschwindigkeit einzuhalten.
+einhalten | To keep, stick to, follow, observe, maintain, abide by, comply with: a tradition, rule, decision etc. | Wir wissen, dass die Planer eine Vielzahl technischer und wirtschaftlicher Regeln einhalten müssen.
+einheimsen | To earn | Dieses Jahr konnte die Sängerin bereits mehrere Preise einheimsen.
+einheizen | To start heating, to turn the heating on (in a dwelling, not usually in a car or the like) | Ich heize ein, wenn mir kalt wird, unabhängig von der Jahreszeit.
+einheizen | To fire up, put on (an oven) | Wenn wir ankommen, müssen wir zuerst den Ofen einheizen.
+einheizen | To fire up, enthuse | Die Band hat den Gästen ordentlich eingeheizt.
+einhämmern | To hammer in; to drive in (e.g. a nail, stake) | Er hat den Nagel ins Brett eingehämmert.
+einhämmern | To hammer (to repeatedly hit with a hammer) | Er hämmert auf den Stein ein.
+einhämmern | To hammer, to drill (to repeatedly instruct someone) | Dem Kind wurden die Regeln eingehämmert.
+einjagen | To fill with, to provoke a negative emotion (fear, shock etc.) in someone | Du hast mir Angst eingejagt.
+einklemmen | To pinch something (e.g. one's finger) | Er klemmte sich den Finger in der Tür ein.
+einklemmen | To clamp something | Er klemmte das Werkstück in den Schraubstock ein.
+einklemmen | To get stuck, trapped, pinned between two things | Der Fahrer wurde beim dem Unfall zwischen Lenkrad und Sitz eingeklemmt.
+einladen | To invite (to ask someone to come) | Warum hast du ihn eingeladen? Keiner von uns mag ihn.
+einladen | To invite (to make it seem easy or pleasant for someone to do something) | Die schattige Bank lädt zum Verweilen ein.
+einladen | To treat (to food or drink, especially at one's own expense) | Darf ich dich auf einen Drink einladen?
+einlassen | To let in; to admit; to grant entry | Trotz mehrmaligem Klopfen wurde er nicht eingelassen.
+einlassen | To introduce; to cause to enter a room or fill a container, usually slowly | Das Insektenvernichtungsmittel wird durch zwei Düsen eingelassen.
+einlassen | To draw a bath; to run a bath | Er lässt sich ein Bad ein.
+einlassen | To cause to be embedded in something; to recess; to inset | Der Kühlschrank ist in die Küchenwand eingelassen.
+einleiten | To commence, initiate, trigger, instigate, start | Schritte einleiten.
+einnehmen | To gain, capture (someone’s affection) | Er ist völlig für sie eingenommen.
+einnicken | To nod off | Er musste doch eingenickt sein.
+einpacken | To dress warmly; to bundle up | Es schneit, also pack dich ein.
+einprägen | To memorize | Ich versuchte mir das Nummernschild genau einzuprägen.
+einprägen | To etch into (someone's) mind (to make a lasting impression) | Diese Erinnerung hat sich bei mir gut eingeprägt.
+einrechnen | To include, to count, to factor in | Meistens kann man für die Konstruktion circa eine Woche einrechnen.
+einrichten | To prepare oneself for; to expect | Sie haben sich auf eine lange Wartezeit eingerichtet.
+einrichten | To make do; to get by (with limited resources) | Meine Großmutter wusste sich einrichten.
+einrollen | To roll in (e.g. train or tank) | Der Zug rollte pünktlich in die Station ein.
+einrollen | To roll up something, to furl something | Der Teppich musste eingerollt werden, um Platz zu schaffen.
+einrollen | To curl up | Die Katze rollte sich vor dem Kamin ein.
+einräumen | To grant, concede, admit | Er musste einräumen, dass er viel zu spät gekommen war.
+einrücken | To enter, go into | Kompanie, in Lehrgebäude B einrücken – Marsch!
+einrücken | To march in, invade, enter a territory | Immer mehr Verbände rücken in die eroberten Gebiete ein.
+einrücken | To report for duty (at some facility) | Morgen rücken die neuen Rekruten ein.
+einrücken | To indent | Alle Absatzanfänge sollten eingerückt werden.
+einschießen | To break by shooting (especially a window) | Wir haben aus Versehen das Fenster vom Nachbarn mit dem Fußball eingeschossen.
+einschießen | To repeatedly shoot at (with the intention of eventually destroying) | Wir haben so lange auf das feindliche Schiff eingeschossen, bis es untergegangen is.
+einschießen | To home in, to zero in (to almost exclusively attack a person or concept with one's words or actions) | Meine Familie hat sich auf mich als den Sündenbock für alles eingeschossen.
+einschmeicheln | To ingratiate oneself (get favor through flattery) | Er versucht, sich beim Chef einzuschmeicheln.
+einschneien | To be snowed in | Das Dorf schneite ein.
+einschneien | To snow in | Der Polarsturm schneite das Land ein.
+einschreiben | To enroll, enlist | Sie hat sich an der Uni eingeschrieben.
+einschulen | To instruct for a specific position, task | Ich schule Sie heute in Sachen Arbeitsplatzsauberkeit ein.
+einschulen | To accept a pupil into the first grade | Ich wurde schon mit fünf Jahren eingeschult.
+einschätzen | To judge, to deem (the character or subjective classification of something, based on what information is available) | So hätte ich ihn gar nicht eingeschätzt.
+einschätzen | To estimate, to tell, to assess (the answer to a more open question, based on what information is available) | Dadurch können wir besser einschätzen, wie weit wir schon sind.
+einschüchtern | To intimidate | Andersdenkende werden weiterhin unterdrückt, eingeschüchtert oder weggesperrt.
+einsehen | To gain insight into, comprehend, understand, recognize, realize, accept, convince oneself | Sieh es endlich ein! Das funktioniert so nicht.
+einsetzen | To appoint | Wir sollten ihn als Leiter der Kommission einsetzen.
+einsetzen | To risk | Für die Rettung der anderen setzte er sein Leben ein.
+einsetzen | To speak up for; to dedicate considerable mental or physical energy in pursuit of | Wir werden uns nachdrücklich dafür einsetzen.
+einsperren | To lock up, to imprison, to jail | Mehrmals wurde sie verhaftet und eingesperrt.
+einspielen | To gross, to bring in | Der Film spielte über 100 Millionen Dollar ein.
+einspielen | To play (a video, advert etc. during a programme) | Während der Resultate des Vaterschaftstests wurde das Studio verdunkelt und dramatisierende Musik eingespielt.
+einstecken | To take (for oneself), to pocket | Er steckte das Geld ein und lief weg.
+einstecken | To pocket, to pack, to take with oneself, to have on oneself | Er steckte noch schnell seine Unterlagen ein, bevor er das Haus verließ.
+einstecken | To endure, to suffer (an unpleasant experience, especially without complaint) | Der Mann musste während des Kampfes mehrere Schläge auf den Kopf einstecken.
+einstecken | To place, to stick (something into something else); to plug in | Man kann elektrische Geräte in die Steckdose einstecken.
+einstellen | To adjust, to set | Ich muss das Gerät erst einstellen, bevor ich damit arbeiten kann.
+einstellen | To prepare, to adjust, to adapt to something or someone | Wir müssen uns darauf einstellen.
+einstellen | To appear, to turn up, to come | Sonnenschein hat sich eingestellt.
+einstellen | To cease, to stop | Feuer einstellen!
+eintreten | To enter, to come into | Bitte treten Sie ein!
+eintreten | To occur, to eventuate | Wir bedauern zutiefst, dass diese Situation eingetreten ist.
+eintreten | To join a club association etc. [with in (+ accusative)] | Vor 5 Jahren ist er in die Firma eingetreten.
+eintreten | To advocate, to support, to stand for, to champion [with für (+ accusative)] | Wir müssen für unsere Rechte eintreten.
+eintrichtern | To impress upon, to din something into someone (to repeat insistently in order to persuade or make remember) | Dieser Unsinn wird uns von den Politikern Tag für Tag eingetrichtert.
+eintüten | To bag, to pocket (e.g., evidence) | Dann muss ich das Pulver eintüten.
+einwecken | To can (to preserve by heating and sealing in a jar) | Dieses Jahr haben wir viel Obst eingeweckt.
+einweichen | To soak | Lass die Rosinen circa eine Stunde einweichen.
+einweihen | To instruct | Nur Gildenmeister werden in Details des Rituals eingeweiht.
+einweisen | To take to a medical facility, to commit | Er wird ins Krankenhaus eingewiesen.
+einwenden | To raise (an objection to), to make (an argument against) | Er hatte nichts gegen den Vorschlag einzuwenden.
+einziehen | To penetrate; to be absorbed; to soak [with in (+ accusative) ‘into something’] | Die Farbe zog in das Papier ein.
+einziehen | To enter [with in (+ accusative) ‘a location’] | Das Heer zog in die Stadt ein.
+einziehen | To come, to arrive (of peace, a mood, etc.) [with in (+ dative) ‘in a location’] | Am 11. November 1918 zog der Frieden ein.
+emporragen | To tower | In Nordnorwegen ragt aus dem Wasser des Vestfjords eine massive Wand steil empor.
+entgegengehen | To walk towards someone, to meet someone on their way | Ich gehe ihm entgegen.
+entgegengehen | To head for something, approach something, to face something | Wir gehen finsteren Zeiten entgegen.
+entgegennehmen | To receive (to take, as something that is offered, given, committed, sent, paid, etc.; to be given something) | Schmiergelder entgegennehmen.
+entgegenstellen | To stand against, to oppose | Niemand kann sich ihm entgegenstellen.
+fernhalten | To keep (something/someone) away, to keep (something) off | Wir brauchen eine Vogelscheuche, um die Vögel vom Feld fernzuhalten.
+fertigmachen | To beat up (hurt someone physically) | Ich mach' dich fertig, wenn ich dich noch einmal mit meiner Freundin reden sehe.
+festbeißen | To bite firmly (of a dog, tick, etc.) | Wenn sich eine Zecke festgebissen hat, entfernen Sie sie schnellst möglich mit einer Zeckenzange.
+festhalten | To hold on (to) (to keep another object or person in place) | Er wollte fliehen, aber ich konnte ihn festhalten.
+festhalten | To hold on (to) [with an (+ dative) ‘to something’] (to keep oneself in place by gripping a fixture) | Er hat sich an der Reling festgehalten.
+festhalten | To detain, to hold in custody (by force) | Der Aktivist werde in einem Arbeitslager festgehalten.
+festhalten | To stick (to), to remain steadfast (in) | Trotz lautstarker Kritik hielt die Regierung an ihrem Vorhaben fest.
+festlegen | To commit oneself to… (sich auf … festlegen ) | Wir müssen uns auf dieses Projekt festlegen.
+festmachen | To set, to agree (on) (a meeting, etc.) | Wir haben einen Treffpunkt festgemacht.
+festmachen | To ascribe, to attribute | Diese Unterschiede lassen sich am Alter der Probanden festmachen.
+festmachen | To exemplify, to demonstrate | Der Erfolg lässt sich an steigenden Verkaufszahlen festmachen.
+feststellen | To determine, to ascertain, to establish, to find, to see | Ich werde nun feststellen, wie gut das Gerät funktioniert.
+fortbleiben | To stay away | Er blieb zwei Tage von der Arbeit fort.
+fortfahren | To drive away, drive off | Er ist mit dem Motorrad fortgefahren.
+fortfahren | To drive away, remove by means of a vehicle | Den Papiermüll fahre ich am Samstag fort.
+fortfahren | To continue | Die Lehrerin ist/hat nach der kleinen Störung mit ihrem Unterricht fortgefahren.
+fortkönnen | To be able to leave | Sie können bis auf Weiteres nicht fort.
+fortpflanzen | To reproduce (to generate offspring) | Bestimmte Bakterienarten können sich sehr rasch fortpflanzen.
+fortpflanzen | To spread | Die Laola-Welle pflanzte sich von Sitzreihe zu Sitzreihe fort.
+fortsetzen | To continue with something | Er setzt sein Studium in Berlin fort.
+fortwähren | To continue, to go on | Die monatlichen Treffen währten fort.
+freimachen | To put a stamp on (envelope, letter, parcel) | Er machte den Brief frei.
+freistellen | To exempt; to release, to extinguish someone’s obligation | Der Soldat wurde für drei Wochen vom Geländedienst freigestellt.
+freistellen | To leave something up to someone; to make it someone’s free decision; to let someone decide something | Ich stelle Ihnen das frei.
+fremdgehen | To be unfaithful; to prefer someone or something else | Ein echter Fan geht seinem Verein nicht fremd.
+gernhaben | To be fond of, to like | Karina hat ihre Kater sehr gern, auch wenn sie sich in der Küche übergeben.
+großschreiben | To hold as important, to value | Datenschutz wird bei unserer Firma großgeschrieben.
+guttun | To do good for (to have a positive effect on) | Zu viel Süßigkeiten tun deinen Zähnen nicht gut.
+heimzahlen | To pay back, avenge oneself (often playfully or in minor matters) | Das zahl ich dir heim!
+herabsetzen | To reduce (price etc.) | Die Preise für Winterkleidung wurden stark herabgesetzt.
+herabstufen | To downgrade | Das Wertpapier wurde von der Bank herabgestuft.
+heranbilden | To train up, to develop | Die Firma bildet Fachkräfte selbst heran.
+heranziehen | To pull over | Er zog den Teller zu sich heran und fing an zu essen.
+heraufstufen | To upgrade, to raise | Das Wertpapier wurde von der Bank heraufgestuft.
+herausbrechen | To burst out (to speak emotionally or suddenly) [with aus and dative ‘someone’] | Schließlich brach die Wahrheit aus ihm heraus.
+herausnehmen | To take out something or someone (of something) | Er nahm das Geld aus der Kasse heraus.
+herausnehmen | To remove | Ihr Blinddarm musste herausgenommen werden.
+herausnehmen | To take the liberty | Da hast du dir aber ganz schön was herausgenommen!
+hergehen | To go along (behind, next to, in front of someone) | Er lief vorneweg und wir sind hinter ihm hergegangen.
+hergehen | To go along (a path), to take (a route) | Wo sind wir denn letztes Mal hergegangen?
+hergehen | To turn out, to go, happen, be (some way) | Es ging gestern ziemlich hoch her.
+herkommen | To come over, come here (towards the speaker) | Du bist schon lange nicht mehr hergekommen; wo bist du gewesen?
+herkönnen | To be permitted or be able to move/[go]/come here (in direction towards the speaker) | Du kannst hier nicht her.
+herumfahren | To drive around (an obstacle, etc.) [with um] | Sie müssen um die Baustelle herumfahren.
+herumfahren | To chauffeur (to transport someone in a motor vehicle) | Die Kinder werden von den Eltern in der Stadt herumgefahren.
+herumkommen | To move round something | Kommst du mit dem Auto überhaupt um die Ecke herum?
+herumkommen | To get around, to get about (to visit a variety of different places, to travel a lot) | In ihrem Beruf kommt sie viel herum.
+herumkommen | To be able to avoid/get around something | Um diese Enscheidung kommen wir nicht herum.
+herumkönnen | To be able to avoid/get around something | Um diese Entscheidung können wir nicht herum.
+herumschlagen | To struggle, to argue, to deal with | Da er der einzige Junge war, musste ich mich mit ihm herumschlagen.
+herunterdrücken | To press down, to push down | Propellerblatt rotiert abwärts, drückt Wasser herunter und rückwärts.
+heruntersetzen | To reduce (price etc.) | Die Preise für Winterkleidung wurden stark heruntergesetzt.
+hervortreten | To come forward, move ahead, to be or get in a forward position | Scharlachrotes Blut trat aus seiner Wunde hervor.
+hervortreten | To become visible, to turn up, to appear, to emerge | Ihre Begabung trat schon im Kindesalter hervor.
+hervortreten | To become or be notable, famous | Mit seinen Begabungen tritt er aus der grauen Masse hervor.
+herüberkommen | To come across | Ich möchte ja auch nicht besserwisserisch herüberkommen.
+hierherkommen | To get here | Wie bist du hierhergekommen?
+hinauswollen | To want (to go) out | Der Hund will hinaus.
+hinauswollen | To get at, to hint at | Ich weiß nicht, worauf du hinauswillst mit dieser Frage.
+hineinziehen | To pull in, to drag in (into an enclosed location) | Sie haben den Wagen in die Scheune hineingezogen.
+hinfahren | To give a ride [auxiliary haben] (to drive for someone else to reach a destination) | Ich habe sie zur Arbeit hingefahren.
+hinfahren | To drive [auxiliary sein] (to drive to a specified location) | Er ist zum Krater hingefahren.
+hinfahren | To drive away, to drive off | Da fahren sie hin... kaum noch am Horizont zu sehen.
+hingehen | To go (elsewhere, to somewhere) | Du musst woanders hingehen, um das zu finden.
+hinhalten | To hold out to/for (with the hand etc.) | Er hielt ihr das Geld hin, doch sie nahm es nicht.
+hinhalten | To stall (employ delaying tactics against) | Versuch du, sie irgendwie hinzuhalten, während ich versuche, durch die Hintertür zu fliehen.
+hinkommen | To go or travel somewhere and arrive (can refer to the journey, the arrival, or both) | Als wir hinkamen, hat es geregnet.
+hinkommen | To arrive at a situation (usually implying some negative condition) | Wo kämen wir hin, wenn jeder täte, was er will!
+hinkommen | To manage, make do | Kommen wir damit hin?
+hinkönnen | To be permitted or be able to move/[go] there (in direction away from the speaker) | Wir können nirgends hin.
+hinlegen | To lie down | Du darfst dich hinlegen.
+hinnehmen | To accept (with resignation or reluctance, e.g. loss, etc) | Verluste hinnehmen.
+hinsetzen | To sit down | Ich möchte mich nicht auf den nassen Rasen hinsetzen.
+hinsetzen | To put, place (in a given position) | Setzen Sie die Vase bitte hier hin.
+hinweisen | To indicate | Darauf wird mit Warnschildern am Standort deutlich hingewiesen.
+hinweisen | To point out | Er hat mich auf meinen Fehler hingewiesen.
+hinzufügen | To add (to a set or quantity that already exists) | Der archäologische Fund fügt der Geschichte der Region ein neues Kapitel hinzu.
+hochhalten | To hold up; to raise (move to and keep in a high position) | Die Demonstranten hielten ein Schild hoch.
+hochhalten | To keep up (prevent from sinking) | Die Preise werden künstlich hochgehalten.
+hochhalten | To uphold; to honour; to be proud of | Bei uns im Dorf werden die alten Gebräuche hochgehalten.
+hochhalten | To juggle the ball in the air; to play keepy uppy | Wie lange kannst du (den Ball) hochhalten?
+hochkriechen | To creep up, to crawl up | Die Schnecke kriecht langsam an einem Blatt hoch.
+hochnehmen | To take upstairs; to take to an elevated place | Nimm Sarah doch mal hoch und zeig ihr dein Zimmer.
+hochnehmen | To lift (something) up, especially momentarily, in order to see what is under it or put something beneath it | Nimm den Blumentopf mal eben hoch, damit ich da putzen kann.
+hochnehmen | To lift up (a child) in order to carry it | Willst du noch laufen oder soll ich dich hochnehmen?
+hochnehmen | To tease; to wind up; to have on; to tell someone something untrue in order to provoke an amusing reaction | Ach, ihr nehmt mich doch hoch, oder?
+hochschauen | To look up (to look in an upward direction) | Sie hätte nicht einmal von ihrem Handy hochgeschaut.
+hochschauen | To look up | Ich habe natürlich immer zu meinem Vater hochgeschaut und ihn bewundert.
+hochstecken | To put up (of hair) | Sie steckte ihre Haare hoch.
+hängenlassen | To leave someone high and dry, to hang out to dry, to let someone down | Ich hätte jetzt dringend ihre Hilfe gebraucht, aber sie hat mich einfach hängenlassen.
+hängenlassen | To loosen up, to lose control or self-discipline | Ich habe mich total hängenlassen.
+innehalten | To pause, to wait a while (especially in order to think, reflect) | Er hielt inne, um nachzudenken.
+kennenlernen | To meet; introduce oneself to; to present. | Schön, dich kennenzulernen!
+klarkommen | To cope; to come to terms, to deal with, to manage, to get along, to get on, to get by | Ich komm echt nicht mehr klar auf mein Leben!
+klarmachen | To make it clear, to clarify, explain | Es ist ihm schwer klarzumachen, dass er sich an die Regeln halten muss.
+klarmachen | To get ready | So Jungs, klarmachen zum Tauchen!
+leerlaufen | To empty | Warte bis der Tank leergelaufen ist.
+leerlaufen | To idle, to run at idle | Der Motor läuft leer.
+leidtun | To regret, to be sorry (with the cause of the regret as the subject and the person feeling regret as the indirect object) | Es tut mir leid.
+loskönnen | To be able to go, to be ready to go | Können wir jetzt endlich los?
+lostreten | To unleash | Die Revolution hat viele positive Entwicklungen losgetreten.
+loswerden | To get rid of | Du musst diesen Kram loswerden. Er liegt im Weg.
+loswerden | To get off one's chest | Hör mal, ich muss was loswerden.
+loswerden | To succeed in selling | Diese kitschigen Buddha-Statuetten werden wir nicht los, so was kauft keiner mehr.
+loswerden | To lose | In Ibiza bin ich meine teure neue Prada Tasche losgeworden.
+losziehen | To go out, to go off, to leave | Ich will losziehen und Spaß haben.
+madigmachen | To put someone off something; to spoil something for someone | Das Rauchverbot hat mir den Kneipenbesuch vollkommen madiggemacht.
+madigmachen | To try to talk someone out of something for selfish reasons | Mein Freund macht mir immer den Sport madig, damit ich mit ihm ins Kino gehe.
+malnehmen | To multiply | Wenn du das mit zwei malnimmst, hast du genau doppelt so viel.
+mitbekommen | To notice, learn, find out (become aware, become informed, come to know) | Ich habe davon nichts mitbekommen.
+mitbringen | To bring (along, with), to accompany | Ich bringe meine Freundin mit.
+mitbringen | To bring (something, especially as a gift) | Ich habe eine Flasche Wein mitgebracht.
+mitbringen | To continue to have (during a transition) | Er bringt die richtigen Qualifikationen für die neue Aufgabe mit.
+mitdürfen | To be allowed to come (or go) along (with somebody) too | Darf ich auch mit?
+miterleben | To also experience; to also be present, alive (alongside others) at the time of | Er hat den Zweiten Weltkrieg nicht mehr miterlebt.
+mitfahren | To drive with | Ich fahre mit meiner Mutter mit.
+mitgeben | To give someone something to take along | Warte! Ich wollte dir noch was mitgeben.
+mitgeben | To teach someone something, especially one of the younger generation; to pass on | Meine Oma hat mir noch viele Haushaltstricks mitgegeben.
+mitgeben | To deal (someone) a slap or blow while passing by or while they are walking away | Während er vom Spielfeld lief, gab er seinem Gegenspieler noch einen mit.
+mitgeben | To criticise or insult (someone) in passing when talking about another topic | Mein Chef hat es auf mich abgesehen und nutzt jede Gelegenheit, mir einen mitzugeben.
+mithelfen | To help, to assist | Er half mit, einen Kompromiss zwischen den beiden Ländern im Jahr 2010 auszuhandeln.
+mitkommen | To come with, to join and come along with (another person) | Er kam (mit uns) mit.
+mitkönnen | To be able to come along or go | Kann ich auch mit?
+mitkönnen | To be able to keep up or follow | Ich kann nicht mehr mit.
+mitkönnen | To be able to compete | Bei den Preisen kann ich nicht mit.
+mitmachen | To take part, to participate, to join in | Ich mache auch bei schulischen Aktivitäten außerhalb des Unterrichts mit.
+mitnehmen | To take away | Meine Frau hat mich verlassen und die Kinder mitgenommen.
+mitteilen | To inform about, to tell, to disclose, to impart, to report, to announce | Das teilte der EU-Präsident mit.
+mitzeichnen | To cosign: to sign a document prepared for a decision maker in order to indicate to them that one has read it and agrees | Alle Abteilungsleiter müssen mitzeichnen, bevor der Entwurf dem Vorstand vorgelegt wird.
+mitzeichnen | To draw along with others | Alle Kinder zeichneten, nur Peter wollte nicht mitzeichnen.
+nachahmen | To copy, imitate, emulate (a person or thing) | Er versuchte immer, das Verhalten seines großen Bruders nachzuahmen.
+nachbauen | To rebuild, to re-create, to build a replica | Sie bauten den Kölner Dom mit Legosteinen nach.
+nachdenken | To think, to reflect, to ponder | Ich dachte darüber nach und beschloss, das Auto zu kaufen.
+nachempfinden | To model | Der sechsbeinige Roboter ist der Amerikanischen Großschabe nachempfunden.
+nachgeraten | To take after (a parent or ancestor) | Der Sohn ist dem Vater sehr nachgeraten.
+nachhalten | To keep track of | Die Umsetzung dieser Maßnahmen wird durch die interne Kontrollsysteme nachgehalten.
+nachhalten | To keep, to last | Sein kenmerkendes Merkmal ist ein Geschmack, der lange nachhält.
+nachholen | To do (something) at a later time than planned, on a rescheduled date; to make up, catch up (on) | Normalerweise macht man das vorher, aber wir können es auch nachholen.
+nachholen | To get, fetch (someone or something) at another time or one more time | Ich nehme jetzt nur das Nötigste mit; den Rest hole ich später nach.
+nachhängen | To yearn for (something in one's past) | Es hat keinen Sinn, den alten Zeiten nachzuhängen.
+nachkaufen | To also buy (something someone else has bought) | Wow, die Marmelade schmeckt ja lecker! Die muss ich dir unbedingt nachkaufen.
+nachkommen | To come later; to come when others already have | Geht schon mal vor, ich komme nach.
+nachkommen | To keep up (with); to keep track (of) | Lauft mal etwas langsamer, ich komme kaum noch nach.
+nachkommen | To comply (with); to meet; to satisfy | Er kommt seinen ehelichen Verpflichtungen nicht nach.
+nachleben | To follow (to live one's life according to a role model or someone's teachings, or one's own calling) | Sie leben ihrem Vorbild nach.
+nachproduzieren | To reproduce | Einzelne Zellen des Immunsystems müssen ständig nachproduziert werden.
+nachsagen | To repeat something said by someone else; to echo; to follow someone's opinion | Er sagt mir alles nach.
+nachsagen | To say (something about someone, often something negative); to spread rumours about someone. | Man sagt ihm nach, geizig zu sein.
+nachsehen | To check, to look into, to investigate, to explore, to consider | Ich sehe nach, ob es ihr gut geht.
+nachsehen | To look at (something) as it moves away | Sehnsüchtig sah er dem Zug nach, bis er am Horizont verschwand.
+nachsinnen | To ponder (afterwards) | Je mehr ich darüber nachsann, desto klarer wurde es, dass wir alle einem Betrüger aufgesessen waren.
+nachtrauern | To mourn, to regret, to wish back | Du wirst doch nicht etwa diesem Clown nachtrauern? Der war eh nichts für dich.
+nachvollziehen | To understand, to comprehend (a line of thought, a development, a motivation; with a focus on how something derives from previous steps or conditions) | Es ist schade, dass er geht, aber ich kann seine Entscheidung nachvollziehen.
+nachzählen | To check, to count again (to repeat a count made by oneself or someone else to be more certain of its accuracy) | Ich habe nachgezählt, ein Helm fehlt.
+nahelegen | To indicate, to suggest (a specific explanation or conclusion) | Der Dieb hat keine verwertbaren Spuren hinterlassen. Das legt nahe, dass wir es mit einem Profi zu tun haben.
+nahelegen | To suggest, to recommend (a course of action to someone) | Ihm wurde nahegelegt, zurückzutreten.
+preisgeben | To abandon, forsake, relinquish, surrender | Das Haus war dem Verfall preisgegeben.
+ranlassen | To let someone make an attempt or have a turn | Jetzt lass mich mal ran!
+rausdrehen | To take out (a screw) | Ich habe die Sicherungen rausgedreht.
+rauslassen | To drop off | Sie können mich hier rauslassen.
+reinfallen | To fall into | Die Puppe ist in den Brunnen reingefallen.
+reinziehen | To consume, to watch, to read (a piece of media, especially when done with determination or fascination) | Ich habe mir gestern gleich die ganze Staffel reingezogen.
+reinziehen | To check out, to peep, to take a look at | Zieh dir mal das Video hier rein!
+rumkommen | To get around, to get about, to travel a lot | Der Mann ist rumgekommen, hat 'ne Menge gesehen, sein Leben gelebt.
+rumkönnen | To be able to avoid/get around something | Um diese Enscheidung können wir nicht rum.
+runterschauen | To look down (look in a downward direction) | Ich habe ins Loch runtergeschaut.
+runterschauen | To look down | Lass nicht zu, dass sie auf dich runterschauen.
+runterschlucken | To swallow | Er hat die Möhren mal ganz schnell runtergeschluckt.
+sattsehen | To have enough of seeing something beautiful | An dem wunderschönen Sternenmeer kann ich mich gar nicht sattsehen.
+stattfinden | To take place, to happen | Der Wettbewerb findet am Mittwoch statt.
+umbenennen | To rename | Swasiland wurde 2018 in Eswatini umbenannt.
+umkehren | To turn around | Ich glaube, es wäre besser, umzukehren.
+umkehren | To turn something around, to invert, to reverse | Und so kehrt man den Stromkreislauf um.
+umsteigen | To change, to interchange, to switch (from one means of transport to another) | Am Hauptbahnhof Zürich kann man umsteigen.
+umtopfen | To repot | Ich muss bald meinen Ficus umtopfen.
+umwerfen | To knock over | Sabine hat die Vase umgeworfen, als sie nach der Zeitung griff.
+umwerfen | To throw someone, to take aback, to stun | Diese Nachrichten warfen ihn um.
+umwerfen | To change something fundamentally, to overturn, to rethink | Jetzt müssen wir die ganze Planung umwerfen.
+umwerfen | To throw on | Ich werf' mir noch schnell einen Schal um und dann können wir los.
+unterdöppen | To immerse, submerge, duck; (especially) to duck someone else’s head under water | Die Kinder döppen sich im Schwimmbad gegenseitig unter.
+untergehen | To set (of a heavenly body: to disappear below the horizon) | Die Sonne ist untergegangen.
+untergehen | To fall, to go down (to be defeated) | Das Römische Imperium ist untergegangen.
+untergehen | To perish, to vanish | Er ist in der Menge untergegangen.
+untergehen | To be drowned out | Seine Stimme ging im Lärm unter.
+unterjubeln | To deceive someone into accepting or carrying something without their full knowledge, to plant something on someone | Die Polizei jubelte ihm die Drogen unter.
+unterkommen | To encounter, to come across someone or something | Ist dir sowas schon einmal untergekommen?
+untervermieten | To sublet, sublease | Ich untervermiete meine Wohnung.
+voranschreiten | To advance, to progress, to proceed | Die moderne Diagnostik von Darmpolypen ist weit vorangeschritten.
+vorausgehen | To precede, to go ahead | Die Mondsichel, die dem Neumond vorausgeht, ist die abnehmende Mondsichel.
+vorbehalten | To reserve something | Die Geschäftsleitung behält sich weitere Maßnahmen vor.
+vorbehalten | To be reserved | Die Benützung der Geräte ist Mitgliedern vorbehalten.
+vorbeigehen | To end; to pass (of a period of time) | Ich wünsche mir, dieser Moment ginge nie vorbei.
+vorbeikommen | To come over; to drop by | Möchten Sie auf einen Kaffee vorbeikommen?
+vorbeikommen | To get past, to go by | Irgendwie kam der Einbrecher am Schloss vorbei.
+vorbeikönnen | To be able to pass/get past someone or something | Kann ich bitte vorbei?
+vorbeireden | To talk past; to have a misunderstanding | Ich glaube, wir reden aneinander vorbei.
+vorbeireden | To argue without addressing the core matter; to miss the point | Er redet immer nur an den wirklichen Schwierigkeiten vorbei.
+vorbeischauen | To look past | Ich habe ihn gegrüßt, aber er hat einfach an mir vorbeigeschaut.
+vorbeischauen | To swing by, to visit briefly (especially if not at a specific time) | Deine Oma hat heute Nachmittag vorbeigeschaut.
+vorbeugen | To prevent, obviate | Manchen Infektionen kann man durch Impfungen vorbeugen.
+vordenken | To think ahead, anticipate, think for the future, be visionary | Ich hatte vorgedacht und für alle Kinder Ersatzkleidung eingepackt.
+vordenken | To think (something) first, to shape concepts about (something) | Wir können nur weiterdenken, was uns die großen Geister der Geschichte vorgedacht haben.
+vorfinden | To find; discover (after having arrived somewhere or opened sth.) | Was werden wir in ihrem Haus vorfinden?
+vorgeben | To pretend | Wir mussten vorgeben, lesbisch zu sein.
+vorgeben | To dictate, to predefine | US-Konzerne, die mit ihren Geschäftsmodellen die Regeln für alle anderen Unternehmen vorgeben.
+vorgehen | To go on ahead (in contrast to someone else temporarily staying behind) | Geh schonmal vor, ich komme auch gleich.
+vorgehen | To take precedence, to have a higher priority (e.g. of ideals) | Sicherheit geht vor!
+vorgehen | To go about a problem, to approach an issue (in a certain way, according to a specific strategy or guideline) | Wie wollen wir vorgehen?
+vorgehen | To crack down on, to take steps | Die Regierung ging brutal gegen die Opposition vor.
+vorhaben | To intend, to have (something) planned, to have (something) to do | Ich weiß, was du vorhast.
+vorhängen | To hang in front of | Weil die Türe so oft aufgebrochen wurde, müssen wir ein Schloss vorhängen.
+vorkommen | To appear, to occur (in a given location or situation) | Irene Adler ist eine der bemerkenswertesten Figuren in der Sherlock-Holmes-Serie, obwohl sie nur in einer einzigen Geschichte vorkommt.
+vorkommen | To occur, to happen (with some regularity) | Keine Sorge, sowas kommt ganz selten vor.
+vorkommen | To feel (oneself to be smart, stupid, clever, dumb, etc., at a specific point in time) | Ich komme mir wie ein Idiot vor.
+vorlassen | To let someone (in a queue, on the road etc.) go first | Würden Sie mich bitte vorlassen?
+vorlesen | To read (aloud) | Wenn ich nicht schlafen konnte, hat mein Vater mir immer Gutenachtgeschichten vorgelesen.
+vorliebnehmen | To make do with, to settle for | Der frühere Meister musste diesmal mit der Silbermedaille vorliebnehmen.
+vorliegen | To be available (of documentation/information) | Ihre Bewerbungsunterlagen liegen mir bereits vor.
+vorliegen | To be present, to be the case (of a specific type of situation) | Ich glaube, hier liegt ein Missverständnis vor.
+vormachen | To fool, to deceive | Mach dir nichts vor.
+vorsagen | To say something for someone else to repeat | Du musst nicht alles nachsagen, was er dir vorsagt.
+vorsagen | To say something aforehand, (especially) to reveal the answer to a posed question or problem (be it to spoil the quiz or to help someone) | Nicht vorsagen! Ich will das selber lösen.
+vorschweben | To be on one's mind [with dative ‘to someone’] (idiomatically translated by English have in mind with the dative object as the subject) | Schwebt dir schon etwas Bestimmtes vor?
+vorschützen | To feign, to make a pretext of | Keine Müdigkeit vorschützen!
+vorstehen | To head, to be in charge of | Er steht der Gemeindevertretung vor.
+vorstellen | To imagine, to envision | Ich kann's mir nicht vorstellen!
+vortragen | To carry or take up front | Diesen Stuhl brauch ich hier hinten nicht mehr. Würdest du ihn eben vortragen?
+vorwarnen | To forewarn, to warn in advance (especially of something pending or uncertain), to inform so as to allow for preparation | Der Chef ist auf dem Weg zu euch. Ich weiß nicht weshalb, aber ich wollte euch zur Sicherheit mal vorwarnen.
+vorwerfen | To accuse of, to reproach someone for something | Was ich dir vorwerfe? Ich werfe dir vor, dass du mich betrogen hast.
+vorzeigen | To show, to demonstrate, to produce (for inspection) | Er zeigte seinen Pass vor.
+vorziehen | To prefer, to favor | Ich ziehe Großstädte kleinen Dörfern vor.
+vorziehen | To move up, to move forward (cause a scheduled event to happen earlier) | Nächste Woche habe ich Urlaub, deshalb haben wir den Termin auf diese Woche vorgezogen.
+vorübergehen | To pass by, to pass over, to pass | Der Sturm geht vorüber.
+wahrnehmen | To keep or make it to an appointment | Ich konnte den Termin nicht wahrnehmen, weil ich krank war.
+wegbefördern | To move something away or out of the way | Kurz bevor der Ball die Torlinie überquerte, konnte ihn ein Verteidiger noch wegbefördern.
+wegbefördern | To promote someone in order to remove them from a particular position, to kick upstairs | Da man dem Beamten nichts nachweisen konnte, wurde er wegbefördert und zum Leiter eines andern Dezernats gemacht.
+wegbleiben | To stay away | Bleibt vom Hund weg!
+wegbringen | To move away, to take away | Ich brachte die Kartons weg, um sie loszuwerden.
+wegfahren | To drive away, to drive off | Mit ausdruckslosem Blick sah der Mann zu, wie das Auto wegfuhr.
+wegfahren | To drive away, take away with a vehicle | Lkws fahren den Schutt weg.
+weggehen | To go away, leave, scram | Ich bin hier nie weggegangen.
+wegjagen | To chase away, to chase off, to drive away | Die Stadt setzt jetzt Hunde ein, um die Gänse wegzujagen.
+wegkommen | To disappear | Der Hammer ist schon wieder weggekommen.
+wegkönnen | To be able to leave | Sie können bis auf Weiteres nicht weg.
+wegkönnen | To be permited to be disposed | Ist das Kunst oder kann das weg?
+weglaufen | To run away | Die Kinder sind vor dem Hund weggelaufen.
+wegstecken | To put away something | Komm, steck das Messer weg.
+wegstecken | To (be able to) take something, to withstand, to endure (an unpleasant experience, especially without complaint) | Sie steckt das locker weg.
+wehtun | [with dative] to hurt | Ich tue dir weh.
+wehtun | To hurt (to be painful) | Außerdem tut ihr der Arm weh.
+weismachen | To make someone believe something | Das machst du mir nicht weis!
+weitergeben | To pass on, to share | Unter keinen Umständen werden persönliche Angaben an Dritte weitergegeben.
+weiterkönnen | To be able to go on / continue | Mach eine kurze Pause, wenn du nicht mehr weiterkannst.
+weitersagen | To share (information by saying it), to pass on (a story, a piece of gossip, etc.) | Ich erzähle dir was, das darfst du aber keinem weitersagen!
+wettmachen | To make up for, to make good | Den Verlust hat er innerhalb weniger Tage wettgemacht.
+widerspiegeln | To reflect | Das Wasser spiegelte die Bäume wider. / Das Wasser widerspiegelte die Bäume.
+wiedergeben | To give back, to return (something to its rightful or previous owner) | Er hat mir das geliehene Geld wiedergegeben.
+zubewegen | To move toward, to approach | Am Horizont sehen wir einen grauen Punkt, der sich sehr schnell auf uns zubewegt.
+zueilen | To hurry towards | Ich eilte auf den Bahnhof zu, sodass ich den Zug nicht verpasste.
+zuflüstern | To whisper | Sie hat ihm ein Wort zugeflüstert bevor sie starb.
+zuführen | To lead (of a path, road, etc.) | Der Weg führt auf das Dorf zu.
+zugeben | To admit, confess (to own up to something) | Er hat zugegeben, dass es stimmte.
+zugeben | To add (to a mixture) | Wir müssen noch etwas Zucker zugeben.
+zugehen | To shut | Die Tür geht nicht zu.
+zugehen | To receive | Mir ist ein Brief zugegangen.
+zugehen | To approach sth. or so., to step up to someone, to walk towards | Wir gingen auf das Gebäude zu.
+zugehen | To take place in the expressed manner | Hier geht es aber wild zu.
+zugestehen | To concede | Du musst zugestehen, dass ich das sehr freundlich formuliert habe.
+zugreifen | To serve oneself, to help oneself | Bitte greifen Sie zu!
+zugreifen | To access, to read | Er kann auf diese Daten nicht direkt zugreifen.
+zugutehalten | To give credit, to grant, to make allowance for something, to be fair | Man muss der Mannschaft zugutehalten, dass sie nie aufgegeben hat.
+zuhaben | To be closed, keep closed | Der Laden hatte schon zu.
+zuhören | To listen | Hör mir zu.
+zukommen | To come towards, come up to; to approach | Eine Mitarbeiterin kam auf ihn zu.
+zulegen | To get (oneself), to acquire | Ich möchte mir ein Buch über Deutsch zulegen.
+zumuten | To demand, to expect | Man kann doch den Leuten diese Einschränkung nicht zumuten.
+zumuten | To put through (cause to endure) | Das muss ich dir leider zumuten.
+zumuten | To take on | Sie hat sich zu viel zugemutet.
+zuordnen | To assign, to allocate | Er wurde nach seiner Ankunft vorläufig der gelben Gruppe zugeordnet.
+zurückerstatten | To reimburse, to refund | Im Falle einer Stornierung wird der volle Betrag zurückerstattet.
+zurückfallen | To fall back; to fall backwards | Sie stemmte sich am Beckenrand hoch, doch dann fiel sie zurück ins Wasser.
+zurückfallen | To fall behind; to drop behind | Sie war lange in Führung, doch dann ist sie zurückgefallen.
+zurückfallen | To fall back, to relapse | Er fällt in seine alten Gewohnheiten zurück.
+zurückfallen | To be allotted (to someone) after others proved unable or declined | Und so fiel die Entscheidung auf mich zurück.
+zurückführen | To lead back (to somwhere; of paths, etc.) | Von dort führt kein Weg zurück.
+zurückführen | To ascribe, to attribute | Die Gründe dafür lassen sich auf geografische und historische Faktoren zurückführen.
+zurückkehren | To return | Aus dem Sand ist er gekommen, zum Sand kehrt er zurück.
+zurückkönnen | To be able to get back / go back / return | Nachdem die Straße geräumt war, konnten sie endlich zurück.
+zurückreichen | To reach back, to date back | Dieses Dokument reicht bis ins 18. Jahrhundert zurück.
+zurückreichen | To hand back, to pass back | Kannst du mir das Buch zurückreichen?
+zurückversetzen | To transfer back, to shift back (especially into a department or assignment one already occupied previously) | Nach der Untersuchung wurde der Polizeibeamte wieder in den aktiven Dienst zurückversetzt.
+zurückwollen | To want (to have) (something) back | Ich will mein Geld zurück!
+zusammenbrauen | To brew, to concoct (sometimes suggesting contempt or lack of skill) | Hast du dieses Zeug selbst zusammengebraut?
+zusammenbrauen | To brew (to be in a state of preparation; to be mixing, forming, or gathering) | Ein Sturm braute sich zusammen.
+zusammenlegen | To all pitch in (in order to pay for something) | Wenn wir zusammenlegen, könnte es für einen Wochenendtrip reichen.
+zusammenreißen | To pull oneself together | Reiß dich zusammen!
+zusammenschlagen | To close and lay aside (paper or the like), often with some vigour | Er schlug wütend die Zeitung zusammen.
+zusammenschlagen | To overwhelm, engulf, crash down over | Ihm war, als würde alles Unglück der Welt über ihm zusammenschlagen.
+zusammensetzen | To have a meeting for the purposes of coordination or planning | Ich muss mich mit Peter zusammensetzen, um das zu klären.
+zusammenzucken | To wince, cringe, shrink (out of fright) | Eine plötzliche Bewegung in ihrem Augenwinkel ließ sie zusammenzucken.
+zuschauen | To watch | Ich konnte nur entsetzt zuschauen, wie das Gebäude von den Flammen verzehrt wurde.
+zuschlagen | To avail oneself of one’s muscular power and direct it to a striking face | Die drohen nicht, die schlagen gleich zu.
+zuschlagen | To take one’s chance, to commence to act provided the sudden opportunity | Als er hörte, dass die Lautsprecher um 20 % verbilligt waren, hat er gleich zugeschlagen.
+zuschlagen | To slam, to whack in such a fashion that it is afterwards closed | Dass er sie deshalb gehörig schurigelte, konnte sie nicht ertragen und schlug einfach die Tür zu.
+zuschlagen | By continuous strikes or blows with an instrument achieve that a thing is afterwards sealed or locked | Daraufhin schickte er sich an, die Kiste mithilfe von Hammer und Nägeln zuzuschlagen.
+zuschneien | To cover in snow | Das Dorf war völlig zugeschneit.
+zuschneien | To snow in | Der Polarsturm schneite das Land zu.
+zusehen | To watch | Ich kann dir von hier aus zusehen.
+zusehen | To watch out, to take care; to make sure, to see to it | Achtung! Sieh zu, wo du stehst.
+zusetzen | To add | Dem Wasser wird Kalzium zugesetzt.
+zusetzen | To give or expend something from one’s reserves | Im Notfall können wir noch etwas zusetzen.
+zusetzen | To become clogged | Das Rohr hat sich zugesetzt.
+zusetzen | To badger, to afflict (with words or physically) | Sie setzt ihm ganz schön zu.
+zuspielen | To play (a recording during a programme) | Wir spielen jetzt das Originalinterview unserer Korrespondentin in Moskau zu.
+zusprechen | To grant | Das Gericht sprach den Kindern das Erbe zu.
+zustimmen | To agree | Der Feind hat einem Treffen zugestimmt.
+zustimmen | To agree with, to be in accord with | Da stimme ich dir zu.
+zustimmen | To agree | Danke, dass Sie zugestimmt haben, mich zu treffen.
+zustoßen | To happen to (especially something bad) | Mein Gott, wenn ihm etwas zugestoßen ist?
+zutrauen | To think [with dative ‘someone’] capable | Ich traue mir den Sieg zu.
+zutrauen | Not to put it past [with dative ‘someone’] to do | Ich traue mir einen Mord zu.
+zutrauen | To have (a specified degree of) confidence | Ich traue ihm wenig zu.
+zuvorkommen | To pre-empt, to anticipate | Ich wollte das letzte Stück Pizza essen, aber meine Schwester ist mir zuvorgekommen.
+zuwachsen | To (involuntarily, haphazardly) happen to become the responsibility (of someone) | Uns sind neue Aufgaben zugewachsen.
+zuziehen | To become cloudy; to cloud over | Es zieht sich zu.
+überschreiben | To make over; to sign over (property) | Das Haus hatte er schon Jahre vor seinem Tod seiner Tochter überschrieben.
+überschreiben | To title; to provide something with a heading | Der Artikel ist überschrieben mit „Tödlicher Irrtum“.
+überschreiben | To write over something; to overwrite | Der mit Bleistift geschriebene Text war mit Tinte überschrieben worden.
+überschreiben | To overwrite | Um Daten endgültig zu löschen, muss man sie gezielt mit andern überschreiben.

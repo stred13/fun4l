@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class GrammarRule {
 
-	/** A slug such as past-perfect, the same as in the analyzer. */
+	/** A slug such as past-perfect or de-perfekt, the same as in the analyzer. */
 	@Id
 	private String id;
 
@@ -38,7 +38,7 @@ public class GrammarRule {
 	/** For example Past, or null if the category has no parts. */
 	private String subcategory;
 
-	/** The order in the catalog. */
+	/** The order in the catalog of the language. */
 	private int position;
 
 	/** Takes over everything that the learner cannot edit. */

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Page, type RuleDetail, type RuleExample } from '../api'
+import { useLanguageOf } from '../language'
 import { Link, useLocation } from '../router'
 import { Pager } from '../Pager'
 import { SentenceText, spansOf } from '../SentenceText'
@@ -9,6 +10,7 @@ export function RulePage({ id }: { id: string }) {
   const { data: rule, error, setData } = useLoad<RuleDetail>(`/rules/${id}`)
   const [editing, setEditing] = useState(false)
   useTitle(rule?.name ?? 'Rule')
+  useLanguageOf(rule)
   if (!rule) return <Loading error={error} />
   return (
     <>

@@ -32,8 +32,6 @@ public class TextService {
 
 	private static final Logger log = LoggerFactory.getLogger(TextService.class);
 
-	static final String LANGUAGE = "en";
-
 	static final int MAX_LENGTH = 10_000;
 
 	private static final int PAGE_SIZE = 20;
@@ -63,8 +61,8 @@ public class TextService {
 	}
 
 	/** Shows what saving the text would find. Nothing is saved. */
-	public TextViews.Preview preview(String content) {
-		var text = new Text(LANGUAGE, joinAccents(content), null, null, null);
+	public TextViews.Preview preview(String language, String content) {
+		var text = new Text(language, joinAccents(content), null, null, null);
 		Analysis analysis = analyzer.analyze(text.getLanguage(), text.getContent());
 		text.apply(analysis, catalogFor(analysis));
 		return TextViews.Preview.of(text, phrases);
@@ -73,19 +71,21 @@ public class TextService {
 	/**
 	 * Saves the text even if it cannot be analyzed now. The status shows what happened.
 	 *
-	 * @param collectionId null for the default collection
+	 * @param language null for the language of the collection
+	 * @param collectionId null for the default collection of the language
 	 */
-	public TextViews.Detail create(String content, String note, String source, Long collectionId) {
+	public TextViews.Detail create(String language, String content, String note, String source, Long collectionId) {
+		var collection = collections.target(collectionId, language);
 		long id = texts
-			.save(new Text(LANGUAGE, joinAccents(content), emptyToNull(note), emptyToNull(source),
-					collections.idOrDefault(collectionId)))
+			.save(new Text(collection.language(), joinAccents(content), emptyToNull(note), emptyToNull(source),
+					collection.id()))
 			.getId();
 		return analyzeIfPossible(id);
 	}
 
 	/** Saves a long text as several texts without analyzing them. Returns how many. */
-	public int createParts(String content, String note, String source, Long collectionId) {
-		long collection = collections.idOrDefault(collectionId);
+	public int createParts(String language, String content, String note, String source, Long collectionId) {
+		var collection = collections.target(collectionId, language);
 		List<String> parts = LongText.split(joinAccents(content), MAX_LENGTH);
 		var saved = new ArrayList<Text>();
 		// The newest text is the first in the list, so the first part is saved last.
@@ -94,16 +94,17 @@ public class TextService {
 			String partSource = Stream.of(source == null ? "" : source.strip(), part)
 				.filter(text -> !text.isEmpty())
 				.collect(Collectors.joining(", "));
-			saved.add(new Text(LANGUAGE, parts.get(i - 1), emptyToNull(note), emptyToNull(partSource), collection));
+			saved.add(new Text(collection.language(), parts.get(i - 1), emptyToNull(note), emptyToNull(partSource),
+					collection.id()));
 		}
 		texts.saveAll(saved);
 		return saved.size();
 	}
 
-	/** @param collectionId null for the texts of all collections */
-	public PageView<TextViews.Summary> list(Long collectionId, int page) {
+	/** @param collectionId null for the texts of all collections of the language */
+	public PageView<TextViews.Summary> list(Long collectionId, String language, int page) {
 		var request = PageRequest.of(page, PAGE_SIZE, NEWEST_FIRST);
-		var found = collectionId == null ? texts.findAll(request) : texts.findByCollectionId(collectionId, request);
+		var found = collectionId == null ? texts.findByLanguage(language, request) : texts.findByCollectionId(collectionId, request);
 		return PageView.of(found.map(TextViews.Summary::of));
 	}
 
@@ -152,7 +153,7 @@ public class TextService {
 				text.setSource(emptyToNull(source));
 			}
 			if (collectionId != null) {
-				text.setCollectionId(collections.idOrDefault(collectionId));
+				text.setCollectionId(collections.target(collectionId, text.getLanguage()).id());
 			}
 			if (content == null || content.equals(text.getContent())) {
 				return false;

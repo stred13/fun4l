@@ -29,7 +29,7 @@ test('the front page shows my collections, and I can create one', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Create' }))
   await screen.findByRole('heading', { name: 'Film' })
   await screen.findByText(/has no cards yet/)
-  expect(calls.find((call) => call.method === 'POST')!.body).toEqual({ name: 'Film' })
+  expect(calls.find((call) => call.method === 'POST')!.body).toEqual({ name: 'Film', language: 'en' })
 })
 
 const opened = {

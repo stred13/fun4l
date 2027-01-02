@@ -1,0 +1,202 @@
+# Written for this app, because the Wiktionary file does not have them.
+# One meaning per line: phrase | definition | example
+abbauen | To take something apart, or to make it less. | Nach dem Urlaub bauen wir das Zelt wieder ab.
+abheben | To take money out of a bank account. | Ich muss noch Geld abheben.
+abheben | To leave the ground, of a plane. | Das Flugzeug hebt in zehn Minuten ab.
+ablaufen | To stop being valid. | Mein Pass läuft im Mai ab.
+ablaufen | To happen in a certain way. | Wie läuft die Prüfung ab?
+ablenken | To take someone's attention away. | Die Musik lenkt mich von der Arbeit ab.
+abreisen | To leave at the start of a journey or at the end of a stay. | Die Gäste reisen morgen früh ab.
+abreißen | To pull down a building. | Man reißt das alte Haus bald ab.
+abschaffen | To end a rule or a custom. | Viele Länder haben die Todesstrafe abgeschafft.
+abschicken | To send a letter, a message or a parcel. | Ich habe den Brief gestern abgeschickt.
+abstürzen | To fall from a great height. | Das Flugzeug ist über dem Meer abgestürzt.
+abstürzen | To stop working suddenly, of a computer. | Mein Computer stürzt ständig ab.
+abwaschen | To wash the dishes. | Wer wäscht heute ab?
+anbauen | To grow plants as food. | Die Bauern bauen hier Kartoffeln an.
+anbauen | To add a part to a building. | Wir wollen eine Garage anbauen.
+anfertigen | To make something by hand or for a special use. | Der Tischler fertigt den Schrank selbst an.
+anklopfen | To knock on a door. | Bitte klopfen Sie an, bevor Sie hereinkommen.
+anlassen | To keep clothes on, or to leave something switched on. | Lass die Jacke an, es ist kalt.
+anmerken | To notice from the way someone acts. | Man merkt ihm seine Angst nicht an.
+anprobieren | To put on clothes to see if they fit. | Darf ich diese Hose anprobieren?
+anschauen | To look at or watch something. | Wir schauen uns heute Abend einen Film an.
+anschnallen | To fasten a seat belt. | Im Auto schnalle ich mich immer an.
+anschreien | To shout at someone. | Schrei mich nicht an!
+anstecken | To give someone an illness. | Er hat die ganze Klasse mit seiner Grippe angesteckt.
+anstellen | To switch on a machine. | Stell bitte die Heizung an.
+anstellen | To give someone a job. | Die Firma stellt zwei neue Leute an.
+anstellen | To stand in a queue. | Sie stellt sich hinten an.
+antun | To do something bad to someone. | Wie konntest du ihr das antun?
+anvertrauen | To tell someone a secret, or to give them something to look after. | Sie vertraute mir ihr Geheimnis an.
+anwenden | To use a method or a rule. | Wir wenden hier eine neue Methode an.
+anzeigen | To report someone to the police. | Er zeigte den Dieb bei der Polizei an.
+anzeigen | To show a value or some information. | Das Thermometer zeigt dreißig Grad an.
+anzünden | To make something burn. | Sie zündet eine Kerze an.
+aufbewahren | To keep something in a safe place. | Wo bewahrst du deine Briefe auf?
+aufbleiben | To stay awake and not go to bed. | Die Kinder bleiben heute länger auf.
+aufessen | To eat all of something. | Iss bitte deinen Teller auf!
+auffordern | To ask someone firmly to do something. | Die Polizei forderte ihn auf, stehen zu bleiben.
+aufhalten | To stop or delay someone. | Ich will dich nicht lange aufhalten.
+aufhalten | To be or stay in a place. | Sie hält sich gerade in Berlin auf.
+aufhängen | To put something on a wall, a hook or a line. | Wir hängen das Bild über dem Sofa auf.
+aufholen | To get closer to someone who is ahead. | Der Läufer holte in der letzten Runde auf.
+aufklären | To find out the truth about something. | Die Polizei klärte den Fall schnell auf.
+aufladen | To fill a battery with electricity. | Ich muss mein Handy aufladen.
+auflegen | To end a phone call. | Sie legte auf, ohne sich zu verabschieden.
+auflösen | To solve a puzzle, or to bring something to an end. | Am Ende löst der Film das Rätsel auf.
+aufmuntern | To make someone feel happier. | Ihre Freunde muntern sie immer wieder auf.
+aufräumen | To put things back in their places. | Räum bitte dein Zimmer auf!
+aufregen | To make someone angry or excited. | Reg dich nicht so auf!
+aufschieben | To do something later than planned. | Er schiebt die Arbeit immer wieder auf.
+aufschlagen | To open a book. | Schlagt bitte das Buch auf Seite zehn auf.
+aufsetzen | To put something on your head or your nose. | Setz deine Mütze auf, es ist kalt!
+aufstehen | To get out of bed. | Ich stehe jeden Tag um sechs Uhr auf.
+aufstehen | To get up from a chair or from the ground. | Der alte Mann stand langsam auf.
+aufstellen | To put something in its place so that it stands. | Im Dezember stellen wir einen Weihnachtsbaum auf.
+aufteilen | To divide something into parts. | Wir teilen die Kosten unter uns auf.
+aufwärmen | To make food or your body warm again. | Ich wärme die Suppe in der Küche auf.
+aufwecken | To make someone stop sleeping. | Der Lärm hat das Baby aufgeweckt.
+ausbrechen | To start suddenly, of a fire, an illness or a war. | In der Küche brach ein Feuer aus.
+ausbrechen | To escape from a prison. | Zwei Gefangene sind in der Nacht ausgebrochen.
+ausfallen | To not take place. | Heute fällt der Unterricht aus.
+ausfüllen | To write the answers on a form. | Der Gast füllt das Formular aus.
+auslachen | To laugh at someone in an unkind way. | Die anderen Kinder lachten ihn aus.
+auslösen | To make something start. | Der Rauch löste den Alarm aus.
+ausmachen | To switch something off. | Mach bitte das Licht aus!
+ausmachen | To matter to someone. | Die Kälte macht mir nichts aus.
+ausnutzen | To use someone or something for your own good. | Er nutzt seine Freunde nur aus.
+auspacken | To take things out of a bag or out of their paper. | Die Kinder packen ihre Geschenke aus.
+ausreichen | To be enough. | Das Geld reicht für den ganzen Monat aus.
+ausruhen | To rest. | Ruh dich nach der Arbeit ein bisschen aus.
+ausrutschen | To lose your balance on something smooth. | Sie ist auf dem Eis ausgerutscht.
+ausschalten | To switch something off. | Schalte den Computer aus, bevor du gehst.
+ausschließen | To decide that something is not possible, or to leave someone out. | Die Polizei schließt einen Unfall aus.
+aussteigen | To get out of a car, a bus or a train. | Wir steigen an der nächsten Haltestelle aus.
+aussterben | To stop existing, of a kind of animal or plant. | Viele Tierarten sterben bald aus.
+ausstellen | To show art or goods to the public. | Das Museum stellt seine Bilder aus.
+austauschen | To give something and get something else for it. | Die Schüler tauschen ihre Adressen aus.
+ausüben | To do a job or a sport. | Welchen Beruf üben Sie aus?
+auswählen | To choose from several things. | Wählen Sie bitte eine Antwort aus.
+beitragen | To help to make something happen. | Jeder trägt etwas zum Erfolg bei.
+bekanntgeben | To tell the public. | Der Lehrer gibt morgen die Noten bekannt.
+bereitstellen | To make something ready for use. | Die Stadt stellt neue Räume bereit.
+dalassen | To leave something where it is. | Du kannst deinen Koffer gern dalassen.
+darstellen | To show or describe something. | Das Bild stellt einen alten Hafen dar.
+durchhalten | To go on to the end although it is hard. | Halten Sie noch ein bisschen durch!
+durchlesen | To read something from beginning to end. | Lies den Vertrag genau durch!
+durchsetzen | To make others accept what you want. | Sie setzt sich im Beruf gut durch.
+einatmen | To take air into your lungs. | Atmen Sie tief ein!
+einbauen | To put something in so that it becomes a part. | Der Mechaniker baut einen neuen Motor ein.
+einfügen | To put something into a text or between other things. | Füge hier ein neues Bild ein.
+einholen | To reach someone who was ahead of you. | Ich habe sie kurz vor dem Ziel eingeholt.
+einkaufen | To buy things, mostly food. | Samstags kaufen wir immer auf dem Markt ein.
+einmischen | To get involved in something that is not your business. | Misch dich nicht in meine Angelegenheiten ein!
+einreichen | To hand in a form or a piece of work. | Sie reichte ihre Kündigung ein.
+einschalten | To switch something on. | Schaltest du bitte das Radio ein?
+einschenken | To pour a drink. | Der Kellner schenkte uns Wein ein.
+einschränken | To make something smaller or less free. | Der Arzt sagt, ich soll das Rauchen einschränken.
+einsteigen | To get into a car, a bus or a train. | Steigen Sie bitte schnell ein!
+einstürzen | To fall down, of a building. | Die alte Brücke ist plötzlich eingestürzt.
+eintragen | To write a name or a fact in a list. | Trag deinen Namen in die Liste ein.
+eintreffen | To arrive. | Der Zug trifft um acht Uhr ein.
+einwandern | To come to live in another country. | Ihre Großeltern wanderten aus Polen ein.
+einzahlen | To put money into a bank account. | Ich zahle jeden Monat hundert Euro ein.
+fernsehen | To watch television. | Abends sehen wir oft fern.
+fertigstellen | To finish making something. | Die Arbeiter stellten das Haus im Herbst fertig.
+fortgehen | To go away. | Er ging fort, ohne ein Wort zu sagen.
+freilassen | To let a person or an animal go free. | Sie ließen den Vogel wieder frei.
+freihalten | To keep a place or a time free. | Ich halte dir einen Platz frei.
+heimkommen | To come home. | Wann kommst du heute Abend heim?
+herausfinden | To learn a fact that you did not know. | Wir müssen herausfinden, wer das war.
+herausgeben | To publish a book or a newspaper. | Der Verlag gibt jedes Jahr fünfzig Bücher heraus.
+herauskommen | To come out, or to become known. | Die Wahrheit kam erst später heraus.
+herausstellen | To become clear in the end. | Die Geschichte stellte sich als falsch heraus.
+hereinkommen | To come into a room or a house. | Kommen Sie bitte herein!
+hereinlassen | To let someone come in. | Lass die Katze nicht herein!
+hereinlegen | To trick someone. | Der Verkäufer hat uns hereingelegt.
+herstellen | To make goods. | Die Fabrik stellt Möbel her.
+herumlaufen | To walk or run around. | Die Kinder laufen im Garten herum.
+herunterfallen | To fall down from somewhere. | Pass auf, dass die Vase nicht herunterfällt.
+herunterladen | To copy a file from the internet. | Ich lade gerade das Programm herunter.
+hervorrufen | To cause something. | Seine Rede rief großen Ärger hervor.
+hierbleiben | To stay here. | Bleib doch noch ein bisschen hier!
+hinausgehen | To go out of a room or a house. | Er ging hinaus und schloss die Tür.
+hineingehen | To go into a place. | Gehen wir hinein, es regnet!
+hinfallen | To fall to the ground. | Das Kind fiel hin und weinte.
+hinkriegen | To manage to do something (informal). | Keine Sorge, das kriegen wir schon hin!
+hinstellen | To put something down so that it stands. | Stell die Tasche einfach dort hin.
+kaputtgehen | To break, or to stop working. | Meine Waschmaschine ist gestern kaputtgegangen.
+kaputtmachen | To break something. | Mach das Spielzeug nicht kaputt!
+klarstellen | To say something clearly so that nobody gets it wrong. | Der Chef stellt klar, dass niemand gehen muss.
+kennenlernen | To meet someone for the first time, or to get to know them. | Wir haben uns in der Schule kennengelernt.
+losfahren | To start driving or travelling. | Wir fahren morgen um fünf Uhr los.
+losgehen | To start, or to start walking. | Das Konzert geht gleich los.
+loslassen | To stop holding something. | Lass meine Hand nicht los!
+mitspielen | To join a game. | Spielst du bei uns mit?
+mitgehen | To go with someone. | Ich gehe zum Bahnhof, gehst du mit?
+nachgeben | To stop saying no. | Am Ende gab der Vater nach.
+nachlassen | To become less strong. | Der Regen lässt langsam nach.
+nachmachen | To copy what someone does. | Der kleine Bruder macht alles nach.
+nachschauen | To look in order to find out. | Schau mal nach, ob die Tür zu ist.
+nachschlagen | To look something up in a book. | Ich schlage das Wort im Wörterbuch nach.
+nachweisen | To show that something is true. | Man konnte ihm die Tat nicht nachweisen.
+niederlassen | To start to live or work in a place. | Die Familie ließ sich in Hamburg nieder.
+rausgehen | To go outside (informal). | Geh doch mal raus, die Sonne scheint!
+reinkommen | To come in (informal). | Komm rein und setz dich!
+saubermachen | To clean. | Am Samstag machen wir die Wohnung sauber.
+schiefgehen | To go wrong. | Heute geht alles schief.
+sicherstellen | To make sure. | Bitte stellen Sie sicher, dass alle Fenster zu sind.
+teilnehmen | To take part in something. | Zwanzig Schüler nehmen am Kurs teil.
+umbringen | To kill someone. | Im Film bringt der Gärtner den Grafen um.
+umdrehen | To turn to the other side, or to turn around. | Dreh das Blatt bitte um.
+umsehen | To look around. | Ich sehe mich hier nur ein bisschen um.
+umsetzen | To make a plan real. | Jetzt setzen wir unsere Ideen um.
+umtauschen | To take something back to a shop and get another thing. | Kann ich die Schuhe umtauschen?
+umziehen | To move to another home. | Wir ziehen im Sommer nach Köln um.
+umziehen | To change your clothes. | Ich ziehe mich nur schnell um.
+vorankommen | To make progress. | Die Arbeit kommt gut voran.
+voraussagen | To say what will happen. | Niemand konnte das Ergebnis voraussagen.
+voraussetzen | To need something first, or to take it as true. | Die Stelle setzt gute Deutschkenntnisse voraus.
+vorbeifahren | To drive past. | Der Bus fuhr einfach an uns vorbei.
+vorbereiten | To get something or someone ready. | Sie bereitet ein Essen für zehn Gäste vor.
+vorhersagen | To say what will happen. | Der Wetterbericht sagt Schnee vorher.
+vorlegen | To show a document to someone who has to check it. | Legen Sie bitte Ihren Ausweis vor.
+vornehmen | To decide that you will do something. | Ich nehme mir vor, mehr Sport zu machen.
+vorschlagen | To say an idea for others to think about. | Ich schlage vor, dass wir morgen weitermachen.
+vorschreiben | To say what someone must do. | Das Gesetz schreibt einen Helm vor.
+vorsehen | To plan something. | Der Plan sieht drei Pausen vor.
+vortäuschen | To pretend something. | Er täuschte eine Krankheit vor.
+wegnehmen | To take something from someone. | Nimm dem Hund den Knochen nicht weg!
+wegräumen | To put something away. | Räumt bitte eure Spielsachen weg!
+wegwerfen | To throw something away. | Wirf die Flasche nicht weg!
+weiterarbeiten | To go on working. | Nach der Pause arbeiten wir weiter.
+weitergehen | To go on walking, or to go on. | So kann es nicht weitergehen.
+weitermachen | To go on doing something. | Mach ruhig weiter, ich warte.
+wiedererkennen | To know someone or something again. | Nach zwanzig Jahren erkannte ich ihn kaum wieder.
+wiederfinden | To find something that was lost. | Ich habe meinen Schlüssel endlich wiedergefunden.
+wiederkommen | To come back. | Wann kommst du wieder?
+wiedersehen | To see someone again. | Wir sehen uns im Sommer wieder.
+zubereiten | To make a meal. | Mein Vater bereitet das Frühstück zu.
+zufügen | To cause someone pain or harm. | Der Sturm fügte dem Dorf großen Schaden zu.
+zulassen | To allow something to happen. | Das lasse ich nicht zu!
+zumachen | To close something. | Mach bitte das Fenster zu!
+zunehmen | To become more, or to get heavier. | Ich habe im Urlaub drei Kilo zugenommen.
+zurechtkommen | To manage something without help. | Kommst du allein zurecht?
+zurückbekommen | To get something back. | Ich bekam mein Geld nicht zurück.
+zurückbringen | To take something back to where it was. | Bring das Buch bitte morgen zurück.
+zurückfahren | To drive or travel back. | Wir fahren am Sonntag zurück.
+zurückgeben | To give something back. | Gib mir bitte meinen Stift zurück!
+zurückgehen | To go back, or to become less. | Die Zahl der Unfälle geht zurück.
+zurückhalten | To not say or do what you would like to. | Bei diesem Thema halte ich mich lieber zurück.
+zurückkommen | To come back. | Sie kommt erst am Montag aus dem Urlaub zurück.
+zurücklassen | To leave someone or something behind. | Sie mussten ihren Hund zurücklassen.
+zurückrufen | To call someone back on the phone. | Kann ich dich später zurückrufen?
+zurücktreten | To leave an important job. | Der Minister trat gestern zurück.
+zurückzahlen | To pay money back. | Ich zahle dir das Geld nächste Woche zurück.
+zusagen | To say that you will come or do something. | Alle Gäste haben schon zugesagt.
+zusammenarbeiten | To work together. | Die beiden Firmen arbeiten seit Jahren zusammen.
+zusammenfassen | To say the most important points in a few words. | Fassen Sie den Text in drei Sätzen zusammen.
+zusammenhalten | To help each other in hard times. | In schweren Zeiten hält unsere Familie zusammen.
+zusammenleben | To live together. | Sie leben schon lange zusammen.
+zusammenstoßen | To crash into each other. | Zwei Autos stießen auf der Kreuzung zusammen.

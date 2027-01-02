@@ -9,10 +9,11 @@ public interface SearchService {
 
 	/**
 	 * @param query plain words, never a query language
+	 * @param language finds only sentences, rules and words of this language
 	 * @param ruleId shows only sentences with this rule, or null for all
 	 * @param page the page of sentences, starting at 0
 	 */
-	Results search(String query, String ruleId, int page);
+	Results search(String query, String language, String ruleId, int page);
 
 	/** @param similarOnly nothing matched, so the sentences only contain similar words */
 	record Results(PageView<SentenceHit> sentences, boolean similarOnly, List<RuleHit> rules,

@@ -1,11 +1,12 @@
 import { useLoad, type RuleSummary } from '../api'
+import { inLanguage, useLanguage } from '../language'
 import { Link } from '../router'
 import { groupRules } from '../rule-groups'
 import { Loading, useTitle } from '../ui'
 
 export function RulesPage() {
   useTitle('Rules')
-  const { data: rules, error } = useLoad<RuleSummary[]>('/rules')
+  const { data: rules, error } = useLoad<RuleSummary[]>(inLanguage('/rules', useLanguage()))
   if (!rules) return <Loading error={error} />
   const categories = groupRules(rules)
   return (

@@ -17,12 +17,8 @@ import java.util.PriorityQueue;
 import java.util.Set;
 
 import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream;
-import org.springframework.core.annotation.Order;
-import org.springframework.stereotype.Component;
 
 /** Short sentences. Two million of them are too many to browse, so the library takes some for every topic. */
-@Component
-@Order(1)
 class TatoebaSource implements LibrarySource {
 
 	static final int PER_TOPIC = 1_540;
@@ -35,13 +31,20 @@ class TatoebaSource implements LibrarySource {
 	private static final Comparator<Candidate> BEST_FIRST = Comparator.comparing((Candidate c) -> !c.tagged())
 		.thenComparing(Candidate::order);
 
-	private final LibraryTopics topics;
+	private final String id;
 
-	private final String url;
+	private final String language;
 
-	TatoebaSource(LibraryTopics topics, LibraryProperties properties) {
-		this.topics = topics;
-		this.url = properties.tatoebaUrl();
+	private final LibraryTopics.Labels topics;
+
+	private final String files;
+
+	/** @param files where the files are, up to the part of the name that both have */
+	TatoebaSource(String id, String language, LibraryTopics topics, String files) {
+		this.id = id;
+		this.language = language;
+		this.topics = topics.of(language);
+		this.files = files;
 	}
 
 	private record Candidate(long id, String topic, String text, boolean tagged) {
@@ -55,7 +58,12 @@ class TatoebaSource implements LibrarySource {
 
 	@Override
 	public String id() {
-		return "tatoeba";
+		return id;
+	}
+
+	@Override
+	public String language() {
+		return language;
 	}
 
 	@Override
@@ -90,8 +98,8 @@ class TatoebaSource implements LibrarySource {
 
 	@Override
 	public List<Item> load(Downloader downloader) throws IOException {
-		Path tagFile = downloader.download(url + "/eng_tags.tsv.bz2");
-		Path sentenceFile = downloader.download(url + "/eng_sentences.tsv.bz2");
+		Path tagFile = downloader.download(files + "_tags.tsv.bz2");
+		Path sentenceFile = downloader.download(files + "_sentences.tsv.bz2");
 
 		var topicsById = new HashMap<Long, Set<String>>();
 		var excluded = new HashSet<Long>();

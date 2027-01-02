@@ -21,8 +21,8 @@ public class RuleService {
 		this.rules = rules;
 	}
 
-	public List<RuleViews.Summary> list() {
-		return rules.findAllWithExampleCount();
+	public List<RuleViews.Summary> list(String language) {
+		return rules.findAllWithExampleCount(language);
 	}
 
 	public RuleViews.Detail get(String id) {

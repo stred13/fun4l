@@ -9,12 +9,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Every text is in exactly one collection. */
+import com.fun4l.langrot_backend.Language;
+
+/** Every text is in exactly one collection, and every collection has one language. */
 @Service
 public class CollectionService {
 
 	private static final String SELECT = """
-			SELECT c.id, c.name, c.is_default, (SELECT count(*) FROM text t WHERE t.collection_id = c.id) AS texts
+			SELECT c.id, c.language, c.name, c.is_default, (SELECT count(*) FROM text t WHERE t.collection_id = c.id) AS texts
 			FROM collection c
 			""";
 
@@ -25,7 +27,7 @@ public class CollectionService {
 	}
 
 	/** @param texts the number of texts */
-	public record Collection(long id, String name, boolean isDefault, long texts) {
+	public record Collection(long id, String language, String name, boolean isDefault, long texts) {
 	}
 
 	/** What happens to the texts of a deleted collection. */
@@ -35,8 +37,11 @@ public class CollectionService {
 
 	}
 
-	List<Collection> list() {
-		return jdbc.sql(SELECT + " ORDER BY c.is_default DESC, lower(c.name)").query(Collection.class).list();
+	List<Collection> list(String language) {
+		return jdbc.sql(SELECT + " WHERE c.language = :language ORDER BY c.is_default DESC, lower(c.name)")
+			.param("language", language)
+			.query(Collection.class)
+			.list();
 	}
 
 	public Collection get(long id) {
@@ -47,18 +52,35 @@ public class CollectionService {
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no collection with id " + id + "."));
 	}
 
-	/** Null means the default collection. */
-	public long idOrDefault(Long id) {
-		return id == null ? defaultId() : get(id).id();
+	/**
+	 * Where a text goes.
+	 *
+	 * @param id null for the default collection of the language
+	 * @param language the language of the text, or null to take the one of the collection
+	 */
+	public Collection target(Long id, String language) {
+		if (id == null) {
+			return get(defaultId(Language.orDefault(language)));
+		}
+		Collection collection = get(id);
+		if (language != null && !language.equals(collection.language())) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"The collection “" + collection.name() + "” is for another language.");
+		}
+		return collection;
 	}
 
-	private long defaultId() {
-		return jdbc.sql("SELECT id FROM collection WHERE is_default").query(Long.class).single();
+	private long defaultId(String language) {
+		return jdbc.sql("SELECT id FROM collection WHERE is_default AND language = :language")
+			.param("language", language)
+			.query(Long.class)
+			.single();
 	}
 
-	Collection add(String name) {
+	Collection add(String name, String language) {
 		try {
-			return get(jdbc.sql("INSERT INTO collection (name) VALUES (:name) RETURNING id")
+			return get(jdbc.sql("INSERT INTO collection (language, name) VALUES (:language, :name) RETURNING id")
+				.param("language", language)
 				.param("name", name.strip())
 				.query(Long.class)
 				.single());
@@ -69,12 +91,13 @@ public class CollectionService {
 	}
 
 	/** The collection with this name, in upper or lower case. It is created if I do not have it. */
-	public long findOrAdd(String name) {
-		return jdbc.sql("SELECT id FROM collection WHERE lower(name) = lower(:name)")
+	public long findOrAdd(String name, String language) {
+		return jdbc.sql("SELECT id FROM collection WHERE language = :language AND lower(name) = lower(:name)")
+			.param("language", language)
 			.param("name", name)
 			.query(Long.class)
 			.optional()
-			.orElseGet(() -> add(name).id());
+			.orElseGet(() -> add(name, language).id());
 	}
 
 	Collection rename(long id, String name) {
@@ -94,7 +117,8 @@ public class CollectionService {
 
 	@Transactional
 	void delete(long id, Texts texts) {
-		if (get(id).isDefault()) {
+		Collection collection = get(id);
+		if (collection.isDefault()) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "The default collection cannot be deleted.");
 		}
 		// No text can come into the collection after this lock.
@@ -104,7 +128,7 @@ public class CollectionService {
 		}
 		else {
 			jdbc.sql("UPDATE text SET collection_id = :target WHERE collection_id = :id")
-				.param("target", defaultId())
+				.param("target", defaultId(collection.language()))
 				.param("id", id)
 				.update();
 		}

@@ -54,19 +54,21 @@ public class TextImportService {
 
 	/**
 	 * New texts go into the collection with the name of their deck, which is created if I do not have it. Without a deck
-	 * they go into the given collection, or into the default one if it is null. Texts that I already have stay where they
-	 * are.
+	 * they go into the given collection, or into the default one if it is null. Texts that I already have in this language
+	 * stay where they are.
+	 *
+	 * @param language null for the language of the collection
 	 */
 	@Transactional
-	public Result importFile(byte[] file, Duplicates duplicates, Long collectionId) {
-		long collection = collections.idOrDefault(collectionId);
+	public Result importFile(byte[] file, Duplicates duplicates, Long collectionId, String language) {
+		var collection = collections.target(collectionId, language);
 		List<AnkiFile.Note> notes = AnkiFile.read(file);
 		if (notes.isEmpty()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The file has no notes.");
 		}
 
 		// The hash of each saved text, and the texts of this file that were saved before the current note.
-		Map<String, List<Text>> saved = duplicates == Duplicates.ADD ? Map.of() : findSaved(notes);
+		Map<String, List<Text>> saved = duplicates == Duplicates.ADD ? Map.of() : findSaved(notes, collection.language());
 		var added = new ArrayList<Text>();
 		var collectionOfDeck = new HashMap<String, Long>();
 		var problems = new ArrayList<Problem>();
@@ -83,9 +85,10 @@ public class TextImportService {
 			String source = TextService.emptyToNull(row.tags());
 			List<Text> same = saved.getOrDefault(hash(content), List.of());
 			if (same.isEmpty()) {
-				long target = row.deck().isEmpty() ? collection
-						: collectionOfDeck.computeIfAbsent(TextService.joinAccents(row.deck()), collections::findOrAdd);
-				var text = new Text(TextService.LANGUAGE, content, note, source, target);
+				long target = row.deck().isEmpty() ? collection.id()
+						: collectionOfDeck.computeIfAbsent(TextService.joinAccents(row.deck()),
+								name -> collections.findOrAdd(name, collection.language()));
+				var text = new Text(collection.language(), content, note, source, target);
 				added.add(text);
 				if (duplicates != Duplicates.ADD) {
 					saved.put(hash(content), List.of(text));
@@ -152,14 +155,16 @@ public class TextImportService {
 		return DigestUtils.md5DigestAsHex(content.getBytes(StandardCharsets.UTF_8));
 	}
 
-	private Map<String, List<Text>> findSaved(List<AnkiFile.Note> notes) {
+	private Map<String, List<Text>> findSaved(List<AnkiFile.Note> notes, String language) {
 		String[] hashes = notes.stream().map(row -> hash(contentOf(row))).distinct().toArray(String[]::new);
 		var hashById = new HashMap<Long, String>();
 		jdbc.sql("""
 				SELECT id, md5(btrim(content, E' \\t\\r\\n')) AS hash FROM text
 				WHERE md5(btrim(content, E' \\t\\r\\n')) = ANY(string_to_array(:hashes, ','))
+				  AND language = :language
 				""")
 			.param("hashes", String.join(",", hashes))
+			.param("language", language)
 			.query(row -> {
 				hashById.put(row.getLong("id"), row.getString("hash"));
 			});

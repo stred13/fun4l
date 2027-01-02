@@ -24,14 +24,14 @@ public class PendingAnalysis {
 		this.service = service;
 	}
 
-	/** @param running whether they are being analyzed now */
+	/** @param running whether texts are being analyzed now, in any language */
 	public record State(long pending, boolean running) {
 	}
 
-	public State state() {
+	public State state(String language) {
 		// Ask this first: if it has stopped, the number is final.
 		boolean running = job.isRunning();
-		return new State(texts.countByStatus(TextStatus.PENDING), running);
+		return new State(texts.countByStatusAndLanguage(TextStatus.PENDING, language), running);
 	}
 
 	/** Texts that arrive while this is already running are analyzed too. */

@@ -29,8 +29,6 @@ class PhraseService {
 
 	private static final int MAX_WORDS = 6;
 
-	private static final String LANGUAGE = PhraseCatalog.LANGUAGE;
-
 	private final JdbcClient jdbc;
 
 	private final PhraseFinder finder;
@@ -53,20 +51,21 @@ class PhraseService {
 	record Example(long sentenceId, long textId, String text, String note, List<Span> spans) {
 	}
 
-	private record Row(long id, String kind, String text, String matchKey, String source, String meaningVi) {
+	private record Row(long id, String language, String kind, String text, String matchKey, String source, String meaningVi) {
 	}
 
 	private record MeaningRow(long phraseId, String definition, String example) {
 	}
 
 	/** A filter that is null is not used. */
-	PageView<Phrase> list(Kind kind, Source source, String query, int page) {
+	PageView<Phrase> list(String language, Kind kind, Source source, String query, int page) {
 		var filter = new HashMap<String, Object>();
+		filter.put("language", language);
 		filter.put("kind", kind == null ? null : kind.name());
 		filter.put("source", source == null ? null : source.name());
 		filter.put("query", query == null ? "" : query.strip());
 		String from = """
-				FROM phrase WHERE NOT hidden
+				FROM phrase WHERE language = :language AND NOT hidden
 				  AND (:kind::text IS NULL OR kind = :kind)
 				  AND (:source::text IS NULL OR source = :source)
 				  AND position(f_unaccent(lower(:query)) IN f_unaccent(lower(text || ' ' || coalesce(meaning_vi, '')))) > 0
@@ -98,7 +97,7 @@ class PhraseService {
 			.collect(Collectors.groupingBy(MeaningRow::phraseId,
 					Collectors.mapping(row -> new Meaning(row.definition(), row.example()), Collectors.toList())));
 		return rows.stream()
-			.map(row -> new Phrase(row.id(), Kind.valueOf(row.kind()), row.text(), row.matchKey(),
+			.map(row -> new Phrase(row.id(), row.language(), Kind.valueOf(row.kind()), row.text(), row.matchKey(),
 					Source.valueOf(row.source()), row.meaningVi(), meanings.getOrDefault(row.id(), List.of())))
 			.toList();
 	}
@@ -114,19 +113,33 @@ class PhraseService {
 	}
 
 	/** The analyzer gives the base forms, so that "made a decision" is found as "make a decision" too. */
-	Phrase add(Kind kind, String text, List<Meaning> meanings, String meaningVi) {
-		String key = PhraseWords.key(analyzer.analyze(LANGUAGE, text));
+	Phrase add(String language, Kind kind, String text, List<Meaning> meanings, String meaningVi) {
+		if (!kind.isOf(language)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This language does not have this kind of phrase.");
+		}
+		// Alone, without a sentence, the analyzer does not see that "auf" belongs to "warten".
+		boolean isBaseForm = kind == Kind.SEPARABLE_VERB || kind == Kind.VERB_PREPOSITION;
+		String key = isBaseForm ? PhraseWords.key(language, text)
+				: PhraseWords.key(language, analyzer.analyze(language, text));
 		int words = key.isEmpty() ? 0 : key.split(" ").length;
-		if (words < 2 || words > MAX_WORDS) {
+		if (kind == Kind.SEPARABLE_VERB && words != 1) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Write the base form of the verb as one word, such as “aufstehen”.");
+		}
+		if (kind == Kind.VERB_PREPOSITION && (words != 2 || !PhraseWords.endsWithPreposition(key))) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Write the base form of the verb and its preposition, such as “warten auf”.");
+		}
+		if (kind != Kind.SEPARABLE_VERB && (words < 2 || words > MAX_WORDS)) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
 					"Write a phrase of 2 to 6 words. Articles and words such as “someone” do not count.");
 		}
 		long id = transaction.execute(tx -> {
 			Optional<Row> same = jdbc
 				.sql("SELECT * FROM phrase WHERE language = :language AND match_key IN (:key, :typed) AND NOT hidden LIMIT 1")
-				.param("language", LANGUAGE)
+				.param("language", language)
 				.param("key", key)
-				.param("typed", PhraseWords.key(text))
+				.param("typed", PhraseWords.key(language, text))
 				.query(Row.class)
 				.optional();
 			same.ifPresent(row -> {
@@ -140,7 +153,7 @@ class PhraseService {
 					  source = excluded.source, meaning_vi = excluded.meaning_vi, hidden = false
 					RETURNING id
 					""")
-				.param("language", LANGUAGE)
+				.param("language", language)
 				.param("kind", kind.name())
 				.param("text", text.strip().replaceAll("\\s+", " "))
 				.param("key", key)
@@ -200,7 +213,7 @@ class PhraseService {
 	@Transactional(readOnly = true)
 	PageView<Example> sentences(long id, int page) {
 		Phrase phrase = get(id);
-		List<Example> all = sentences.findAllById(candidates(phrase.words()))
+		List<Example> all = sentences.findAllById(candidates(phrase))
 			.stream()
 			.sorted((a, b) -> a.getText().getId().equals(b.getText().getId())
 					? Integer.compare(a.getPosition(), b.getPosition())
@@ -218,13 +231,16 @@ class PhraseService {
 	}
 
 	/** Sentences that have all words somewhere. The finder then looks at their order. */
-	private List<Long> candidates(List<String> words) {
+	private List<Long> candidates(Phrase phrase) {
+		List<String> words = phrase.lookupWords();
 		String hasWord = """
-				(SELECT sentence_id FROM sentence_word WHERE lower(lemma) = :word%1$d
-				 UNION SELECT sentence_id FROM sentence_word WHERE f_unaccent(lower(form)) = f_unaccent(:word%1$d))
+				(SELECT sentence_id FROM sentence_word WHERE language = :language AND lower(lemma) = :word%1$d
+				 UNION SELECT sentence_id FROM sentence_word
+				 WHERE language = :language AND f_unaccent(lower(form)) = f_unaccent(:word%1$d))
 				""";
-		var statement = jdbc.sql(
-				IntStream.range(0, words.size()).mapToObj(hasWord::formatted).collect(Collectors.joining(" INTERSECT ")));
+		var statement = jdbc
+			.sql(IntStream.range(0, words.size()).mapToObj(hasWord::formatted).collect(Collectors.joining(" INTERSECT ")))
+			.param("language", phrase.language());
 		for (int i = 0; i < words.size(); i++) {
 			statement = statement.param("word" + i, words.get(i));
 		}

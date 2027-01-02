@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type RuleSummary, type Sentence, type Span } from '../api'
+import { inLanguage, useLanguage } from '../language'
 import { RuleOptions } from '../RuleOptions'
 import { ErrorMessage, Loading } from '../ui'
 
@@ -7,7 +8,7 @@ type Props = { sentence: Sentence; onAdded: (ruleId: string) => void; onCancel: 
 
 /** Adds a rule from the catalog that the app did not find. */
 export function AddRule({ sentence, onAdded, onCancel }: Props) {
-  const catalog = useLoad<RuleSummary[]>('/rules')
+  const catalog = useLoad<RuleSummary[]>(inLanguage('/rules', useLanguage()))
   const [ruleId, setRuleId] = useState('')
   const [words, setWords] = useState<Span[]>([])
   const { busy, error, run, setError } = useAction()

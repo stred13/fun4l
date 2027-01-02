@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { request, useAction, type PdfText, type TextDetail, type TextPreview } from '../api'
+import { request, useAction, type Collection, type PdfText, type TextDetail, type TextPreview } from '../api'
 import { navigate } from '../router'
 import { ErrorMessage } from '../ui'
 import { PreviewSentences } from './PreviewSentences'
@@ -18,7 +18,8 @@ function firstPart(content: string) {
 }
 
 /** A form for a text that is typed, pasted or read from a PDF file. */
-export function AddText({ collectionId, onSavedParts }: { collectionId: number; onSavedParts: () => void }) {
+export function AddText({ collection, onSavedParts }: { collection: Collection; onSavedParts: () => void }) {
+  const { id: collectionId, language } = collection
   const [values, setValues] = useState(EMPTY)
   const [pdf, setPdf] = useState<{ name: string; pages: number }>()
   const [savedParts, setSavedParts] = useState<number>()
@@ -63,7 +64,7 @@ export function AddText({ collectionId, onSavedParts }: { collectionId: number; 
     if (problem) return setError(problem)
     const part = firstPart(content)
     start('analyze', async () => {
-      const preview = await request<TextPreview>('POST', '/texts/preview', { content: part })
+      const preview = await request<TextPreview>('POST', '/texts/preview', { content: part, language })
       setAnalyzed({ content, length: part.length, preview })
     })
   }

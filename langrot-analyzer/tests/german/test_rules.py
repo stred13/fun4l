@@ -201,8 +201,10 @@ CASES = {
     ),
     "verb-preposition": (
         ["Ich warte auf den Bus.", "Sie denkt oft an ihren Bruder.", "Worauf wartest du?",
-         "Er hat an dem Kurs teilgenommen."],
-        ["Ich warte auf dem Bahnhof.", "Das Buch liegt auf dem Tisch.", "Wir fahren mit dem Bus."],
+         "Er hat an dem Kurs teilgenommen.", "Denkst du an deinen Bruder?", "Sie schreibt eine Karte an ihre Tante.",
+         "Er gewöhnt sich an die Hitze."],
+        ["Ich warte auf dem Bahnhof.", "Das Buch liegt auf dem Tisch.", "Wir fahren mit dem Bus.",
+         "Sie hält den Brief von ihrem Vater in der Hand."],
     ),
     "w-question": (
         ["Warum lachst du?", "Mit wem hast du gesprochen?", "Wie alt ist deine Schwester?"],

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.web.PageView;
 
 @RestController
@@ -25,30 +26,31 @@ class LibraryController {
 	}
 
 	@GetMapping
-	LibraryService.Overview overview() {
-		return library.overview();
+	LibraryService.Overview overview(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language) {
+		return library.overview(language);
 	}
 
 	@PostMapping("/sources/{id}")
 	@ResponseStatus(HttpStatus.ACCEPTED)
 	LibraryService.Overview download(@PathVariable String id) {
-		library.startDownload(id);
-		return library.overview();
+		return library.overview(library.startDownload(id));
 	}
 
+	/** Analyzes the items of all languages. The answer is about one of them. */
 	@PostMapping("/analyze")
 	@ResponseStatus(HttpStatus.ACCEPTED)
-	LibraryService.Overview analyze() {
+	LibraryService.Overview analyze(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language) {
 		library.continueAnalysis();
-		return library.overview();
+		return library.overview(language);
 	}
 
 	@GetMapping("/items")
-	PageView<LibraryService.ItemView> items(@RequestParam(required = false) LibrarySource.Type type,
+	PageView<LibraryService.ItemView> items(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language,
+			@RequestParam(required = false) LibrarySource.Type type,
 			@RequestParam(required = false) String topic, @RequestParam(required = false) String ruleId,
 			@RequestParam(required = false) @Size(max = 100) @Pattern(regexp = "[^\\x00]*") String phrase,
 			@RequestParam(defaultValue = "0") @Min(0) int page) {
-		return library.find(type, topic, ruleId, phrase, page);
+		return library.find(language, type, topic, ruleId, phrase, page);
 	}
 
 	record Saved(long textId) {

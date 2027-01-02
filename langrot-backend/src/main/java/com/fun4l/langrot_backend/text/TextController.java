@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.web.PageView;
 
 @RestController
@@ -37,28 +38,32 @@ class TextController {
 		this.texts = texts;
 	}
 
+	/** The language is only needed without a collection, because every collection has one. */
 	record NewText(
 			@NotBlank(message = "must not be blank") @Size(max = TextService.MAX_LENGTH, message = "must have at most 10,000 characters") @Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String content,
 			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String note,
-			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source, Long collectionId) {
+			@Pattern(regexp = NO_NUL, message = NO_NUL_MESSAGE) String source, Long collectionId,
+			@Pattern(regexp = Language.PATTERN, message = Language.MESSAGE) String language) {
 	}
 
 	@PostMapping
 	ResponseEntity<TextViews.Detail> create(@Valid @RequestBody NewText request) {
-		var text = texts.create(request.content(), request.note(), request.source(), request.collectionId());
+		var text = texts.create(request.language(), request.content(), request.note(), request.source(),
+				request.collectionId());
 		return ResponseEntity.created(URI.create("/api/texts/" + text.id())).body(text);
 	}
 
-	/** Only the content is needed here. */
+	/** Only the content and the language are needed here. */
 	@PostMapping("/preview")
 	TextViews.Preview preview(@Valid @RequestBody NewText request) {
-		return texts.preview(request.content());
+		return texts.preview(Language.orDefault(request.language()), request.content());
 	}
 
 	@GetMapping
 	PageView<TextViews.Summary> list(@RequestParam(required = false) Long collectionId,
+			@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language,
 			@RequestParam(defaultValue = "0") @Min(0) int page) {
-		return texts.list(collectionId, page);
+		return texts.list(collectionId, language, page);
 	}
 
 	@GetMapping("/{id}")

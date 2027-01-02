@@ -129,7 +129,7 @@ class ImportTest extends IntegrationTest {
 		// Nothing new, so no new collection.
 		upload("#separator:tab\n#deck:Other\nOne.\tnote\n").andExpect(counts(0, 0, 1, 0))
 			.andExpect(jsonPath("$.collections", hasSize(0)));
-		assertThat(jdbc.queryForObject("SELECT count(*) FROM collection", Long.class)).isEqualTo(2);
+		assertThat(jdbc.queryForObject("SELECT count(*) FROM collection WHERE language = 'en'", Long.class)).isEqualTo(2);
 		upload("#separator:tab\n#deck:Other\nThree.\tnote\n").andExpect(counts(1, 0, 0, 0));
 		assertThat(collectionOf("Three.")).isEqualTo("Other");
 	}

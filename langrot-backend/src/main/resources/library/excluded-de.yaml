@@ -1,0 +1,19 @@
+# German Tatoeba sentences that are not good examples for a learner (US-20): quotes, old spelling, dialect and the like.
+# A tag that starts with one of the prefixes is left out too: "@change" asks for a correction, "by ..." names an author.
+tagPrefixes: ['@', 'by ', 'By ', 'von ', 'from ', 'aus dem ', 'Faust', 'Luther']
+tags: [quote, translated quote, Zitat, proverb, translated proverb, Sprichwort, proverb-like, Vietnamesisches Sprichwort, aphorism,
+  Aphorismus, saying, fake chinese wisdom, Old orthography, alte Rechtschreibung, obsolete spelling, historical orthography,
+  old-fashioned, archaic, veraltet, poetic, poetry, translated poem, Chants et poèmes, Gedicht, haiku, rhyme, Reim, literature,
+  literary style, elevated style, gehoben, Bible, Bibel, New Testament, religious, Wilhelm Tell, Don Carlos, Die Räuber,
+  Iphigenie auf Tauris, Maria Stuart, Wallenstein, Gebrüder Grimm, Kinder- und Hausmärchen, Marcel Reich-Ranicki, Max Planck,
+  vulgar, derb, sexual, offensive, rude, slur, racist, sexist, homophobic, derogatory, slang, violence, drugs, stereotype,
+  regional, Austrian German, Österreichisch, Swiss German, Swiss German spelling, Süddeutsch, norddeutsch, dialect, Dialekt,
+  Denglisch, pseudo-anglicism, unnatural, not a sentence, not really a sentence, non-sentence, incomplete sentence, ellipsis,
+  controversial, surrealist, lie, not 100% true, untrue, 'false', play on words, pun, wordplay, Alliteration, Tatoeba,
+  useful for Tatoeba, comment on sentence, recycling of comments, translation challenge, literal translation,
+  Tom and Mary in the land of sentences, possible copyright violation]
+words: [ficken, fick, fickt, gefickt, ficke, scheiße, scheiß, scheiss, scheisse, scheißegal, beschissen, beschissene, arsch,
+  arschloch, arschlöcher, schlampe, hure, huren, nutte, schwanz, fotze, pisse, pissen, piss, sex, sexuell, sexuelle, sexy, nackt,
+  nackte, nackten, porno, pornos, penis, vagina, brüste, titten, vergewaltigt, vergewaltigung, vergewaltiger, selbstmord, orgasmus,
+  masturbieren, masturbiert, prostituierte, geil, neger, schwuchtel, wichser, hurensohn, missbraucht, daß, muß, mußt, mußte, müßte,
+  läßt, laß, wußte, wußten, gewußt, bißchen, paß, naß, eßt, faßt, schloß, fluß, kuß, haß, tatoeba]

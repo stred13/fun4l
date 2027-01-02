@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useLoad, type Graph } from '../api'
 import { GraphCanvas } from '../GraphCanvas'
+import { inLanguage, useLanguage, useLanguageOf } from '../language'
 import { graphOf, Link, navigate, useLocation } from '../router'
 import { SentenceText } from '../SentenceText'
 import { ErrorMessage, Loading, useTitle } from '../ui'
@@ -13,6 +14,7 @@ const TITLES = { RULE: 'Selected rule', SENTENCE: 'Selected sentence', WORD: 'Se
 /** The address holds the start (a sentence, a rule or words), the opened nodes and the switch. */
 export default function GraphPage() {
   useTitle('Graph')
+  const language = useLanguage()
   const { params } = useLocation()
   const sentenceId = params.get('sentence')
   const ruleId = params.get('rule')
@@ -25,7 +27,8 @@ export default function GraphPage() {
   const query = new URLSearchParams(start ?? {})
   opened.forEach((id) => query.append('open', id))
   if (hideBasic) query.set('hideBasic', 'true')
-  const { data, error } = useLoad<Graph>(start ? `/graph?${query}` : null)
+  const { data, error } = useLoad<Graph>(start ? (words ? inLanguage(`/graph?${query}`, language) : `/graph?${query}`) : null)
+  useLanguageOf(data)
 
   // Keep the picture while the next one loads.
   const [shown, setShown] = useState(data)
@@ -53,7 +56,7 @@ export default function GraphPage() {
     return (
       <>
         {heading}
-        <GraphOverview />
+        <GraphOverview key={language} />
       </>
     )
   }
@@ -120,6 +123,7 @@ export default function GraphPage() {
 
 /** Starts a graph from a word or phrase. */
 function WordForm({ words, onSubmit }: { words: string; onSubmit: () => void }) {
+  const language = useLanguage()
   const [text, setText] = useState(words)
 
   function show(event: FormEvent) {
@@ -132,11 +136,11 @@ function WordForm({ words, onSubmit }: { words: string; onSubmit: () => void }) 
   return (
     <form className="word-form" onSubmit={show}>
       <label>
-        Word, phrasal verb or collocation
+        Word or phrase
         <input
-          lang="en"
+          lang={language}
           maxLength={100}
-          placeholder="give up"
+          placeholder={language === 'de' ? 'eine Entscheidung treffen' : 'give up'}
           value={text}
           onChange={(e) => setText(e.target.value)}
         />

@@ -7,9 +7,10 @@ import com.fun4l.langrot_backend.text.Span;
 /**
  * Sentences, the rules they use, and at most one word or phrase that was searched for.
  *
+ * @param language all sentences and rules are in this language
  * @param hidden how many more nodes belong to this graph but are not in the list
  */
-public record Graph(List<Node> nodes, List<Link> links, int hidden) {
+public record Graph(String language, List<Node> nodes, List<Link> links, int hidden) {
 
 	public enum Type {
 

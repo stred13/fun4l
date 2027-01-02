@@ -260,7 +260,7 @@ As a learner, I want German texts to work like English ones, so that I learn Ger
 - US-1 to US-13 and US-16 work for German, with the 50 rules of section 6.
 - The base form of a separable verb includes its particle: in *Ich stehe um sechs Uhr auf*, selecting *stehe* or *auf* shows *aufstehen*, and the word page of *aufstehen* lists this sentence.
 - Saved nouns are shown with a capital letter. I can write the article and the plural in the meaning.
-- In the graph, *der*, *die*, *das*, *ein* and *eine* in a phrase are ignored, in every form. Up to 8 other words may stand between the words of a German phrase, because the verb is often at the end.
+- In the graph, *der*, *die*, *das*, *ein* and *eine* in a phrase are ignored, in every form, and so are *sich*, *jemand* and *etwas*. Up to 8 other words may stand between the words of a German phrase, because the verb is often at the end.
 - Search finds *Straße* for *strasse*, and *Tür* for *tur*. *ging* also finds *gehen*.
 
 ### US-19 Learn German phrases
@@ -271,6 +271,8 @@ As a learner, I want the app to know German verbs and phrases that belong togeth
 - Every phrase has a definition in English and a German example sentence. Verbs with a preposition also say which case follows.
 - They come from Wiktionary (CC BY-SA 4.0) or are written for this app. The goal is at least 500 separable verbs, 150 verbs with a preposition and 200 collocations.
 - *jemand*, *etwas* and *sich* in a phrase stand for any person, thing or reflexive pronoun: *sich freuen auf* finds *Ich freue mich auf das Wochenende*.
+- The verb of a collocation may stand before or after the other words, with up to 8 words in between, but not across a comma: *Sie trifft morgen eine Entscheidung*, *die Entscheidung wurde getroffen*.
+- If a verb with a preposition fits, such as *teilnehmen an*, the separable verb *teilnehmen* is not listed, because the longer phrase counts.
 - Everything else works as in US-15: own phrases, editing, deleting, suggestions and the search in the library.
 
 ### US-20 Discover German content
@@ -292,7 +294,7 @@ As a learner, I want to browse German sentences by topic, as in US-14.
 | `grammar_rule` | `id` (slug such as `past-perfect`), `language`, `name`, `structure`, `explanation_en`, `explanation_vi`, `level`, `basic`, `category`, `subcategory` (optional), `position` (order in the catalog) |
 | `sentence_rule` | `id`, `sentence_id`, `rule_id`, `spans` (JSON), `origin` (`AUTO`, `MANUAL`), `removed` |
 | `vocabulary` | `id`, `language`, `lemma`, `pos`, `meaning_en`, `meaning_vi`, `status`; unique on `language, lemma, pos` |
-| `library_item` | `id`, `language`, `source` (`tatoeba`, `dailydialog`), `external_id`, `type` (`SENTENCE`, `CONVERSATION`), `topic`, `content`, `status`, `text_id` (the saved text); unique on `source, external_id` (the numbers of Tatoeba are unique across languages) |
+| `library_item` | `id`, `language`, `source` (`tatoeba`, `dailydialog`, and `tatoeba-de` for the German sentences), `external_id`, `type` (`SENTENCE`, `CONVERSATION`), `topic`, `content`, `status`, `text_id` (the saved text); unique on `source, external_id` |
 | `library_item_rule` | `item_id`, `rule_id` |
 | `library_item_words` | `item_id`, `terms` (every form and base form, indexed), `sentences` (JSON with the words of each sentence) |
 | `phrase` | `id`, `language`, `kind` (`PHRASAL_VERB`, `COLLOCATION`; for German `SEPARABLE_VERB`, `VERB_PREPOSITION`, `COLLOCATION`), `text`, `match_key` (the words to find, such as `make decision`), `source` (`WIKTIONARY`, `APP`, `MINE`), `meaning_vi`, `hidden`; unique on `language, match_key` |
@@ -302,7 +304,7 @@ As a learner, I want to browse German sentences by topic, as in US-14.
 - `sentence_rule` is unique on `sentence_id, rule_id`. If a rule matches twice in a sentence, store both places in `spans`.
 - Removing an automatic tag sets `removed = true` instead of deleting the row. That is how it stays removed after a new analysis.
 - The graph is built from `sentence_rule` and `sentence_word`. It needs no separate storage.
-- The phrases of a sentence are not stored. They are found from `sentence_word` and the rule `phrasal-verb` whenever the sentence is shown.
+- The phrases of a sentence are not stored. They are found from `sentence_word` and the rules `phrasal-verb`, `de-separable-verb` and `de-verb-preposition` whenever the sentence is shown.
 - The phrases that come with the app are in `langrot-backend/src/main/resources/phrases/`. `langrot-backend/tools/build_phrases.py` makes the Wiktionary files.
 - The topics of the library and their words are in `langrot-backend/src/main/resources/library/`.
 
@@ -337,7 +339,7 @@ Response, with only one word shown:
 - Each match is a list of spans, because the words may be separated.
 - `GET /health` reports whether the model is loaded.
 - `language` is `en` or `de`. Another language returns 422.
-- For a separable verb, the verb and its particle both have the base form with the particle: *stehe* and *auf* give `aufstehen`.
+- For a separable verb, the verb and its particle both have the base form with the particle: *stehe* and *auf* give `aufstehen`, and both are a `VERB`.
 - `words` leaves out punctuation, symbols and emoji.
 - A blank line always ends a sentence. Blank text returns an empty list of sentences.
 

@@ -32,6 +32,11 @@ section { margin-top: 2rem; }
 .top nav a { color: var(--ink); text-decoration: none; padding: 0.25rem 0; border-bottom: 3px solid transparent; }
 .top nav a:hover { border-color: var(--line); }
 .top nav a[aria-current] { border-color: var(--accent); font-weight: 600; }
+.language { display: flex; }
+.language button { padding: 0.25rem 0.7rem; border-radius: 0; }
+.language button:first-child { border-radius: 6px 0 0 6px; }
+.language button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.language button[aria-pressed='true'] { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; background: var(--page); }
 .brand { font-weight: 700; text-decoration: none; }
 
 .top form { flex: 1 1 14rem; max-width: 26rem; margin-left: auto; }

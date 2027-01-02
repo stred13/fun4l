@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { request, useAction, useLoad, type Sentence, type TextDetail, type Word } from '../api'
+import { useLanguageOf } from '../language'
 import { Link, navigate, useLocation } from '../router'
 import { highlightsOf, SentenceText } from '../SentenceText'
 import { ErrorMessage, formatDate, Loading, StatusNote, useTitle } from '../ui'
@@ -11,6 +12,7 @@ import { PhrasePanel, WordPanel } from './WordPanel'
 export function TextPage({ id }: { id: string }) {
   useTitle('Card')
   const { data: text, error, setData, reload } = useLoad<TextDetail>(`/texts/${id}`)
+  useLanguageOf(text)
   const analysis = useAction()
   const deletion = useAction()
   const [editing, setEditing] = useState(false)

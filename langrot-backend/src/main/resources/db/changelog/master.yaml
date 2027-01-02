@@ -33,3 +33,9 @@ databaseChangeLog:
   - include:
       file: 011-library-words.sql
       relativeToChangelogFile: true
+  - include:
+      file: 012-languages.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 013-german-phrases.sql
+      relativeToChangelogFile: true

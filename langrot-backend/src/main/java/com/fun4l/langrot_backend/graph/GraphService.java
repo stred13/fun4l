@@ -54,24 +54,36 @@ public class GraphService {
 		return build(start, phrase, opened, hideBasic);
 	}
 
-	/** The rules, and the newest sentences that use at least one of them. Without rules, the newest of all sentences. */
-	Graph overview(List<String> ruleIds, int limit) {
+	/**
+	 * The rules, and the newest sentences that use at least one of them. Without rules, the newest of all sentences of the
+	 * language. With rules, they decide the language, so that a link to them always works.
+	 */
+	Graph overview(String language, List<String> ruleIds, int limit) {
 		List<NodeId> rules = ruleIds.stream().distinct().map(NodeId::rule).toList();
-		String condition = rules.isEmpty() ? "" : """
+		String condition = rules.isEmpty() ? "WHERE s.language = :language" : """
 				WHERE EXISTS (SELECT 1 FROM sentence_rule tag
 					WHERE tag.sentence_id = s.id AND tag.rule_id = ANY(:rules::text[]) AND NOT tag.removed)
 				""";
 		var sentences = jdbc.sql("SELECT s.id FROM sentence s " + condition + " ORDER BY s.text_id DESC, s.position LIMIT :limit")
 			.param("limit", limit);
 		var count = jdbc.sql("SELECT count(*) FROM sentence s " + condition);
-		if (!rules.isEmpty()) {
+		if (rules.isEmpty()) {
+			sentences = sentences.param("language", language);
+			count = count.param("language", language);
+		}
+		else {
 			sentences = sentences.param("rules", array(rules, Type.RULE));
 			count = count.param("rules", array(rules, Type.RULE));
 		}
 		var shown = new ArrayList<>(rules);
 		sentences.query(Long.class).list().stream().map(NodeId::sentence).forEach(shown::add);
 		Map<NodeId, Node> nodes = load(shown, PhraseSearch.Found.NOTHING);
-		return new Graph(shown.stream().map(nodes::get).filter(Objects::nonNull).toList(), ruleLinks(shown),
+		String shownLanguage = rules.stream()
+			.filter(nodes::containsKey)
+			.findFirst()
+			.map(this::languageOf)
+			.orElse(language);
+		return new Graph(shownLanguage, shown.stream().map(nodes::get).filter(Objects::nonNull).toList(), ruleLinks(shown),
 				count.query(Integer.class).single() - (shown.size() - rules.size()));
 	}
 
@@ -93,8 +105,21 @@ public class GraphService {
 		shown.stream()
 			.filter(id -> id.type() == Type.SENTENCE && phrase.sentences().containsKey(Long.valueOf(id.key())))
 			.forEach(id -> links.add(new Link(id.toString(), start.toString())));
-		return new Graph(shown.stream().map(nodes::get).filter(Objects::nonNull).toList(), links,
-				all.size() - shown.size());
+		return new Graph(start.type() == Type.WORD ? phrase.language() : languageOf(start),
+				shown.stream().map(nodes::get).filter(Objects::nonNull).toList(), links, all.size() - shown.size());
+	}
+
+	/** The language of a sentence or rule that exists. */
+	private String languageOf(NodeId node) {
+		return node.type() == Type.SENTENCE
+				? jdbc.sql("SELECT language FROM sentence WHERE id = :id")
+					.param("id", Long.valueOf(node.key()))
+					.query(String.class)
+					.single()
+				: jdbc.sql("SELECT language FROM grammar_rule WHERE id = :id")
+					.param("id", node.key())
+					.query(String.class)
+					.single();
 	}
 
 	private List<NodeId> existing(List<NodeId> ids, boolean hideBasic, NodeId start, PhraseSearch.Found phrase) {

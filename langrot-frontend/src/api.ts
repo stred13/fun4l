@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
+import type { Language } from './language'
 
 export type Page<T> = { items: T[]; page: number; totalPages: number; totalItems: number }
 
-/** Every text is in one collection. */
-export type Collection = { id: number; name: string; isDefault: boolean; texts: number }
+/** Every text is in one collection, and has its language. */
+export type Collection = { id: number; language: Language; name: string; isDefault: boolean; texts: number }
 
 export type TextStatus = 'PENDING' | 'ANALYZED' | 'FAILED'
 
@@ -25,18 +26,18 @@ type Rule = { id: string; name: string; structure: string; level: string; basic:
 
 export type RuleSummary = Rule & { exampleCount: number }
 
-export type RuleDetail = Rule & { explanationEn: string; explanationVi: string }
+export type RuleDetail = Rule & { language: Language; explanationEn: string; explanationVi: string }
 
 export type RuleExample = { sentenceId: number; textId: number; text: string; note: string | null; matches: Span[][] }
 
 /** A rule on a sentence. Each match lists the words to highlight together. */
 export type RuleTag = { ruleId: string; name: string; structure: string; origin: 'AUTO' | 'MANUAL'; matches: Span[][] }
 
-export type PhraseKind = 'PHRASAL_VERB' | 'COLLOCATION'
+export type PhraseKind = 'PHRASAL_VERB' | 'SEPARABLE_VERB' | 'VERB_PREPOSITION' | 'COLLOCATION'
 
 export type Meaning = { definition: string; example: string }
 
-/** A known phrasal verb or collocation in a sentence. */
+/** A known phrase in a sentence, such as a phrasal verb or a collocation. */
 export type FoundPhrase = {
   id: number
   text: string
@@ -46,7 +47,7 @@ export type FoundPhrase = {
   matches: Span[][]
 }
 
-export type Phrase = Omit<FoundPhrase, 'matches'> & { source: 'WIKTIONARY' | 'APP' | 'MINE' }
+export type Phrase = Omit<FoundPhrase, 'matches'> & { language: Language; source: 'WIKTIONARY' | 'APP' | 'MINE' }
 
 /** A guess from my sentences. The text has the base forms, for example "make decision". */
 export type Suggestion = {
@@ -58,6 +59,7 @@ export type Suggestion = {
 export type Sentence = { id: number; text: string; words: Word[]; rules: RuleTag[]; phrases: FoundPhrase[] }
 
 export type TextDetail = TextSummary & {
+  language: Language
   hasCorrections: boolean
   collection: { id: number; name: string }
   sentences: Sentence[]
@@ -82,6 +84,7 @@ export type Pending = { pending: number; running: boolean }
 
 export type SavedWord = {
   id: number
+  language: Language
   lemma: string
   pos: string
   meaningEn: string | null
@@ -112,7 +115,7 @@ export type GraphNode = {
 }
 
 /** The target of a link is a rule or a word in the sentence. */
-export type Graph = { nodes: GraphNode[]; links: { sentence: string; target: string }[]; hidden: number }
+export type Graph = { language: Language; nodes: GraphNode[]; links: { sentence: string; target: string }[]; hidden: number }
 
 export type LibrarySource = {
   id: string

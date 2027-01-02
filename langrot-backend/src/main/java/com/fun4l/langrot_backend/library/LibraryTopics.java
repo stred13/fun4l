@@ -20,6 +20,8 @@ import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.SafeConstructor;
 
+import com.fun4l.langrot_backend.Language;
+
 /** The fixed topics, and how content gets one of them. */
 @Component
 class LibraryTopics {
@@ -33,25 +35,61 @@ class LibraryTopics {
 
 	private final Map<String, String> byDialogTopic = new HashMap<>();
 
-	private final Map<String, String> byTag = new HashMap<>();
-
-	private final Map<String, String> byWord = new HashMap<>();
-
-	private final Set<String> excludedTags;
-
-	private final Set<String> excludedWords;
+	private final Map<String, Labels> byLanguage;
 
 	LibraryTopics() {
 		List<Map<String, Object>> entries = read("topics.yaml");
 		topics = entries.stream().map(entry -> new Topic((String) entry.get("id"), (String) entry.get("name"))).toList();
-		for (Map<String, Object> entry : entries) {
-			putAll(byDialogTopic, entry, "dialogTopics");
-			putAll(byTag, entry, "tags");
-			putAll(byWord, entry, "words");
+		entries.forEach(entry -> putAll(byDialogTopic, entry, "dialogTopics"));
+		byLanguage = Map.of(Language.ENGLISH, new Labels(entries, read("excluded.yaml")), Language.GERMAN,
+				new Labels(read("topics-de.yaml"), read("excluded-de.yaml")));
+	}
+
+	/** The tags and words that give a Tatoeba sentence of one language its topic, or leave it out. */
+	static final class Labels {
+
+		private final Map<String, String> byTag = new HashMap<>();
+
+		private final Map<String, String> byWord = new HashMap<>();
+
+		private final List<String> excludedPrefixes;
+
+		private final Set<String> excludedTags;
+
+		private final Set<String> excludedWords;
+
+		private Labels(List<Map<String, Object>> topics, Map<String, Object> excluded) {
+			for (Map<String, Object> topic : topics) {
+				putAll(byTag, topic, "tags");
+				putAll(byWord, topic, "words");
+			}
+			excludedPrefixes = strings(excluded, "tagPrefixes");
+			excludedTags = Set.copyOf(strings(excluded, "tags"));
+			excludedWords = Set.copyOf(strings(excluded, "words"));
 		}
-		Map<String, Object> excluded = read("excluded.yaml");
-		excludedTags = Set.copyOf(strings(excluded, "tags"));
-		excludedWords = Set.copyOf(strings(excluded, "words"));
+
+		/** Returns null if the tag says nothing about the topic. */
+		String ofTag(String tag) {
+			return byTag.get(tag);
+		}
+
+		boolean excludesTag(String tag) {
+			return excludedTags.contains(tag) || excludedPrefixes.stream().anyMatch(tag::startsWith);
+		}
+
+		boolean excludesWords(Set<String> words) {
+			return words.stream().anyMatch(excludedWords::contains);
+		}
+
+		/** Words of two topics say too little, so then there is none. */
+		Optional<String> ofWords(Set<String> words) {
+			return only(words.stream().map(byWord::get).filter(topic -> topic != null).collect(Collectors.toSet()));
+		}
+
+	}
+
+	Labels of(String language) {
+		return byLanguage.get(language);
 	}
 
 	List<Topic> all() {
@@ -62,26 +100,8 @@ class LibraryTopics {
 		return Optional.ofNullable(byDialogTopic.get(dialogTopic));
 	}
 
-	/** Returns null if the tag says nothing about the topic. */
-	String ofTag(String tag) {
-		return byTag.get(tag);
-	}
-
-	boolean excludesTag(String tag) {
-		return tag.startsWith("@") || excludedTags.contains(tag);
-	}
-
 	static Set<String> wordsOf(String text) {
 		return new HashSet<>(Arrays.asList(NOT_A_WORD.split(text.toLowerCase(Locale.ROOT))));
-	}
-
-	boolean excludesWords(Set<String> words) {
-		return words.stream().anyMatch(excludedWords::contains);
-	}
-
-	/** Words of two topics say too little, so then there is none. */
-	Optional<String> ofWords(Set<String> words) {
-		return only(words.stream().map(byWord::get).filter(topic -> topic != null).collect(Collectors.toSet()));
 	}
 
 	static Optional<String> only(Collection<String> found) {
@@ -91,7 +111,7 @@ class LibraryTopics {
 	private static void putAll(Map<String, String> target, Map<String, Object> entry, String field) {
 		for (String label : strings(entry, field)) {
 			if (target.put(label, (String) entry.get("id")) != null) {
-				throw new IllegalStateException("topics.yaml has " + label + " in two places in " + field);
+				throw new IllegalStateException("The topics have " + label + " in two places in " + field);
 			}
 		}
 	}

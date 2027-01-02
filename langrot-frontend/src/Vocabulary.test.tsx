@@ -35,6 +35,7 @@ test('shows a word and saves it with a meaning', async () => {
   expect(link.getAttribute('href')).toBe('/vocabulary/4')
   word.getByText('Learning')
   expect(calls.find((call) => call.method === 'POST')?.body).toEqual({
+    language: 'en',
     lemma: 'go',
     pos: 'VERB',
     meaningEn: '',

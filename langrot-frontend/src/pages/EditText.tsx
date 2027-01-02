@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, useLoad, type Collection, type TextDetail } from '../api'
+import { inLanguage } from '../language'
 import { ErrorMessage } from '../ui'
 import { problemWith, TextFields } from './TextFields'
 
@@ -8,7 +9,7 @@ type Props = { text: TextDetail; onSaved: (text: TextDetail) => void; onCancel: 
 export function EditText({ text, onSaved, onCancel }: Props) {
   const [values, setValues] = useState({ content: text.content, note: text.note ?? '', source: text.source ?? '' })
   const [collectionId, setCollectionId] = useState(text.collection.id)
-  const collections = useLoad<Collection[]>('/collections')
+  const collections = useLoad<Collection[]>(inLanguage('/collections', text.language))
   const { busy, error, run, setError } = useAction()
   const newContent = values.content !== text.content
 

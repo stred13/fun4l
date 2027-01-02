@@ -31,13 +31,12 @@ class LibraryService {
 
 	private static final Logger log = LoggerFactory.getLogger(LibraryService.class);
 
-	private static final String LANGUAGE = "en";
-
 	private static final int PAGE_SIZE = 20;
 
 	private static final String FILTER = """
 			FROM library_item i LEFT JOIN library_item_words w ON w.item_id = i.id
-			WHERE (:type::text IS NULL OR i.type = :type)
+			WHERE i.language = :language
+			  AND (:type::text IS NULL OR i.type = :type)
 			  AND (:topic::text IS NULL OR i.topic = :topic)
 			  AND (:ruleId::text IS NULL OR EXISTS (
 			    SELECT FROM library_item_rule r WHERE r.item_id = i.id AND r.rule_id = :ruleId))
@@ -92,7 +91,7 @@ class LibraryService {
 			long items) {
 	}
 
-	/** @param analyzing whether the waiting items are being analyzed now */
+	/** @param analyzing whether waiting items are being analyzed now, in any language */
 	record Overview(List<SourceView> sources, List<LibraryTopics.Topic> topics, long waiting, boolean analyzing) {
 	}
 
@@ -107,18 +106,23 @@ class LibraryService {
 			List<RuleName> rules, Long textId, List<Span> highlights) {
 	}
 
-	Overview overview() {
+	/** The sources of one language. */
+	Overview overview(String language) {
 		// The order matters: a download starts the analysis before it stops, and when both have stopped the numbers are final.
 		Map<String, State> current = currentStates();
 		boolean analyzing = analysis.isRunning();
 		var items = new HashMap<String, Long>();
 		long[] waiting = { 0 };
-		jdbc.sql("SELECT source, count(*) AS items, count(*) FILTER (WHERE status = 'PENDING') AS waiting FROM library_item GROUP BY source")
+		jdbc.sql("""
+				SELECT source, count(*) AS items, count(*) FILTER (WHERE status = 'PENDING') AS waiting
+				FROM library_item WHERE language = :language GROUP BY source
+				""")
+			.param("language", language)
 			.query(row -> {
 				items.put(row.getString("source"), row.getLong("items"));
 				waiting[0] += row.getLong("waiting");
 			});
-		var views = sourceList.stream().map(source -> {
+		var views = sourceList.stream().filter(source -> source.language().equals(language)).map(source -> {
 			long count = items.getOrDefault(source.id(), 0L);
 			State state = current.getOrDefault(source.id(), State.EMPTY);
 			if (count > 0 && state != State.DOWNLOADING) {
@@ -134,17 +138,18 @@ class LibraryService {
 		return Map.copyOf(states);
 	}
 
-	/** Does nothing if the content is already here or on its way. */
-	synchronized void startDownload(String sourceId) {
+	/** Does nothing if the content is already here or on its way. Returns the language of the source. */
+	synchronized String startDownload(String sourceId) {
 		LibrarySource source = sources.get(sourceId);
 		if (source == null) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no source with id " + sourceId + ".");
 		}
 		if (states.get(sourceId) == State.DOWNLOADING || hasItems(sourceId)) {
-			return;
+			return source.language();
 		}
 		states.put(sourceId, State.DOWNLOADING);
 		Thread.ofVirtual().name("library-" + sourceId).start(() -> download(source));
+		return source.language();
 	}
 
 	private void download(LibrarySource source) {
@@ -186,7 +191,7 @@ class LibraryService {
 	/** All or nothing, so that a source is never half there. */
 	private void save(LibrarySource source, List<Item> items) {
 		List<Object[]> rows = items.stream()
-			.map(item -> new Object[] { LANGUAGE, source.id(), item.externalId(), source.type().name(), item.topic(),
+			.map(item -> new Object[] { source.language(), source.id(), item.externalId(), source.type().name(), item.topic(),
 					item.content() })
 			.toList();
 		transaction.executeWithoutResult(tx -> batch.batchUpdate("""
@@ -200,13 +205,14 @@ class LibraryService {
 	}
 
 	/** A filter that is null is not used. */
-	PageView<ItemView> find(Type type, String topic, String ruleId, String phrase, int page) {
+	PageView<ItemView> find(String language, Type type, String topic, String ruleId, String phrase, int page) {
 		var filter = new HashMap<String, Object>();
+		filter.put("language", language);
 		filter.put("type", type == null ? null : type.name());
 		filter.put("topic", topic);
 		filter.put("ruleId", ruleId);
 		if (phrase != null && !phrase.isBlank()) {
-			return findPhrase(phrase, filter, page);
+			return findPhrase(language, phrase, filter, page);
 		}
 		long total = jdbc.sql("SELECT count(*) " + FILTER).params(filter).query(Long.class).single();
 		List<Row> rows = jdbc
@@ -225,8 +231,9 @@ class LibraryService {
 	}
 
 	/** The database finds the items that have all words somewhere. The matcher then looks at their order. */
-	private PageView<ItemView> findPhrase(String typed, Map<String, Object> filter, int page) {
-		Optional<Phrase> phrase = phrases.search(typed);
+	private PageView<ItemView> findPhrase(String language, String typed, Map<String, Object> filter,
+			int page) {
+		Optional<Phrase> phrase = phrases.search(language, typed);
 		if (phrase.isEmpty()) {
 			return new PageView<>(List.of(), page, 0, 0);
 		}
@@ -234,7 +241,7 @@ class LibraryService {
 		var places = new HashMap<Long, List<Span>>();
 		jdbc.sql("SELECT i.id, w.sentences " + FILTER + " AND w.terms @> :words::text[] ORDER BY i.id")
 			.params(filter)
-			.param("words", phrase.get().words().toArray(String[]::new))
+			.param("words", phrase.get().lookupWords().toArray(String[]::new))
 			.query(row -> {
 				List<Span> spans = words.places(phrase.get(), row.getString("sentences"));
 				if (!spans.isEmpty()) {
@@ -301,7 +308,7 @@ class LibraryService {
 		}
 		LibrarySource source = sources.get(item.source());
 		String credit = source.name() + " " + item.externalId() + ", " + source.licence();
-		long textId = texts.create(item.content(), null, credit, collectionId).id();
+		long textId = texts.create(source.language(), item.content(), null, credit, collectionId).id();
 		jdbc.sql("UPDATE library_item SET text_id = (SELECT id FROM text WHERE id = :textId) WHERE id = :id")
 			.param("textId", textId)
 			.param("id", itemId)

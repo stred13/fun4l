@@ -8,6 +8,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -38,9 +39,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** US-14. A small server takes the place of the websites. */
 class LibraryTest extends IntegrationTest {
 
-	private static final String TAGS = "/eng_tags.tsv.bz2";
+	private static final String TAGS = "/eng/eng_tags.tsv.bz2";
 
-	private static final String SENTENCES = "/eng_sentences.tsv.bz2";
+	private static final String SENTENCES = "/eng/eng_sentences.tsv.bz2";
 
 	private static final String DIALOGUES = "/data.zip";
 
@@ -88,7 +89,8 @@ class LibraryTest extends IntegrationTest {
 		Instant end = Instant.now().plus(Duration.ofSeconds(20));
 		while (true) {
 			ResultActions library = mvc.perform(get("/api/library"));
-			List<String> states = read(library, "$.sources[*].state");
+			var states = new ArrayList<String>(read(library, "$.sources[*].state"));
+			states.addAll(read(mvc.perform(get("/api/library?language=de")), "$.sources[*].state"));
 			if (!states.contains("DOWNLOADING") && Boolean.FALSE.equals(read(library, "$.analyzing"))) {
 				return;
 			}
@@ -121,6 +123,11 @@ class LibraryTest extends IntegrationTest {
 	private static void tatoebaHas(String tags, String... rows) throws IOException {
 		files.put(TAGS, bzip2(tags));
 		files.put(SENTENCES, bzip2(String.join("\n", rows).replace("|", "\teng\t") + "\n"));
+	}
+
+	private static void germanTatoebaHas(String tags, String... rows) throws IOException {
+		files.put("/deu/deu_tags.tsv.bz2", bzip2(tags));
+		files.put("/deu/deu_sentences.tsv.bz2", bzip2(String.join("\n", rows).replace("|", "\tdeu\t") + "\n"));
 	}
 
 	private void dailyDialogHas(Object... dialogues) throws IOException {
@@ -339,6 +346,44 @@ class LibraryTest extends IntegrationTest {
 		mvc.perform(post("/api/library/analyze")).andExpect(status().isAccepted());
 		waitUntilIdle();
 		mvc.perform(get("/api/library")).andExpect(jsonPath("$.waiting").value(0));
+	}
+
+	/** US-20 */
+	@Test
+	void hasGermanSentencesOfItsOwn() throws Exception {
+		tatoebaHas("", "1|The train was sold.");
+		load("tatoeba");
+		germanTatoebaHas("""
+				2\tquote
+				3\tOld orthography
+				4\tvulgar
+				5\tby Goethe
+				6\tSchach
+				7\t@change
+				""", "1|Der Zug hat heute Verspätung.", "2|Der Arzt ist die beste Arznei.", "3|Der Zug war gestern voll.",
+				"4|Der Arzt ist ein Idiot.", "5|Der Regen fällt auf den See.", "6|Er hat zweimal gewonnen.",
+				"7|Der Arzt sind nicht da.", "8|Ich glaube, daß der Zug kommt.", "9|Der Arzt sitzt im Zug und liest.",
+				"10|Das hat gar kein Thema.");
+		analyzer.returns(sentence("Der Zug hat heute Verspätung.").word("Zug", "Zug", "NOUN").rule("de-praesens", "hat"));
+		load("tatoeba-de");
+
+		mvc.perform(get("/api/library?language=de"))
+			.andExpect(jsonPath("$.sources[*].id").value(contains("tatoeba-de")))
+			.andExpect(jsonPath("$.sources[0].items").value(2))
+			.andExpect(jsonPath("$.topics.length()").value(13));
+		mvc.perform(get("/api/library")).andExpect(jsonPath("$.sources[*].id").value(contains("tatoeba", "dailydialog")));
+		mvc.perform(get("/api/library/items?language=de&topic=sports-and-free-time"))
+			.andExpect(jsonPath("$.items[*].content").value(contains("Er hat zweimal gewonnen.")));
+		mvc.perform(get("/api/library/items?language=de&topic=travel&ruleId=de-praesens"))
+			.andExpect(jsonPath("$.items[*].content").value(contains("Der Zug hat heute Verspätung.")));
+		mvc.perform(get("/api/library/items")).andExpect(jsonPath("$.totalItems").value(1));
+
+		int item = jdbc.queryForObject("SELECT id FROM library_item WHERE source = 'tatoeba-de' AND external_id = '1'",
+				Integer.class);
+		mvc.perform(post("/api/library/items/{id}/save", item)).andExpect(status().is2xxSuccessful());
+		mvc.perform(get("/api/texts?language=de"))
+			.andExpect(jsonPath("$.items[0].content").value("Der Zug hat heute Verspätung."));
+		assertThat(analyzer.language()).isEqualTo("de");
 	}
 
 }

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, type Collection } from '../api'
+import { useLanguage } from '../language'
 import { ErrorMessage } from '../ui'
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
 
 /** Adds or renames a collection. */
 export function CollectionForm({ collection, onSaved, onCancel }: Props) {
+  const language = useLanguage()
   const [name, setName] = useState(collection?.name ?? '')
   const { busy, error, run, setError } = useAction()
 
@@ -21,7 +23,7 @@ export function CollectionForm({ collection, onSaved, onCancel }: Props) {
       onSaved(
         collection
           ? await request<Collection>('PATCH', `/collections/${collection.id}`, { name })
-          : await request<Collection>('POST', '/collections', { name }),
+          : await request<Collection>('POST', '/collections', { name, language }),
       )
     })
   }

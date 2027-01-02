@@ -16,8 +16,6 @@ import com.fun4l.langrot_backend.web.PageView;
 @Transactional
 public class VocabularyService {
 
-	private static final String LANGUAGE = "en";
-
 	private static final int PAGE_SIZE = 20;
 
 	private final VocabularyRepository words;
@@ -26,11 +24,11 @@ public class VocabularyService {
 		this.words = words;
 	}
 
-	public record WordView(long id, String lemma, String pos, String meaningEn, String meaningVi, WordStatus status) {
+	public record WordView(long id, String language, String lemma, String pos, String meaningEn, String meaningVi, WordStatus status) {
 
 		static WordView of(Vocabulary word) {
-			return new WordView(word.getId(), word.getLemma(), word.getPos(), word.getMeaningEn(),
-					word.getMeaningVi(), word.getStatus());
+			return new WordView(word.getId(), word.getLanguage(), word.getLemma(), word.getPos(),
+					word.getMeaningEn(), word.getMeaningVi(), word.getStatus());
 		}
 
 	}
@@ -39,18 +37,18 @@ public class VocabularyService {
 	public record WordSentence(long sentenceId, long textId, String text, String note, List<Span> spans) {
 	}
 
-	public WordView save(String lemma, String pos, String meaningEn, String meaningVi) {
-		if (words.existsByLanguageAndLemmaAndPos(LANGUAGE, lemma, pos)) {
+	public WordView save(String language, String lemma, String pos, String meaningEn, String meaningVi) {
+		if (words.existsByLanguageAndLemmaAndPos(language, lemma, pos)) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "You have already saved this word.");
 		}
-		var word = new Vocabulary(LANGUAGE, lemma, pos);
+		var word = new Vocabulary(language, lemma, pos);
 		setMeanings(word, meaningEn, meaningVi);
 		return WordView.of(words.save(word));
 	}
 
 	@Transactional(readOnly = true)
-	public PageView<WordView> list(WordStatus status, String lemma, String pos, int page) {
-		return PageView.of(words.find(status, lemma, pos, PageRequest.of(page, PAGE_SIZE)).map(WordView::of));
+	public PageView<WordView> list(String language, WordStatus status, String lemma, String pos, int page) {
+		return PageView.of(words.find(language, status, lemma, pos, PageRequest.of(page, PAGE_SIZE)).map(WordView::of));
 	}
 
 	@Transactional(readOnly = true)
@@ -76,7 +74,8 @@ public class VocabularyService {
 	@Transactional(readOnly = true)
 	public PageView<WordSentence> sentences(long id, int page) {
 		Vocabulary word = find(id);
-		return PageView.of(words.findSentences(word.getLemma(), word.getPos(), PageRequest.of(page, PAGE_SIZE))
+		return PageView.of(words
+			.findSentences(word.getLanguage(), word.getLemma(), word.getPos(), PageRequest.of(page, PAGE_SIZE))
 			.map(sentence -> new WordSentence(sentence.getId(), sentence.getText().getId(), sentence.getBody(),
 					sentence.getNote(), spansOf(word, sentence))));
 	}

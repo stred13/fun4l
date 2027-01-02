@@ -14,12 +14,12 @@ public final class RuleViews {
 			String subcategory, long exampleCount) {
 	}
 
-	public record Detail(String id, String name, String structure, String explanationEn, String explanationVi,
+	public record Detail(String id, String language, String name, String structure, String explanationEn, String explanationVi,
 			String level, boolean basic, String category, String subcategory) {
 
 		static Detail of(GrammarRule rule) {
-			return new Detail(rule.getId(), rule.getName(), rule.getStructure(), rule.getExplanationEn(),
-					rule.getExplanationVi(), rule.getLevel(), rule.isBasic(), rule.getCategory(),
+			return new Detail(rule.getId(), rule.getLanguage(), rule.getName(), rule.getStructure(),
+					rule.getExplanationEn(), rule.getExplanationVi(), rule.getLevel(), rule.isBasic(), rule.getCategory(),
 					rule.getSubcategory());
 		}
 

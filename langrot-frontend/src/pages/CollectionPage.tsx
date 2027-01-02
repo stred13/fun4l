@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { request, useAction, useLoad, type Collection, type Page, type Pending, type TextSummary } from '../api'
+import { inLanguage, useLanguageOf } from '../language'
 import { Link, navigate, useLocation } from '../router'
 import { Pager } from '../Pager'
 import { ErrorMessage, formatDate, Loading, pageFrom, StatusNote, useTitle } from '../ui'
@@ -11,6 +12,7 @@ import { ImportTexts } from './ImportTexts'
 export function CollectionPage({ id }: { id: string }) {
   const { data: collection, error, setData } = useLoad<Collection>(`/collections/${id}`)
   useTitle(collection?.name ?? 'Collection')
+  useLanguageOf(collection)
   return (
     <>
       <Link href="/">← All collections</Link>
@@ -22,7 +24,7 @@ export function CollectionPage({ id }: { id: string }) {
 function Texts({ collection, onRenamed }: { collection: Collection; onRenamed: (collection: Collection) => void }) {
   const page = pageFrom(useLocation().params)
   const { data, error, reload } = useLoad<Page<TextSummary>>(`/texts?collectionId=${collection.id}&page=${page}`)
-  const pending = useLoad<Pending>('/texts/pending')
+  const pending = useLoad<Pending>(inLanguage('/texts/pending', collection.language))
   const [changing, setChanging] = useState<'name' | 'delete'>()
   return (
     <>
@@ -45,14 +47,14 @@ function Texts({ collection, onRenamed }: { collection: Collection; onRenamed: (
         <DeleteCollection collection={collection} texts={data.totalItems} onCancel={() => setChanging(undefined)} />
       )}
       <AddText
-        collectionId={collection.id}
+        collection={collection}
         onSavedParts={() => {
           reload()
           pending.reload()
         }}
       />
       <ImportTexts
-        collectionId={collection.id}
+        collection={collection}
         pending={pending.data}
         reloadPending={pending.reload}
         onChanged={reload}

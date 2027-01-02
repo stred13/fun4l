@@ -1,4 +1,5 @@
 import { useLoad, type Collection } from '../api'
+import { inLanguage, useLanguage } from '../language'
 import { Link, navigate } from '../router'
 import { Loading, useTitle } from '../ui'
 import { CollectionForm } from './CollectionForm'
@@ -6,7 +7,8 @@ import { CollectionForm } from './CollectionForm'
 /** The front page. */
 export function CollectionsPage() {
   useTitle('Collections')
-  const { data, error } = useLoad<Collection[]>('/collections')
+  const language = useLanguage()
+  const { data, error } = useLoad<Collection[]>(inLanguage('/collections', language))
   return (
     <>
       <h1>Collections</h1>

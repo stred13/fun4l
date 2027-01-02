@@ -17,7 +17,7 @@ const decide: FoundPhrase = {
   meanings: [{ definition: 'To decide.', example: 'We must make a decision.' }],
 }
 const phrase = (found: FoundPhrase, source: Phrase['source']): Phrase => ({
-  id: found.id, text: found.text, kind: found.kind, meaningVi: found.meaningVi, meanings: found.meanings, source,
+  id: found.id, language: 'en', text: found.text, kind: found.kind, meaningVi: found.meaningVi, meanings: found.meanings, source,
 })
 const analyzed = sentence(body, { phrases: [giveUp, decide], rules: [rule('Past simple', body, 'made')] })
 const marked = () => [...document.querySelectorAll('.sentences mark')].map((mark) => mark.textContent)
@@ -106,6 +106,7 @@ test('adds a phrase with two meanings', async () => {
   await screen.findByRole('heading', { name: 'give up' })
   screen.getByText('Added by me')
   expect(calls.filter((call) => call.method === 'POST').at(-1)!.body).toEqual({
+    language: 'en',
     kind: 'PHRASAL_VERB',
     text: 'give up',
     meanings: [
@@ -161,7 +162,7 @@ test('adds or ignores a suggestion', async () => {
   await userEvent.click(await screen.findByText('Suggestions from my cards (2)'))
   await userEvent.click(screen.getByRole('button', { name: 'Ignore red car' }))
   await screen.findByText('Suggestions from my cards (1)')
-  expect(calls.find((call) => call.method === 'POST')!.body).toEqual({ text: 'red car' })
+  expect(calls.find((call) => call.method === 'POST')!.body).toEqual({ text: 'red car', language: 'en' })
   await userEvent.click(screen.getByRole('button', { name: 'Add make decision' }))
   const form = within(screen.getAllByRole('form', { name: 'Add a phrase' }).at(-1)!)
   expect((form.getByLabelText('Phrase') as HTMLInputElement).value).toBe('make decision')

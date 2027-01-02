@@ -10,6 +10,7 @@ import {
   type Page,
   type RuleSummary,
 } from '../api'
+import { inLanguage, useLanguage } from '../language'
 import { navigate, useLocation } from '../router'
 import { Pager } from '../Pager'
 import { RuleOptions } from '../RuleOptions'
@@ -24,7 +25,8 @@ const isBusy = (library: Library) => library.analyzing || library.sources.some((
 /** Content from open sources. The address holds the filters. */
 export function LibraryPage() {
   useTitle('Library')
-  const { data, error, reload, setData } = useLoad<Library>('/library')
+  const language = useLanguage()
+  const { data, error, reload, setData } = useLoad<Library>(inLanguage('/library', language))
 
   // Keep the page while the state loads again.
   const [shown, setShown] = useState(data)
@@ -38,10 +40,11 @@ export function LibraryPage() {
     return () => window.clearTimeout(timer)
   }, [data, reload])
 
+  const content = language === 'de' ? 'German sentences' : 'English sentences and conversations'
   return (
     <>
       <h1>Library</h1>
-      <p>Find English sentences and conversations by topic, grammar rule or phrase, and save the good ones to your cards.</p>
+      <p>Find {content} by topic, grammar rule or phrase, and save the good ones to your cards.</p>
       {library ? (
         <>
           <ErrorMessage>{error}</ErrorMessage>
@@ -56,6 +59,7 @@ export function LibraryPage() {
 }
 
 function Sources({ library, onChanged }: { library: Library; onChanged: (library: Library) => void }) {
+  const language = useLanguage()
   const action = useAction()
   const post = (path: string) => action.run(async () => onChanged(await request<Library>('POST', path)))
   const { waiting, analyzing } = library
@@ -90,7 +94,7 @@ function Sources({ library, onChanged }: { library: Library; onChanged: (library
           ) : (
             <>
               <p>{items} not analyzed yet, so the filters for rules and phrases can miss them.</p>
-              <button disabled={action.busy} onClick={() => post('/library/analyze')}>
+              <button disabled={action.busy} onClick={() => post(inLanguage('/library/analyze', language))}>
                 Continue the analysis
               </button>
             </>
@@ -128,6 +132,7 @@ function SourceState({ source, disabled, onDownload }: StateProps) {
 }
 
 function Items({ library }: { library: Library }) {
+  const language = useLanguage()
   const { params } = useLocation()
   const page = pageFrom(params)
   const filters = new URLSearchParams()
@@ -136,8 +141,8 @@ function Items({ library }: { library: Library }) {
     if (value) filters.set(name, value)
   }
   const phrase = filters.get('phrase') ?? ''
-  const rules = useLoad<RuleSummary[]>('/rules')
-  const collections = useLoad<Collection[]>('/collections')
+  const rules = useLoad<RuleSummary[]>(inLanguage('/rules', language))
+  const collections = useLoad<Collection[]>(inLanguage('/collections', language))
   const [collectionId, setCollectionId] = useState<number>()
 
   const address = (base: URLSearchParams, toPage: number) => {
@@ -145,7 +150,7 @@ function Items({ library }: { library: Library }) {
     if (toPage > 0) next.set('page', String(toPage))
     return next.size > 0 ? `?${next}` : ''
   }
-  const { data, error } = useLoad<Page<LibraryItem>>(`/library/items${address(filters, page)}`)
+  const { data, error } = useLoad<Page<LibraryItem>>(inLanguage(`/library/items${address(filters, page)}`, language))
 
   function filter(name: string, value: string) {
     const next = new URLSearchParams(filters)
@@ -169,15 +174,16 @@ function Items({ library }: { library: Library }) {
       <h2 id="content">Content{data && ` (${data.totalItems.toLocaleString('en')})`}</h2>
       <div className="filters">
         <PhraseField key={phrase} phrase={phrase} onSearch={(value) => filter('phrase', value)} />
-        {select(
-          'type',
-          'Type',
-          'Sentences and conversations',
-          <>
-            <option value="SENTENCE">Sentences</option>
-            <option value="CONVERSATION">Conversations</option>
-          </>,
-        )}
+        {library.sources.some((source) => source.type === 'CONVERSATION') &&
+          select(
+            'type',
+            'Type',
+            'Sentences and conversations',
+            <>
+              <option value="SENTENCE">Sentences</option>
+              <option value="CONVERSATION">Conversations</option>
+            </>,
+          )}
         {select(
           'topic',
           'Topic',
@@ -224,6 +230,7 @@ function Items({ library }: { library: Library }) {
 }
 
 function PhraseField({ phrase, onSearch }: { phrase: string; onSearch: (phrase: string) => void }) {
+  const language = useLanguage()
   const [text, setText] = useState(phrase)
   function search(event: FormEvent) {
     event.preventDefault()
@@ -235,9 +242,9 @@ function PhraseField({ phrase, onSearch }: { phrase: string; onSearch: (phrase: 
         Word or phrase
         <input
           type="search"
-          lang="en"
+          lang={language}
           maxLength={100}
-          placeholder="give up, then press Enter"
+          placeholder={`${language === 'de' ? 'aufstehen' : 'give up'}, then press Enter`}
           value={text}
           onChange={(e) => setText(e.target.value)}
         />

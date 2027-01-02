@@ -11,7 +11,9 @@ import java.util.stream.Collectors;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.text.Span;
 
 /**
@@ -37,7 +39,9 @@ class PhraseSuggestions {
 
 	/** Too general to make a collocation. */
 	private static final Set<String> GENERAL = Set.of("be", "thing", "lot", "bit", "kind", "sort", "other", "such", "same",
-			"next", "last", "few", "many", "much", "more", "most", "several", "whole", "own");
+			"next", "last", "few", "many", "much", "more", "most", "several", "whole", "own", "ding", "sache", "ander", "andere", "viel", "viele",
+			"wenig", "wenige", "ganz", "nächst", "nächster", "letzt", "letzter", "eigen", "erst", "erster", "mehrere", "beide",
+			"solch", "solche", "haben", "sein", "werden");
 
 	private final JdbcClient jdbc;
 
@@ -58,6 +62,8 @@ class PhraseSuggestions {
 	private record Place(long sentenceId, List<Span> spans) {
 	}
 
+	private static final Comparator<Span> BY_START = Comparator.comparingInt(Span::start);
+
 	private record Body(long id, long textId, String body) {
 	}
 
@@ -67,7 +73,16 @@ class PhraseSuggestions {
 
 		final Map<String, List<Place>> pairs = new HashMap<>();
 
+		/** The pairs as the learner reads them. German nouns keep their capital letter. */
+		final Map<String, String> texts = new HashMap<>();
+
+		final boolean german;
+
 		long total;
+
+		Counts(String language) {
+			german = language.equals(Language.GERMAN);
+		}
 
 		/** Each pair counts once in a sentence. */
 		void add(long sentenceId, List<Word> sentence) {
@@ -77,15 +92,27 @@ class PhraseSuggestions {
 				words.merge(word.lemma(), 1, Integer::sum);
 				total++;
 				int noun = nounOf(sentence, i);
-				if (noun > 0 && isUseful(word) && isUseful(sentence.get(noun))) {
-					found.putIfAbsent(word.lemma() + " " + sentence.get(noun).lemma(),
-							new Place(sentenceId, List.of(word.span(), sentence.get(noun).span())));
+				if (noun >= 0 && isUseful(word) && isUseful(sentence.get(noun))) {
+					// The German base form of a verb stands at the end: "Entscheidung treffen".
+					List<Word> words = german && word.pos().equals("VERB") ? List.of(sentence.get(noun), word)
+							: List.of(word, sentence.get(noun));
+					String pair = words.get(0).lemma() + " " + words.get(1).lemma();
+					texts.putIfAbsent(pair, words.stream()
+						.map(one -> german && one.pos().equals("NOUN") ? StringUtils.capitalize(one.lemma()) : one.lemma())
+						.collect(Collectors.joining(" ")));
+					found.putIfAbsent(pair, new Place(sentenceId, words.stream().map(Word::span).sorted(BY_START).toList()));
 				}
 			}
 			found.forEach((pair, place) -> pairs.computeIfAbsent(pair, key -> new ArrayList<>()).add(place));
 		}
 
-		private static int nounOf(List<Word> sentence, int first) {
+		private int nounOf(List<Word> sentence, int first) {
+			// "Dass sie eine Entscheidung trifft", "eine Entscheidung zu treffen"
+			int before = first > 1 && sentence.get(first - 1).pos().equals("PART") ? first - 2 : first - 1;
+			if (german && sentence.get(first).pos().equals("VERB") && before >= 0 && sentence.get(before).pos().equals("NOUN")
+					&& sentence.get(first).span().start() <= sentence.get(before).span().end() + 4) {
+				return before;
+			}
 			String pos = sentence.get(first).pos();
 			int between = pos.equals("VERB") ? MAX_BETWEEN : 0;
 			if (!pos.equals("VERB") && !pos.equals("ADJ")) {
@@ -119,9 +146,13 @@ class PhraseSuggestions {
 
 	}
 
-	List<Suggestion> find() {
-		Counts counts = count();
-		var known = new HashSet<>(jdbc.sql("SELECT match_key FROM phrase UNION SELECT match_key FROM ignored_suggestion")
+	List<Suggestion> find(String language) {
+		Counts counts = count(language);
+		var known = new HashSet<>(jdbc.sql("""
+				SELECT match_key FROM phrase WHERE language = :language
+				UNION SELECT match_key FROM ignored_suggestion WHERE language = :language
+				""")
+			.param("language", language)
 			.query(String.class)
 			.list());
 		List<String> best = counts.pairs.entrySet()
@@ -133,19 +164,19 @@ class PhraseSuggestions {
 				.thenComparing(Comparator.naturalOrder()))
 			.limit(MAX_SUGGESTIONS)
 			.toList();
-		return withExamples(best, counts.pairs);
+		return withExamples(best, counts);
 	}
 
 	/** Reads the words of all sentences, one sentence after the other. The same sentence in two texts counts once. */
-	private Counts count() {
-		var counts = new Counts();
+	private Counts count(String language) {
+		var counts = new Counts(language);
 		var sentence = new ArrayList<Word>();
 		long[] current = { -1 };
 		jdbc.sql("""
 				SELECT sentence_id, start_offset, end_offset, lower(lemma) AS lemma, pos FROM sentence_word
-				WHERE sentence_id IN (SELECT min(id) FROM sentence GROUP BY md5(body))
+				WHERE sentence_id IN (SELECT min(id) FROM sentence WHERE language = :language GROUP BY md5(body))
 				ORDER BY sentence_id, start_offset
-				""").query(row -> {
+				""").param("language", language).query(row -> {
 			long id = row.getLong("sentence_id");
 			if (id != current[0]) {
 				counts.add(current[0], sentence);
@@ -159,7 +190,8 @@ class PhraseSuggestions {
 		return counts;
 	}
 
-	private List<Suggestion> withExamples(List<String> pairs, Map<String, List<Place>> places) {
+	private List<Suggestion> withExamples(List<String> pairs, Counts counts) {
+		Map<String, List<Place>> places = counts.pairs;
 		if (pairs.isEmpty()) {
 			return List.of();
 		}
@@ -174,7 +206,7 @@ class PhraseSuggestions {
 			.stream()
 			.collect(Collectors.toMap(Body::id, body -> body));
 		return pairs.stream()
-			.map(pair -> new Suggestion(pair, places.get(pair).size(),
+			.map(pair -> new Suggestion(counts.texts.get(pair), places.get(pair).size(),
 					places.get(pair)
 						.stream()
 						.limit(MAX_EXAMPLES)
@@ -185,10 +217,10 @@ class PhraseSuggestions {
 			.toList();
 	}
 
-	void ignore(String text) {
+	void ignore(String language, String text) {
 		jdbc.sql("INSERT INTO ignored_suggestion (language, match_key) VALUES (:language, :key) ON CONFLICT DO NOTHING")
-			.param("language", PhraseCatalog.LANGUAGE)
-			.param("key", PhraseWords.key(text))
+			.param("language", language)
+			.param("key", PhraseWords.key(language, text))
 			.update();
 	}
 

@@ -1,0 +1,672 @@
+# The German grammar rules. The ids are the ones the analyzer returns.
+# The same fields and the same order rules as in en.yaml. The examples are German, the explanations English and Vietnamese.
+# Explanations: 2 to 4 short sentences for a learner from A2 to B1.
+
+- id: de-praesens
+  name: Präsens (present)
+  category: Tenses
+  subcategory: "Present"
+  structure: "verb stem + -e, -st, -t, -en: ich wohne, du wohnst, er wohnt"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use it for now, for habits and facts, and often for the future: Ich komme morgen.
+    German has no form like "I am working", so ich arbeite means both "I work" and "I am working".
+    Many common verbs change their vowel with du and er: ich fahre, du fährst, er fährt.
+  explanationVi: >-
+    Dùng cho hiện tại, thói quen, sự thật, và thường cả cho tương lai: Ich komme morgen.
+    Tiếng Đức không có thì tiếp diễn riêng, nên ich arbeite có nghĩa là "tôi làm việc" và cả "tôi đang làm việc".
+    Nhiều động từ thông dụng đổi nguyên âm với du và er: ich fahre, du fährst, er fährt.
+
+- id: de-present-since
+  name: Präsens with seit
+  category: Tenses
+  subcategory: "Present"
+  structure: "Präsens + seit + dative: Ich wohne seit drei Jahren hier"
+  level: A2
+  explanationEn: >-
+    Use the Präsens with seit for something that started in the past and still continues.
+    English uses "have been" here, but German stays in the present.
+    After seit comes the dative: seit einem Jahr.
+  explanationVi: >-
+    Dùng Präsens với seit cho việc bắt đầu trong quá khứ và vẫn còn tiếp diễn.
+    Tiếng Anh dùng thì hoàn thành ở đây, nhưng tiếng Đức vẫn dùng thì hiện tại.
+    Sau seit là dativ (cách 3): seit einem Jahr.
+
+- id: de-perfekt
+  name: Perfekt
+  category: Tenses
+  subcategory: "Past"
+  structure: "haben/sein + participle at the end: Ich habe gegessen"
+  level: A2
+  basic: true
+  explanationEn: >-
+    It is the normal past tense when people speak: Ich habe einen Brief geschrieben.
+    Most verbs take haben. Verbs of movement to a place or of change take sein: Ich bin nach Hause gegangen.
+  explanationVi: >-
+    Đây là thì quá khứ thông dụng khi nói: Ich habe einen Brief geschrieben.
+    Phần lớn động từ dùng haben. Động từ chỉ sự di chuyển đến một nơi hoặc sự thay đổi dùng sein: Ich bin nach Hause gegangen.
+
+- id: de-praeteritum
+  name: Präteritum (simple past)
+  category: Tenses
+  subcategory: "Past"
+  structure: "stem + -te: ich machte; or a new stem: ich ging"
+  level: A2
+  basic: true
+  explanationEn: >-
+    Use it mainly in written stories, reports and news.
+    When people speak, it is common only for a few verbs, such as sein, haben and the modal verbs: Ich war müde.
+    The forms for ich and er are the same: ich ging, er ging.
+  explanationVi: >-
+    Dùng chủ yếu trong truyện, báo cáo và tin tức viết.
+    Khi nói, thì này chỉ phổ biến với một số động từ như sein, haben và động từ khuyết thiếu: Ich war müde.
+    Dạng của ich và er giống nhau: ich ging, er ging.
+
+- id: de-plusquamperfekt
+  name: Plusquamperfekt (past perfect)
+  category: Tenses
+  subcategory: "Past"
+  structure: "hatte/war + participle: Der Film hatte schon begonnen"
+  level: B1
+  explanationEn: >-
+    Use it for something that happened before another moment in the past.
+    It often stands with nachdem or schon: Nachdem ich gegessen hatte, ging ich schlafen.
+    Verbs that take sein in the Perfekt take war here.
+  explanationVi: >-
+    Dùng cho việc đã xảy ra trước một thời điểm khác trong quá khứ.
+    Thì này thường đi với nachdem hoặc schon: Nachdem ich gegessen hatte, ging ich schlafen.
+    Động từ dùng sein ở Perfekt thì ở đây dùng war.
+
+- id: de-futur-1
+  name: Futur I
+  category: Tenses
+  subcategory: "Future"
+  structure: "werden + infinitive at the end: Ich werde dich anrufen"
+  level: A2
+  explanationEn: >-
+    Use it for plans, promises and predictions.
+    It can also show a guess about now: Er wird zu Hause sein.
+    With a time word such as morgen, the Präsens is more common.
+  explanationVi: >-
+    Dùng cho kế hoạch, lời hứa và dự đoán.
+    Nó cũng có thể diễn tả phỏng đoán về hiện tại: Er wird zu Hause sein.
+    Khi có từ chỉ thời gian như morgen, người Đức thường dùng Präsens hơn.
+
+- id: de-futur-2
+  name: Futur II
+  category: Tenses
+  subcategory: "Future"
+  structure: "werden + participle + haben/sein: Ich werde es gelesen haben"
+  level: B2
+  explanationEn: >-
+    Use it for something that will be finished before a moment in the future.
+    It is more often a guess about the past: Er wird den Bus verpasst haben means that he probably missed the bus.
+  explanationVi: >-
+    Dùng cho việc sẽ hoàn thành trước một thời điểm trong tương lai.
+    Nó thường là phỏng đoán về quá khứ hơn: Er wird den Bus verpasst haben nghĩa là có lẽ anh ấy đã lỡ xe buýt.
+
+- id: de-modal-verb
+  name: Modal verb
+  category: Modal verbs
+  structure: "können, müssen, dürfen, sollen, wollen, möchte + infinitive at the end"
+  level: A1
+  basic: true
+  explanationEn: >-
+    A modal verb says what somebody can, must, may or wants to do. The other verb goes to the end without zu: Ich muss heute arbeiten.
+    Be careful: nicht müssen means "not have to", and nicht dürfen means "must not".
+  explanationVi: >-
+    Động từ khuyết thiếu cho biết ai đó có thể, phải, được phép hoặc muốn làm gì. Động từ còn lại đứng cuối câu, không có zu: Ich muss heute arbeiten.
+    Chú ý: nicht müssen nghĩa là "không cần phải", còn nicht dürfen nghĩa là "không được phép".
+
+- id: de-brauchen-zu
+  name: brauchen + zu
+  category: Modal verbs
+  structure: "nicht/kein/nur + brauchen + zu + infinitive: Du brauchst nicht zu warten"
+  level: B1
+  explanationEn: >-
+    With nicht, kein or nur, brauchen is like müssen: Du brauchst nicht zu warten means "You do not have to wait".
+    Without one of these words, use müssen. In everyday speech, many people leave out zu.
+  explanationVi: >-
+    Khi đi với nicht, kein hoặc nur, brauchen giống như müssen: Du brauchst nicht zu warten nghĩa là "Bạn không cần phải đợi".
+    Nếu không có những từ này, hãy dùng müssen. Trong lời nói hằng ngày, nhiều người bỏ zu.
+
+- id: de-lassen
+  name: lassen + infinitive
+  category: Modal verbs
+  structure: "lassen + infinitive at the end: Ich lasse mein Auto reparieren"
+  level: B1
+  explanationEn: >-
+    It means that somebody else does something for you: Ich lasse mir die Haare schneiden.
+    It can also mean to allow something: Sie lässt die Kinder spielen.
+    There is no zu before the infinitive.
+  explanationVi: >-
+    Cấu trúc này nghĩa là nhờ hoặc thuê người khác làm việc gì cho mình: Ich lasse mir die Haare schneiden.
+    Nó cũng có nghĩa là cho phép: Sie lässt die Kinder spielen.
+    Không có zu trước động từ nguyên mẫu.
+
+- id: de-konjunktiv-2
+  name: Konjunktiv II
+  category: Subjunctive
+  structure: "würde + infinitive; or hätte, wäre, könnte: Ich würde gern reisen"
+  level: B1
+  explanationEn: >-
+    Use it for things that are not real, for wishes, for advice and to be polite: Könnten Sie mir helfen?
+    Most verbs use würde + infinitive. For sein, haben and the modal verbs, use the short forms wäre, hätte and könnte.
+  explanationVi: >-
+    Dùng cho điều không có thật, mong ước, lời khuyên và để nói lịch sự: Könnten Sie mir helfen?
+    Phần lớn động từ dùng würde + động từ nguyên mẫu. Với sein, haben và động từ khuyết thiếu, hãy dùng dạng ngắn như wäre, hätte và könnte.
+
+- id: de-konjunktiv-2-past
+  name: Konjunktiv II in the past
+  category: Subjunctive
+  structure: "hätte/wäre + participle: Ich hätte gewartet; hätte + infinitive + modal: Du hättest fragen sollen"
+  level: B2
+  explanationEn: >-
+    Use it for something that did not happen in the past: Ich wäre gern gekommen.
+    With a modal verb, two infinitives stand at the end: Das hättest du mir sagen sollen means "You should have told me that".
+  explanationVi: >-
+    Dùng cho điều đã không xảy ra trong quá khứ: Ich wäre gern gekommen.
+    Khi có động từ khuyết thiếu, hai động từ nguyên mẫu đứng cuối câu: Das hättest du mir sagen sollen nghĩa là "Đáng lẽ bạn nên nói với tôi điều đó".
+
+- id: de-konjunktiv-1
+  name: Konjunktiv I
+  category: Subjunctive
+  structure: "stem + -e: er habe, sie komme, es sei"
+  level: C1
+  explanationEn: >-
+    News and formal texts use it to report what somebody said: Der Minister sagte, er habe keine Zeit.
+    It shows that these are the words of another person, not of the writer.
+    You will mostly read it. In everyday speech, people use the normal forms or Konjunktiv II.
+  explanationVi: >-
+    Tin tức và văn bản trang trọng dùng nó để thuật lại lời người khác: Der Minister sagte, er habe keine Zeit.
+    Nó cho thấy đây là lời của người khác, không phải của người viết.
+    Bạn chủ yếu gặp nó khi đọc. Trong lời nói hằng ngày, người ta dùng dạng bình thường hoặc Konjunktiv II.
+
+- id: de-conditional-real
+  name: Real condition with wenn
+  category: Conditionals and wishes
+  structure: "wenn/falls + ... verb, verb + subject: Wenn es regnet, bleibe ich hier"
+  level: A2
+  explanationEn: >-
+    Use it for something that is possible or that always happens. In the wenn part, the verb goes to the end.
+    If this part comes first, the main part starts with its verb: Wenn es regnet, bleiben wir zu Hause.
+    Wenn can also mean "whenever", but falls means only "if".
+  explanationVi: >-
+    Dùng cho điều có thể xảy ra hoặc luôn xảy ra. Trong mệnh đề wenn, động từ đứng cuối.
+    Nếu mệnh đề này đứng trước, mệnh đề chính bắt đầu bằng động từ: Wenn es regnet, bleiben wir zu Hause.
+    Wenn cũng có thể nghĩa là "mỗi khi", còn falls chỉ có nghĩa là "nếu".
+
+- id: de-conditional-unreal
+  name: Unreal condition
+  category: Conditionals and wishes
+  structure: "wenn + Konjunktiv II, Konjunktiv II: Wenn ich Zeit hätte, würde ich lesen"
+  level: B1
+  explanationEn: >-
+    Use it to imagine something that is not true now: Wenn ich Zeit hätte, würde ich mehr lesen.
+    Both parts have a Konjunktiv II, which is different from English.
+  explanationVi: >-
+    Dùng để tưởng tượng điều không đúng ở hiện tại: Wenn ich Zeit hätte, würde ich mehr lesen.
+    Cả hai mệnh đề đều dùng Konjunktiv II, khác với tiếng Anh.
+
+- id: de-conditional-unreal-past
+  name: Unreal condition in the past
+  category: Conditionals and wishes
+  structure: "wenn + participle + hätte/wäre, hätte/wäre + participle"
+  level: B2
+  explanationEn: >-
+    Use it to imagine a different past: Wenn ich das gewusst hätte, wäre ich früher gekommen.
+    Both parts have hätte or wäre with a participle. In the wenn part, hätte or wäre stands at the very end.
+  explanationVi: >-
+    Dùng để tưởng tượng một quá khứ khác: Wenn ich das gewusst hätte, wäre ich früher gekommen.
+    Cả hai mệnh đề đều có hätte hoặc wäre với phân từ. Trong mệnh đề wenn, hätte hoặc wäre đứng cuối cùng.
+
+- id: de-wish
+  name: Wish
+  category: Conditionals and wishes
+  structure: "Ich wünschte, ... Konjunktiv II; Wenn ... doch/nur + Konjunktiv II!"
+  level: B2
+  explanationEn: >-
+    Use it for something that you would like to be different: Ich wünschte, ich hätte mehr Zeit.
+    You can also say only the wenn part with doch or nur: Wenn er doch hier wäre!
+  explanationVi: >-
+    Dùng cho điều bạn ước khác đi: Ich wünschte, ich hätte mehr Zeit.
+    Bạn cũng có thể chỉ nói mệnh đề wenn với doch hoặc nur: Wenn er doch hier wäre!
+
+- id: de-passiv
+  name: Passive with werden
+  category: Passive
+  structure: "werden + participle at the end: Das Haus wird gebaut"
+  level: B1
+  explanationEn: >-
+    Use it when the action is more important than the person who does it: Das Haus wurde 1920 gebaut.
+    Add the person with von: Der Brief wurde von Anna geschrieben.
+    In the Perfekt, the participle of werden is worden: Das Problem ist gelöst worden.
+  explanationVi: >-
+    Dùng khi hành động quan trọng hơn người thực hiện: Das Haus wurde 1920 gebaut.
+    Thêm người thực hiện với von: Der Brief wurde von Anna geschrieben.
+    Ở Perfekt, phân từ của werden là worden: Das Problem ist gelöst worden.
+
+- id: de-zustandspassiv
+  name: Passive with sein
+  category: Passive
+  structure: "sein + participle: Die Tür ist geschlossen"
+  level: B1
+  explanationEn: >-
+    It shows a state, which is the result of an earlier action: Die Tür ist geschlossen means that somebody closed it before.
+    With werden you see the action, and with sein only the result.
+  explanationVi: >-
+    Nó cho thấy một trạng thái là kết quả của hành động trước đó: Die Tür ist geschlossen nghĩa là trước đó có người đã đóng cửa.
+    Với werden ta thấy hành động, còn với sein ta chỉ thấy kết quả.
+
+- id: de-man
+  name: man
+  category: Passive
+  structure: "man + verb in the er form: Hier spricht man Deutsch"
+  level: A2
+  basic: true
+  explanationEn: >-
+    Man means people in general, like "you" or "they" in English: Das kann man essen.
+    The verb has the form for er. Do not mix it up with der Mann, which has two n.
+  explanationVi: >-
+    Man chỉ mọi người nói chung, giống như "người ta": Das kann man essen.
+    Động từ chia như với er. Đừng nhầm với der Mann (người đàn ông), từ này có hai chữ n.
+
+- id: de-relativsatz
+  name: Relative clause
+  category: Clauses
+  subcategory: "Relative clauses"
+  structure: "noun, der/die/das ... verb at the end: der Mann, der nebenan wohnt"
+  level: B1
+  explanationEn: >-
+    It says more about a noun. The relative pronoun has the gender of the noun, but its case depends on its job in the clause: der Mann, den ich kenne.
+    The verb goes to the end, and there is always a comma.
+    You can never leave out the pronoun as in English "the man I know".
+  explanationVi: >-
+    Mệnh đề này nói rõ thêm về một danh từ. Đại từ quan hệ theo giống của danh từ, nhưng cách của nó tùy vào vai trò trong mệnh đề: der Mann, den ich kenne.
+    Động từ đứng cuối và luôn có dấu phẩy.
+    Không bao giờ được bỏ đại từ này như trong tiếng Anh.
+
+- id: de-dass-clause
+  name: dass clause
+  category: Clauses
+  subcategory: "Noun clauses"
+  structure: "..., dass + subject ... verb: Ich glaube, dass er kommt"
+  level: A2
+  explanationEn: >-
+    It often follows verbs such as wissen, glauben, sagen and hoffen. The verb goes to the end: Ich weiß, dass du recht hast.
+    Dass with ss is the conjunction, and das with one s is an article or a pronoun.
+  explanationVi: >-
+    Mệnh đề này thường đi sau các động từ như wissen, glauben, sagen và hoffen. Động từ đứng cuối: Ich weiß, dass du recht hast.
+    Dass với ss là liên từ, còn das với một s là mạo từ hoặc đại từ.
+
+- id: de-indirect-question
+  name: Indirect question
+  category: Clauses
+  subcategory: "Noun clauses"
+  structure: "..., ob/wo/wann/wie ... verb: Ich weiß nicht, ob er kommt"
+  level: B1
+  explanationEn: >-
+    It is a question inside another sentence: Weißt du, wo er wohnt?
+    The verb goes to the end. Use ob if the question has no question word.
+    Ob means "whether", and wenn cannot replace it here.
+  explanationVi: >-
+    Đây là câu hỏi nằm trong một câu khác: Weißt du, wo er wohnt?
+    Động từ đứng cuối. Dùng ob nếu câu hỏi không có từ để hỏi.
+    Ob nghĩa là "liệu có", và không thể thay bằng wenn ở đây.
+
+- id: de-time-clause
+  name: Time clause
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "als, während, nachdem, bevor, bis, sobald, seit + ... verb at the end"
+  level: B1
+  explanationEn: >-
+    It says when something happens, and its verb goes to the end: Bevor ich schlafe, lese ich.
+    Use als for one time in the past: Als ich ein Kind war, wohnten wir in Bonn.
+    For things that happened again and again, use wenn.
+  explanationVi: >-
+    Mệnh đề này cho biết khi nào việc gì xảy ra, và động từ của nó đứng cuối: Bevor ich schlafe, lese ich.
+    Dùng als cho một lần trong quá khứ: Als ich ein Kind war, wohnten wir in Bonn.
+    Với việc lặp đi lặp lại, hãy dùng wenn.
+
+- id: de-reason-clause
+  name: Reason clause with weil or da
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "..., weil + subject ... verb: weil ich krank bin"
+  level: A2
+  explanationEn: >-
+    It gives a reason, and its verb goes to the end: Ich bleibe zu Hause, weil ich krank bin.
+    Da has the same meaning, is more formal and often comes first. After denn, which also means "because", the word order does not change.
+  explanationVi: >-
+    Mệnh đề này nêu lý do, và động từ của nó đứng cuối: Ich bleibe zu Hause, weil ich krank bin.
+    Da có cùng nghĩa, trang trọng hơn và thường đứng đầu câu. Sau denn, cũng nghĩa là "vì", trật tự từ không đổi.
+
+- id: de-contrast-clause
+  name: Contrast clause with obwohl
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "obwohl + subject ... verb, verb + subject"
+  level: B1
+  explanationEn: >-
+    Obwohl means "although" and shows a surprise: Obwohl es kalt war, gingen wir spazieren.
+    The verb of this part goes to the end. You can say the same with trotzdem in a second main clause: Es war kalt, trotzdem gingen wir spazieren.
+  explanationVi: >-
+    Obwohl nghĩa là "mặc dù" và cho thấy điều bất ngờ: Obwohl es kalt war, gingen wir spazieren.
+    Động từ của mệnh đề này đứng cuối. Có thể nói ý đó với trotzdem trong mệnh đề chính thứ hai: Es war kalt, trotzdem gingen wir spazieren.
+
+- id: de-purpose-clause
+  name: Purpose with um ... zu or damit
+  category: Clauses
+  subcategory: "Adverb clauses"
+  structure: "um ... zu + infinitive; damit + subject ... verb"
+  level: B1
+  explanationEn: >-
+    It says why somebody does something: Sie spart Geld, um ein Auto zu kaufen.
+    Use um ... zu if both parts have the same subject. With two different subjects, use damit: Ich spreche langsam, damit du mich verstehst.
+  explanationVi: >-
+    Mệnh đề này cho biết mục đích của việc làm: Sie spart Geld, um ein Auto zu kaufen.
+    Dùng um ... zu nếu hai phần có cùng chủ ngữ. Nếu chủ ngữ khác nhau, hãy dùng damit: Ich spreche langsam, damit du mich verstehst.
+
+- id: de-inversion
+  name: Verb before the subject
+  category: Word order and linking
+  structure: "other word + verb + subject: Heute gehe ich ins Kino"
+  level: A1
+  basic: true
+  explanationEn: >-
+    In a German statement, the verb is always in second place. If a time, a place or an object comes first, the subject goes after the verb: Morgen habe ich Zeit.
+    A whole clause in first place also counts as one part: Wenn ich Zeit habe, komme ich.
+  explanationVi: >-
+    Trong câu trần thuật tiếng Đức, động từ luôn ở vị trí thứ hai. Nếu thời gian, nơi chốn hoặc tân ngữ đứng đầu, chủ ngữ đứng sau động từ: Morgen habe ich Zeit.
+    Cả một mệnh đề đứng đầu cũng được tính là một phần: Wenn ich Zeit habe, komme ich.
+
+- id: de-connector-adverb
+  name: Linking adverb
+  category: Word order and linking
+  structure: "deshalb, trotzdem, außerdem, dann, sonst + verb + subject"
+  level: B1
+  explanationEn: >-
+    These words link two main clauses: Es regnet, deshalb bleibe ich hier.
+    They take the first place, so the verb comes directly after them and then the subject.
+    Deshalb gives a result, trotzdem a surprise, außerdem one more point, and sonst means "otherwise".
+  explanationVi: >-
+    Những từ này nối hai mệnh đề chính: Es regnet, deshalb bleibe ich hier.
+    Chúng chiếm vị trí đầu, nên động từ đứng ngay sau rồi mới đến chủ ngữ.
+    Deshalb nêu kết quả, trotzdem nêu điều bất ngờ, außerdem thêm một ý, và sonst nghĩa là "nếu không thì".
+
+- id: de-paired-conjunction
+  name: Paired conjunction
+  category: Word order and linking
+  structure: "nicht nur ... sondern auch; entweder ... oder; weder ... noch; sowohl ... als auch"
+  level: B1
+  explanationEn: >-
+    These words come in pairs and link two parts of the same kind: Sie spricht sowohl Deutsch als auch Englisch.
+    Weder ... noch already has a negative meaning, so do not add nicht or kein.
+  explanationVi: >-
+    Những từ này đi thành cặp và nối hai phần cùng loại: Sie spricht sowohl Deutsch als auch Englisch.
+    Weder ... noch đã mang nghĩa phủ định, nên không thêm nicht hoặc kein.
+
+- id: de-komparativ
+  name: Comparative
+  category: Comparison
+  structure: "adjective + -er (+ als): schneller als; mehr, besser, lieber"
+  level: A2
+  explanationEn: >-
+    Add -er to compare two things, and use als for "than": Der Zug ist schneller als der Bus.
+    Many short adjectives get an umlaut: alt, älter. Some are irregular: gut, besser and viel, mehr.
+    German does not use mehr before an adjective, so "more interesting" is interessanter.
+  explanationVi: >-
+    Thêm -er để so sánh hai thứ, và dùng als với nghĩa "hơn": Der Zug ist schneller als der Bus.
+    Nhiều tính từ ngắn thêm dấu umlaut: alt, älter. Một số từ bất quy tắc: gut, besser và viel, mehr.
+    Tiếng Đức không dùng mehr trước tính từ, nên "thú vị hơn" là interessanter.
+
+- id: de-superlativ
+  name: Superlative
+  category: Comparison
+  structure: "am + adjective + -sten; der/die/das + adjective + -ste"
+  level: A2
+  explanationEn: >-
+    Use it for the highest degree. Before a noun, say der schnellste Zug. Without a noun, say am schnellsten: Dieser Zug fährt am schnellsten.
+    Irregular forms are am besten, am meisten and am liebsten.
+  explanationVi: >-
+    Dùng cho mức độ cao nhất. Trước danh từ, nói der schnellste Zug. Khi không có danh từ, nói am schnellsten: Dieser Zug fährt am schnellsten.
+    Các dạng bất quy tắc là am besten, am meisten và am liebsten.
+
+- id: de-so-wie
+  name: so ... wie
+  category: Comparison
+  structure: "(genau)so + adjective + wie: Er ist so groß wie ich"
+  level: A2
+  explanationEn: >-
+    It says that two things are equal: Er ist so groß wie ich.
+    Genauso makes it stronger: genauso groß wie ich. With nicht, the first thing is less: Er ist nicht so groß wie ich.
+    Use wie here, and als only after a comparative.
+  explanationVi: >-
+    Cấu trúc này cho biết hai thứ ngang nhau: Er ist so groß wie ich.
+    Genauso nhấn mạnh hơn: genauso groß wie ich. Với nicht, vế đầu kém hơn: Er ist nicht so groß wie ich.
+    Ở đây dùng wie, còn als chỉ dùng sau dạng so sánh hơn.
+
+- id: de-je-desto
+  name: je ... desto
+  category: Comparison
+  structure: "je + comparative ... verb, desto/umso + comparative + verb + subject"
+  level: B2
+  explanationEn: >-
+    It shows that two things change together: Je mehr du übst, desto besser wirst du.
+    In the je part, the verb goes to the end. In the desto part, the verb comes directly after the comparative.
+  explanationVi: >-
+    Cấu trúc này cho thấy hai điều thay đổi cùng nhau, như "càng ... càng": Je mehr du übst, desto besser wirst du.
+    Trong phần je, động từ đứng cuối. Trong phần desto, động từ đứng ngay sau từ so sánh.
+
+- id: de-dative-object
+  name: Dative object
+  category: Cases and prepositions
+  structure: "verb + person in the dative: Ich gebe dem Kind ein Buch"
+  level: A2
+  explanationEn: >-
+    The dative often shows the person who gets something: Ich gebe meiner Mutter Blumen.
+    Some verbs always take it, for example helfen, danken, gefallen and gehören: Ich helfe dir.
+    The articles are dem, der and dem, and den for the plural.
+  explanationVi: >-
+    Dativ (cách 3) thường chỉ người nhận được gì đó: Ich gebe meiner Mutter Blumen.
+    Một số động từ luôn đi với dativ, ví dụ helfen, danken, gefallen và gehören: Ich helfe dir.
+    Mạo từ là dem, der và dem, còn số nhiều là den.
+
+- id: de-genitive
+  name: Genitive
+  category: Cases and prepositions
+  structure: "noun + des/der + noun: das Auto meines Vaters"
+  level: B1
+  explanationEn: >-
+    It shows who or what something belongs to: die Farbe des Autos.
+    Masculine and neuter nouns get -s or -es. In everyday speech, people often use von instead: das Auto von meinem Vater.
+  explanationVi: >-
+    Genitiv (cách 2) cho biết cái gì thuộc về ai hoặc cái gì: die Farbe des Autos.
+    Danh từ giống đực và giống trung thêm -s hoặc -es. Trong lời nói hằng ngày, người ta thường dùng von: das Auto von meinem Vater.
+
+- id: de-accusative-preposition
+  name: Preposition with accusative
+  category: Cases and prepositions
+  structure: "durch, für, gegen, ohne, um + accusative: für den Mann"
+  level: A2
+  basic: true
+  explanationEn: >-
+    After these prepositions, the accusative always follows: Das Geschenk ist für meinen Bruder.
+    Only the masculine form is different from the nominative: der becomes den, and ein becomes einen.
+  explanationVi: >-
+    Sau các giới từ này luôn là akkusativ (cách 4): Das Geschenk ist für meinen Bruder.
+    Chỉ giống đực khác với nominativ (cách 1): der thành den, và ein thành einen.
+
+- id: de-dative-preposition
+  name: Preposition with dative
+  category: Cases and prepositions
+  structure: "aus, bei, mit, nach, seit, von, zu + dative: mit dem Bus"
+  level: A2
+  basic: true
+  explanationEn: >-
+    After these prepositions, the dative always follows: Ich fahre mit dem Bus.
+    Some join with the article: zu dem becomes zum, zu der becomes zur, bei dem becomes beim and von dem becomes vom.
+  explanationVi: >-
+    Sau các giới từ này luôn là dativ (cách 3): Ich fahre mit dem Bus.
+    Một số giới từ nhập với mạo từ: zu dem thành zum, zu der thành zur, bei dem thành beim và von dem thành vom.
+
+- id: de-two-way-preposition
+  name: Two-way preposition
+  category: Cases and prepositions
+  structure: "an, auf, hinter, in, neben, über, unter, vor, zwischen + accusative or dative"
+  level: A2
+  explanationEn: >-
+    The case depends on the meaning. Use the accusative for a direction: Ich gehe in die Küche.
+    Use the dative for a place: Ich bin in der Küche.
+    Ask wohin for the accusative and wo for the dative.
+  explanationVi: >-
+    Cách đi sau tùy vào nghĩa. Dùng akkusativ (cách 4) cho hướng đi: Ich gehe in die Küche.
+    Dùng dativ (cách 3) cho vị trí: Ich bin in der Küche.
+    Hỏi wohin thì dùng akkusativ, hỏi wo thì dùng dativ.
+
+- id: de-genitive-preposition
+  name: Preposition with genitive
+  category: Cases and prepositions
+  structure: "trotz, während, wegen, statt + genitive: trotz des Regens"
+  level: B1
+  explanationEn: >-
+    In written German, the genitive follows these prepositions: Während des Essens sprechen wir nicht.
+    When people speak, many use the dative: wegen dem Wetter.
+  explanationVi: >-
+    Trong tiếng Đức viết, sau các giới từ này là genitiv (cách 2): Während des Essens sprechen wir nicht.
+    Khi nói, nhiều người dùng dativ (cách 3): wegen dem Wetter.
+
+- id: de-separable-verb
+  name: Separable verb
+  category: Verb patterns
+  structure: "verb ... particle at the end: Ich stehe um sechs Uhr auf"
+  level: A2
+  basic: true
+  explanationEn: >-
+    Verbs such as aufstehen, anrufen and einkaufen have a particle with its own stress. In a main clause, the particle goes to the end: Ich rufe dich an.
+    The participle has ge in the middle: angerufen. Zu also goes in the middle: anzurufen.
+  explanationVi: >-
+    Các động từ như aufstehen, anrufen và einkaufen có một tiền tố mang trọng âm. Trong mệnh đề chính, tiền tố đứng cuối câu: Ich rufe dich an.
+    Phân từ có ge ở giữa: angerufen. Zu cũng đứng ở giữa: anzurufen.
+
+- id: de-reflexive-verb
+  name: Reflexive verb
+  category: Verb patterns
+  structure: "verb + mich, dich, sich, uns, euch: Ich freue mich"
+  level: A2
+  explanationEn: >-
+    The pronoun means the same person as the subject: Ich wasche mich.
+    Many German verbs need it although English has no "myself" there: sich freuen, sich erinnern, sich beeilen.
+    If there is another object, ich takes mir and du takes dir: Ich wasche mir die Hände.
+  explanationVi: >-
+    Đại từ này chỉ cùng một người với chủ ngữ: Ich wasche mich.
+    Nhiều động từ tiếng Đức cần đại từ này dù nghĩa không có "tự mình": sich freuen, sich erinnern, sich beeilen.
+    Nếu có thêm tân ngữ khác, ich dùng mir và du dùng dir: Ich wasche mir die Hände.
+
+- id: de-zu-infinitive
+  name: Infinitive with zu
+  category: Verb patterns
+  structure: "..., (...) zu + infinitive: Es ist schön, dich zu sehen"
+  level: B1
+  explanationEn: >-
+    It follows many verbs, nouns and adjectives: Ich habe vergessen, dich anzurufen.
+    Zu stands directly before the verb at the end. In separable verbs, it goes after the particle: aufzustehen.
+    After modal verbs, there is no zu.
+  explanationVi: >-
+    Cấu trúc này đi sau nhiều động từ, danh từ và tính từ: Ich habe vergessen, dich anzurufen.
+    Zu đứng ngay trước động từ ở cuối câu. Với động từ tách, zu đứng sau tiền tố: aufzustehen.
+    Sau động từ khuyết thiếu không có zu.
+
+- id: de-verb-preposition
+  name: Verb with a fixed preposition
+  category: Verb patterns
+  structure: "verb + preposition + case: warten auf + accusative"
+  level: B1
+  explanationEn: >-
+    Many verbs belong to one preposition, and you should learn both together with the case: Ich warte auf den Bus.
+    The preposition is often different from English: denken an, träumen von.
+    For things, say darauf or worauf: Worauf wartest du?
+  explanationVi: >-
+    Nhiều động từ đi với một giới từ cố định, và bạn nên học chúng cùng với cách đi sau: Ich warte auf den Bus.
+    Giới từ thường khác với tiếng Anh: denken an, träumen von.
+    Với đồ vật, hãy nói darauf hoặc worauf: Worauf wartest du?
+
+- id: de-w-question
+  name: Question with a question word
+  category: Sentence types
+  structure: "wer, was, wo, wann, warum, wie + verb + subject?"
+  level: A1
+  basic: true
+  explanationEn: >-
+    The question word comes first and the verb second: Wo wohnst du?
+    German needs no extra verb like "do". Use wo for a place, wohin for a direction and woher for the origin.
+  explanationVi: >-
+    Từ để hỏi đứng đầu, động từ đứng thứ hai: Wo wohnst du?
+    Tiếng Đức không cần trợ động từ như "do" trong tiếng Anh. Dùng wo cho nơi chốn, wohin cho hướng đi và woher cho nguồn gốc.
+
+- id: de-yes-no-question
+  name: Yes/no question
+  category: Sentence types
+  structure: "verb + subject ...?: Kommst du morgen?"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Put the verb first and the subject after it: Hast du Zeit?
+    Answer ja or nein. If the question is negative and you do not agree, answer doch: Kommst du nicht mit? Doch!
+  explanationVi: >-
+    Đặt động từ lên đầu và chủ ngữ ngay sau: Hast du Zeit?
+    Trả lời ja hoặc nein. Nếu câu hỏi ở dạng phủ định mà bạn không đồng ý, hãy trả lời doch: Kommst du nicht mit? Doch!
+
+- id: de-imperativ
+  name: Imperative
+  category: Sentence types
+  structure: "du: Komm! ihr: Kommt! Sie: Kommen Sie! wir: Gehen wir!"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use it to ask or tell somebody to do something. For du, take away -st and the pronoun: du kommst becomes Komm!
+    For Sie, keep the pronoun: Nehmen Sie Platz. The word bitte makes it more polite.
+  explanationVi: >-
+    Dùng để yêu cầu hoặc bảo ai làm gì. Với du, bỏ -st và đại từ: du kommst thành Komm!
+    Với Sie, giữ lại đại từ: Nehmen Sie Platz. Từ bitte làm câu lịch sự hơn.
+
+- id: de-es-gibt
+  name: es gibt
+  category: Sentence types
+  structure: "es gibt + accusative: Es gibt einen Park"
+  level: A1
+  basic: true
+  explanationEn: >-
+    It means "there is" and also "there are". The verb does not change for the plural: Es gibt viele Cafés.
+    The accusative follows: Hier gibt es einen Park. For the past, say es gab.
+  explanationVi: >-
+    Nó nghĩa là "có", cho cả số ít và số nhiều. Động từ không đổi với số nhiều: Es gibt viele Cafés.
+    Sau đó là akkusativ (cách 4): Hier gibt es einen Park. Với quá khứ, nói es gab.
+
+- id: de-adjective-ending
+  name: Adjective ending
+  category: Nouns and adjectives
+  structure: "article + adjective + -e, -en, -er, -es, -em + noun: ein kleines Haus"
+  level: A2
+  basic: true
+  explanationEn: >-
+    An adjective before a noun needs an ending, which depends on the article, the gender and the case: der kleine Hund, ein kleiner Hund.
+    After der, die and das, the ending is only -e or -en. After sein, an adjective has no ending: Der Hund ist klein.
+  explanationVi: >-
+    Tính từ đứng trước danh từ cần có đuôi, tùy vào mạo từ, giống và cách: der kleine Hund, ein kleiner Hund.
+    Sau der, die và das, đuôi chỉ là -e hoặc -en. Sau động từ sein, tính từ không có đuôi: Der Hund ist klein.
+
+- id: de-negation
+  name: Negation with nicht and kein
+  category: Nouns and adjectives
+  structure: "kein + noun; nicht before the negated part or at the end"
+  level: A1
+  basic: true
+  explanationEn: >-
+    Use kein for a noun that has ein or no article: Ich habe keine Zeit.
+    Use nicht for everything else: Ich komme nicht. Das ist nicht mein Auto.
+  explanationVi: >-
+    Dùng kein cho danh từ đi với ein hoặc không có mạo từ: Ich habe keine Zeit.
+    Dùng nicht cho các trường hợp còn lại: Ich komme nicht. Das ist nicht mein Auto.

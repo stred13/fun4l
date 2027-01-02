@@ -1,0 +1,87 @@
+# The tags and words that give a German Tatoeba sentence one of the topics in topics.yaml (US-20). Few German sentences
+# have a tag, so most topics come from the words. Words are matched in exactly this form, in lowercase.
+- id: everyday-life
+  tags: [house, home, furniture, clothes, clothing, telephone, greeting, Kleidung, Haushalt, Möbel]
+  words: [schlafzimmer, badezimmer, wohnzimmer, badewanne, dusche, dusch, duschen, duscht, geduscht, wäsche, geschirr, sofa,
+    möbel, vorhang, vorhänge, wecker, aufgewacht, aufwachen, aufstehen, aufgestanden, eingeschlafen, einschlafen, hemd, hemden,
+    schuhe, socken, hose, hosen, jacke, mantel, pullover, regenschirm, nachbar, nachbarn, nachbarin, garage, müll, staubsauger,
+    handtuch, kissen, decke, zahnbürste, zähne, friseur, telefon, telefonnummer, handy, schlüssel, wohnung, aufräumen,
+    aufgeräumt, putzen, geputzt, kühlschrank, waschmaschine, treppe, teppich, lampe, kleid, kleider, brille, umgezogen]
+- id: relationships
+  tags: [love, relatives, family, Familie, Liebe, romance, marriage]
+  words: [ehemann, ehefrau, mutter, vater, eltern, schwester, bruder, schwestern, brüder, geschwister, großmutter, großvater,
+    großeltern, oma, opa, tante, onkel, cousin, cousine, cousins, neffe, nichte, enkel, enkelin, verheiratet, heiraten, geheiratet,
+    heiratet, hochzeit, scheidung, geschieden, freundschaft, zwillinge, verlobt, verlobter, verlobte, familie, sohn, tochter,
+    söhne, töchter, verliebt, schwiegermutter, schwiegereltern]
+- id: feelings
+  tags: [feelings, feeling, emotion, opinion, compliment, Gefühle]
+  words: [glücklich, traurig, wütend, angst, eifersüchtig, stolz, einsam, peinlich, enttäuscht, aufgeregt, nervös, besorgt,
+    dankbar, genervt, überrascht, glück, trauer, wut, freude, freut, freue, freuen, gefreut, ärgert, ärgere, geärgert, weint,
+    weinen, weinte, geweint, langweilig, langweilt, verzweifelt, zufrieden, unglücklich, erschrocken, schämen, schämt, hoffnung,
+    gefühl, gefühle, stimmung, sorgen, vermisse, vermisst]
+- id: food-and-drink
+  tags: [food, gastronomy, cooking, restaurant, drink, fruit, Küche, Essen und Trinken, Essen, Getränke, Lebensmittel, Obst, meal]
+  words: [frühstück, mittagessen, abendessen, restaurant, restaurants, speisekarte, kellner, kellnerin, kaffee, tee, suppe,
+    salat, brot, brötchen, käse, reis, pizza, hähnchen, huhn, rindfleisch, schweinefleisch, fleisch, kartoffeln, kartoffel,
+    tomaten, gemüse, obst, apfel, äpfel, kuchen, torte, nachtisch, lecker, rezept, kochen, kocht, gekocht, hungrig,
+    hunger, durst, durstig, saft, milch, zucker, salz, wein, bier, ei, eier, nudeln, schokolade, wurst, butter, backen,
+    gebacken, schmeckt, geschmeckt, gegessen, getrunken, gabel, löffel]
+- id: travel
+  tags: [travel, traffic, transport, transportation, train, car, hotel, airport, airplane, public transport, Auto, Verkehr,
+    Reisen, Reise, Eisenbahn, Urlaub]
+  words: [flughafen, flugzeug, flug, flüge, hotel, hotels, reisepass, pass, visum, gepäck, koffer, tourist, touristen, reise,
+    reisen, gereist, ausland, urlaub, ferien, zug, züge, zügen, bahnhof, bus, taxi, bahn, gleis, fahrkarte, fahrkarten, ticket,
+    passagiere, andenken, landkarte, stadtplan, verkehr, autobahn, fähre, haltestelle, abfahrt, verspätung, straßenbahn, fahrrad,
+    führerschein, stau, ampel, kreuzung, parkplatz, parken, auto, autos, tankstelle, strand]
+- id: work
+  tags: [work, job, profession, business, economy, Arbeit, Beruf, Wirtschaft, company]
+  words: [chef, chefin, büro, kollege, kollegen, kollegin, gehalt, angestellte, angestellten, angestellter, mitarbeiter, arbeitgeber,
+    besprechung, sitzung, karriere, eingestellt, gekündigt, kündigen, kündigung, rente, beförderung, befördert, überstunden,
+    firma, firmen, unternehmen, kunde, kunden, vertrag, fabrik, arbeitslos, arbeiter, beruf, feierabend, bewerbung, stelle,
+    streik, arbeitet, arbeitsplatz, geschäftsreise]
+- id: school
+  tags: [school, education, university, learning, language, languages, Schule, Universität, Bildung, Sprache, grammar, Grammatik]
+  words: [schule, schulen, lehrer, lehrerin, schüler, schülerin, schülern, student, studenten, studentin, hausaufgaben, prüfung,
+    prüfungen, klassenzimmer, universität, uni, unterricht, professor, professorin, noten, lehrbuch, wörterbuch, wortschatz,
+    grammatik, aussprache, studium, studiert, studieren, studierte, stipendium, bibliothek, bücherei, abitur, klassenarbeit,
+    vokabeln, schulhof, kindergarten, fremdsprache, fremdsprachen, vorlesung, zeugnis]
+- id: money-and-shopping
+  tags: [money, shopping, bank, price, Geld, Einkaufen, finance]
+  words: [geld, bank, bargeld, dollar, euro, teuer, teure, billig, billiger, preis, preise, bezahlen, bezahlt, bezahlte,
+    einkaufen, eingekauft, supermarkt, kaufhaus, rabatt, kredit, schulden, kreditkarte, geldbeutel, portemonnaie,
+    brieftasche, steuern, steuer, miete, ersparnisse, quittung, rechnung, kostet, kosten, gekostet, gekauft, verkäufer,
+    verkäuferin, geschäft, laden, sparen, gespart, konto, angebot, kasse]
+- id: health
+  tags: [health, medicine, hospital, disease, body, coronavirus, Gesundheit, Medizin, Krankheit, Körper, anatomy, COVID-19]
+  words: [arzt, ärztin, ärzte, doktor, krankenhaus, krankenschwester, medikament, medikamente, medizin, tablette, tabletten,
+    kopfschmerzen, fieber, husten, grippe, zahnarzt, zahnschmerzen, krank, krankheit, krankheiten, schmerzen, schmerz, verletzt,
+    verletzung, operation, operiert, patient, patienten, krankenwagen, allergisch, allergie, diät, vitamine, symptome, impfstoff,
+    geimpft, erkältet, erkältung, gesund, gesundheit, bauchschmerzen, rückenschmerzen, blutdruck, apotheke, wunde, bein,
+    abnehmen, rauchen]
+- id: weather-and-nature
+  tags: [weather, animals, animal, nature, plants, birds, season, Wetter, Tiere und Pflanzen, Tiere, Tier, Natur, Pflanzen, Erde,
+    zoology, botany]
+  words: [wetter, regen, regnet, regnete, geregnet, schnee, schneit, schneite, geschneit, sonnig, bewölkt, windig, sturm, gewitter,
+    temperatur, temperaturen, winter, sommer, herbst, frühling, wald, wälder, fluss, flüsse, berg, berge, meer, ozean, blumen,
+    blume, baum, bäume, tier, tiere, vogel, vögel, hund, hunde, katze, katzen, pferd, pferde, garten, nebel, wolken, sonne,
+    himmel, wind, insekten, fische, kühe, schmetterling, bienen]
+- id: sports-and-free-time
+  tags: [sports, soccer, football, music, game, chess, film, books, art, Sport, Fußball, Schach, Musik, Musikinstrument, Spiel,
+    Weihnachten, Christmas, Kino, Kunst]
+  words: [fußball, tennis, basketball, golf, schwimmen, geschwommen, skifahren, schlittschuh, schach, mannschaft, tor, gitarre,
+    klavier, geige, konzert, musik, lied, lieder, film, filme, kino, theater, museum, hobby, hobbys, roman, romane, gemälde,
+    zelten, party, weihnachten, tanzen, tanzt, getanzt, singen, singt, gesungen, sport, trainer, training, spaziergang, angeln,
+    wandern, gewandert, fernsehen, zeitschrift, geburtstag, orchester, malen, lesen]
+- id: science-and-technology
+  tags: [mathematics, maths, computer, Mathematik, Physik, Chemie, biology, Astronomie, Sonnensystem, Raumfahrt, Astrophysik,
+    NASA, technics, Internet, Informatik, physics, chemistry, astronomical object, Technik, Biologie, science]
+  words: [computer, computern, internet, software, webseite, website, passwort, wissenschaft, wissenschaftler, wissenschaftlerin,
+    technik, technologie, roboter, planet, planeten, satellit, teleskop, experiment, experimente, physik, chemie, biologie,
+    mathematik, strom, laptop, smartphone, online, forscher, forschung, entdeckt, erfindung, erfunden, rakete, mars, galaxie,
+    atom, atome, sauerstoff, sonnensystem, programmieren, drucker, tastatur, bildschirm, festplatte, moleküle]
+- id: politics-and-society
+  tags: [politics, law, police, crime, Politik, Recht, Gesellschaft, Kriminalität, society]
+  words: [regierung, präsident, präsidentin, wahl, wahlen, gewählt, wähler, politiker, politikerin, politik, minister,
+    ministerin, parlament, bundestag, kanzler, bundeskanzler, bundeskanzlerin, gesetz, gesetze, polizei, polizist, polizisten,
+    verbrechen, gefängnis, anwalt, gericht, richter, bürger, demokratie, demonstration, flüchtlinge, staat, partei, parteien,
+    dieb, verhaftet, zeuge, freiheit, opposition, gesellschaft]

@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.collection.CollectionService.Collection;
 
 @RestController
@@ -36,14 +37,19 @@ class CollectionController {
 			@NotBlank(message = "must not be blank") @Size(max = 100, message = "must have at most 100 characters") @Pattern(regexp = "[^\\x00]*", message = "must not contain a NUL character") String name) {
 	}
 
+	record NewCollection(
+			@NotBlank(message = "must not be blank") @Size(max = 100, message = "must have at most 100 characters") @Pattern(regexp = "[^\\x00]*", message = "must not contain a NUL character") String name,
+			@Pattern(regexp = Language.PATTERN, message = Language.MESSAGE) String language) {
+	}
+
 	@GetMapping
-	List<Collection> list() {
-		return collections.list();
+	List<Collection> list(@RequestParam(defaultValue = Language.DEFAULT) @Pattern(regexp = Language.PATTERN) String language) {
+		return collections.list(language);
 	}
 
 	@PostMapping
-	ResponseEntity<Collection> add(@Valid @RequestBody Name request) {
-		Collection collection = collections.add(request.name());
+	ResponseEntity<Collection> add(@Valid @RequestBody NewCollection request) {
+		Collection collection = collections.add(request.name(), Language.orDefault(request.language()));
 		return ResponseEntity.created(URI.create("/api/collections/" + collection.id())).body(collection);
 	}
 

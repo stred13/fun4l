@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { request, useAction, useLoad, type Library, type LibraryItem, type Page, type Phrase, type WordSentence } from '../api'
+import { inLanguage, useLanguageOf } from '../language'
 import { graphOf, Link, navigate, useLocation } from '../router'
 import { Pager } from '../Pager'
 import { SentenceText } from '../SentenceText'
@@ -13,6 +14,7 @@ export function PhrasePage({ id }: { id: string }) {
   const [editing, setEditing] = useState(false)
   const deletion = useAction()
   useTitle(phrase?.text ?? 'Phrase')
+  useLanguageOf(phrase)
   if (!phrase) return <Loading error={error} />
 
   function remove() {
@@ -26,7 +28,7 @@ export function PhrasePage({ id }: { id: string }) {
   return (
     <>
       <Link href="/phrases">← All phrases</Link>
-      <h1 lang="en">{phrase.text}</h1>
+      <h1 lang={phrase.language}>{phrase.text}</h1>
       <p>
         <span className="badge">{KIND_LABELS[phrase.kind]}</span> <Source phrase={phrase} />
       </p>
@@ -57,7 +59,7 @@ export function PhrasePage({ id }: { id: string }) {
         <ErrorMessage>{deletion.error}</ErrorMessage>
       </div>
       <MySentences id={id} />
-      <InLibrary phrase={phrase.text} />
+      <InLibrary phrase={phrase} />
     </>
   )
 }
@@ -67,7 +69,10 @@ function Source({ phrase }: { phrase: Phrase }) {
   if (phrase.source === 'APP') return <span className="quiet small">Written for this app</span>
   return (
     <span className="quiet small">
-      From <a href={`https://en.wiktionary.org/wiki/${encodeURIComponent(phrase.text.replaceAll(' ', '_'))}`}>Wiktionary</a>,{' '}
+      From <a href={`https://en.wiktionary.org/wiki/${encodeURIComponent(phrase.text.replaceAll(' ', '_'))}${phrase.language === 'de' ? '#German' : ''}`}>
+        Wiktionary
+      </a>
+      ,{' '}
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
     </span>
   )
@@ -106,10 +111,10 @@ function MySentences({ id }: { id: string }) {
 const SHOWN = 5
 
 /** The first examples from the library. The Library page has the rest, with its filters. */
-function InLibrary({ phrase }: { phrase: string }) {
-  const query = new URLSearchParams({ phrase })
-  const library = useLoad<Library>('/library')
-  const { data, error } = useLoad<Page<LibraryItem>>(`/library/items?${query}`)
+function InLibrary({ phrase: { text, language } }: { phrase: Phrase }) {
+  const query = new URLSearchParams({ phrase: text })
+  const library = useLoad<Library>(inLanguage('/library', language))
+  const { data, error } = useLoad<Page<LibraryItem>>(inLanguage(`/library/items?${query}`, language))
   const isEmpty = library.data?.sources.every((source) => source.items === 0)
   return (
     <section aria-labelledby="in-library">

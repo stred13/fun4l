@@ -25,6 +25,9 @@ public class SentenceWord {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	private Sentence sentence;
 
+	/** Copied from the text for search. */
+	private String language;
+
 	private int startOffset;
 
 	private int endOffset;
@@ -39,6 +42,7 @@ public class SentenceWord {
 
 	SentenceWord(Sentence sentence, Analysis.Word word) {
 		this.sentence = sentence;
+		this.language = sentence.getLanguage();
 		this.startOffset = word.start();
 		this.endOffset = word.end();
 		this.form = word.form();

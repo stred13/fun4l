@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLoad, type Graph, type RuleSummary } from '../api'
 import { GraphCanvas } from '../GraphCanvas'
+import { inLanguage, useLanguage, useLanguageOf } from '../language'
 import { Link, navigate, useLocation } from '../router'
 import { groupRules, type RuleCategory } from '../rule-groups'
 import { ErrorMessage, Loading } from '../ui'
@@ -12,16 +13,18 @@ const DEFAULT_COUNT = 50
 
 /** All sentences, or the ones that use the selected rules. The address holds the number and the rules. */
 export function GraphOverview() {
+  const language = useLanguage()
   const { params } = useLocation()
   const chosenRules = params.getAll('with')
   const wanted = Number(params.get('count'))
   const count = COUNTS.includes(wanted) ? wanted : DEFAULT_COUNT
   const [selected, setSelected] = useState<string>()
-  const rules = useLoad<RuleSummary[]>('/rules')
+  const rules = useLoad<RuleSummary[]>(inLanguage('/rules', language))
 
   const query = new URLSearchParams({ limit: String(count) })
   chosenRules.forEach((id) => query.append('rule', id))
-  const { data, error } = useLoad<Graph>(`/graph/sentences?${query}`)
+  const { data, error } = useLoad<Graph>(inLanguage(`/graph/sentences?${query}`, language))
+  useLanguageOf(data)
 
   // Keep the picture while the next one loads.
   const [shown, setShown] = useState(data)
@@ -146,7 +149,7 @@ function Sentences({ graph, withRules, selected, onSelect }: Props) {
               {node && (
                 <>
                   <h2>{node.type === 'RULE' ? 'Selected rule' : 'Selected sentence'}</h2>
-                  <p lang="en">{node.label}</p>
+                  <p lang={node.type === 'RULE' ? undefined : graph.language}>{node.label}</p>
                 </>
               )}
               {node?.type === 'RULE' && <Link href={`/rules/${node.ruleId}`}>Open the rule page</Link>}

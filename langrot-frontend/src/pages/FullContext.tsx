@@ -35,7 +35,7 @@ function Context({ text, sentenceId }: { text: TextDetail; sentenceId: number })
   }, [content, sentenceId])
 
   return (
-    <div ref={box} className="context" role="region" aria-label="Full context" tabIndex={0} lang="en">
+    <div ref={box} className="context" role="region" aria-label="Full context" tabIndex={0} lang={text.language}>
       {place ? (
         <>
           {content.slice(0, place.start)}

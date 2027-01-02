@@ -42,7 +42,7 @@ const answers = {
 test('typing a phrase shows its sentences with the words highlighted', async () => {
   fakeBackend(answers)
   open('/graph')
-  await userEvent.type(await screen.findByLabelText('Word, phrasal verb or collocation'), 'gave up{Enter}')
+  await userEvent.type(await screen.findByLabelText('Word or phrase'), 'gave up{Enter}')
   expect((await screen.findByTestId('picture')).textContent).toBe('1 links')
   within(screen.getByRole('region', { name: 'Selected' })).getByText('give up')
   const sentences = screen.getByRole('region', { name: 'Sentences' })

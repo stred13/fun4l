@@ -14,6 +14,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import com.fun4l.langrot_backend.Language;
 import com.fun4l.langrot_backend.phrase.Phrase.Kind;
 import com.fun4l.langrot_backend.phrase.Phrase.Meaning;
 import com.fun4l.langrot_backend.phrase.Phrase.Source;
@@ -22,14 +23,17 @@ import com.fun4l.langrot_backend.phrase.Phrase.Source;
 @Component
 class PhraseCatalog implements SmartInitializingSingleton {
 
-	static final String LANGUAGE = "en";
-
-	/** If two files have the same phrase, the first one counts. */
+	/** If two files of a language have the same phrase, the first one counts. */
 	private static final List<File> FILES = List.of(
-			new File("phrasal-verbs-app", Kind.PHRASAL_VERB, Source.APP),
-			new File("phrasal-verbs", Kind.PHRASAL_VERB, Source.WIKTIONARY),
-			new File("collocations-app", Kind.COLLOCATION, Source.APP),
-			new File("collocations-wiktionary", Kind.COLLOCATION, Source.WIKTIONARY));
+			new File(Language.ENGLISH, "phrasal-verbs-app", Kind.PHRASAL_VERB, Source.APP),
+			new File(Language.ENGLISH, "phrasal-verbs", Kind.PHRASAL_VERB, Source.WIKTIONARY),
+			new File(Language.ENGLISH, "collocations-app", Kind.COLLOCATION, Source.APP),
+			new File(Language.ENGLISH, "collocations-wiktionary", Kind.COLLOCATION, Source.WIKTIONARY),
+			new File(Language.GERMAN, "separable-verbs-app", Kind.SEPARABLE_VERB, Source.APP),
+			new File(Language.GERMAN, "separable-verbs-wiktionary", Kind.SEPARABLE_VERB, Source.WIKTIONARY),
+			new File(Language.GERMAN, "verbs-with-prepositions", Kind.VERB_PREPOSITION, Source.APP),
+			new File(Language.GERMAN, "german-collocations-app", Kind.COLLOCATION, Source.APP),
+			new File(Language.GERMAN, "german-collocations-wiktionary", Kind.COLLOCATION, Source.WIKTIONARY));
 
 	private final JdbcTemplate jdbc;
 
@@ -40,7 +44,7 @@ class PhraseCatalog implements SmartInitializingSingleton {
 		this.transaction = transaction;
 	}
 
-	private record File(String name, Kind kind, Source source) {
+	private record File(String language, String name, Kind kind, Source source) {
 	}
 
 	@Override
@@ -49,19 +53,19 @@ class PhraseCatalog implements SmartInitializingSingleton {
 	}
 
 	void update() {
-		var known = new HashSet<>(
-				jdbc.queryForList("SELECT match_key FROM phrase WHERE language = ?", String.class, LANGUAGE));
+		var known = new HashSet<>(jdbc.queryForList("SELECT language || ' ' || match_key FROM phrase", String.class));
 		var phrases = new ArrayList<Object[]>();
 		var meanings = new ArrayList<Object[]>();
 		for (File file : FILES) {
 			read(file.name()).forEach((text, entries) -> {
-				String key = PhraseWords.key(text);
-				if (!known.add(key)) {
+				String language = file.language();
+				String key = PhraseWords.key(language, text);
+				if (!known.add(language + " " + key)) {
 					return;
 				}
-				phrases.add(new Object[] { LANGUAGE, file.kind().name(), text, key, file.source().name() });
+				phrases.add(new Object[] { language, file.kind().name(), text, key, file.source().name() });
 				for (int i = 0; i < entries.size(); i++) {
-					meanings.add(new Object[] { i, entries.get(i).definition(), entries.get(i).example(), LANGUAGE, key });
+					meanings.add(new Object[] { i, entries.get(i).definition(), entries.get(i).example(), language, key });
 				}
 			});
 		}

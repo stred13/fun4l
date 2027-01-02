@@ -29,6 +29,6 @@ langrot:
     connect-timeout: 2s
     read-timeout: 30s
   library:
-    tatoeba-url: https://downloads.tatoeba.org/exports/per_language/eng
+    tatoeba-url: https://downloads.tatoeba.org/exports/per_language
     # A fixed version of a copy, because the original website is gone.
     dailydialog-url: https://huggingface.co/datasets/ConvLab/dailydialog/resolve/745c1796cfe209b469394567f496815d2bc495d2/data.zip

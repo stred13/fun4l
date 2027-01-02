@@ -34,6 +34,9 @@ public class Sentence {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	private Text text;
 
+	/** Copied from the text for search. */
+	private String language;
+
 	private int position;
 
 	private String body;
@@ -54,6 +57,7 @@ public class Sentence {
 
 	Sentence(Text text, String body) {
 		this.text = text;
+		this.language = text.getLanguage();
 		this.body = body;
 		this.note = text.getNote();
 	}

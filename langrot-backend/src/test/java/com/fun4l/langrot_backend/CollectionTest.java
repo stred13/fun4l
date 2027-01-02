@@ -30,7 +30,7 @@ class CollectionTest extends IntegrationTest {
 		jdbc.update("DELETE FROM text");
 		jdbc.update("DELETE FROM collection WHERE NOT is_default");
 		jdbc.update("UPDATE collection SET name = 'Default collection'");
-		defaultId = jdbc.queryForObject("SELECT id FROM collection", Integer.class);
+		defaultId = jdbc.queryForObject("SELECT id FROM collection WHERE language = 'en'", Integer.class);
 	}
 
 	private int add(String name) throws Exception {

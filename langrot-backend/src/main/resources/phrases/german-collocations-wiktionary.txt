@@ -1,0 +1,85 @@
+# From Wiktionary (https://en.wiktionary.org), CC BY-SA 4.0, shortened. Read with wiktextract (https://kaikki.org).
+# Made by tools/build_german_phrases.py. One meaning per line: phrase | definition | example
+Bescheid sagen | To let (someone) know | Sag mir Bescheid, wenn du fertig bist.
+Daumen drücken | To make a fist with the thumb covered by the other four fingers, a gesture of luck equivalent to English "cross one's fingers" | Ich habe das ganze Spiel lang Daumen gedrückt.
+Daumen drücken | To cross one's fingers; to wish good luck; to hope for the best | Ich habe eine Einladung zum Vorstellungsgespräch bekommen. Drück mir die Daumen!
+Däumchen drehen | To twiddle one's thumbs | Wir können nicht nur hier sitzen und Däumchen drehen. Wir müssen doch was tun!
+Ernst machen | To get serious, to be serious (really intending what is said (or planned, etc); not jocular or deceiving) | Es muss endlich Ernst gemacht werden mit dem Klimaschutz.
+Gas geben | To accelerate a car; to step on the gas | Leg den ersten Gang ein, Kupplung kommen lassen und dann vorsichtig Gas geben.
+Gas geben | To drive very fast | Hier ist jetzt 130, aber danach können wir endlich Gas geben.
+Hoffnungen machen | To get one's hopes up, to hold one's breath | Mach dir keine Hoffnungen. Der Plan wird eh nichts.
+Rechnung tragen | To take into account, to take into consideration | Das neue Design trägt der Energieeffizienz Rechnung.
+Ruhe geben | To give someone peace and quiet | Gartenarbeit entspannt mich und gibt mir Ruhe.
+Ruhe geben | To be quiet, to quiet down | Gib endlich Ruhe!
+Ruhe geben | To not (longer) press for something, to give up, to (let) rest | Sie gab keine Ruhe, bis die Angelegenheit erledigt war.
+Schluss machen | To break up (end a romantic relationship) | Ich und mein Freund haben Schluss gemacht.
+Sinn ergeben | To make sense | Es wird bald einen Sinn ergeben.
+Spaß machen | To be fun, to be enjoyable | Das Videospiel hat Spaß gemacht.
+Spaß machen | To make a joke, to be joking, to be kidding | Ich mach doch nur Spaß.
+Trübsal blasen | To mope, to sing the blues | Seit er von seiner Freundin verlassen wurde, bläst Peter nur noch Trübsal.
+abwarten und Tee trinken | To wait and see | Solange die Prüfungsergebnisse nicht bekannt sind, kann ich nur abwarten und Tee trinken.
+am Ball bleiben | To persist, to keep at something. | Bleibt am Ball für mehr Infos.
+an den Tag legen | To display (e.g. a behavior) | Er hat endlich seine wahren Gefühle an den Tag gelegt.
+an der Tagesordnung sein | To occur daily, often, regularly | Gewaltverbrechen sind in vielen Vorstädten an der Tagesordnung.
+auf dem Laufenden halten | To keep (someone) in the loop, to keep (someone) informed, to keep (someone) up-to-date | Halt mich auf dem Laufenden!
+auf den Arm nehmen | To pick up (a child, animal) and carry it | Kannst du noch laufen oder soll der Papa dich auf den Arm nehmen?
+auf den Arm nehmen | To pull someone's leg, have on, send up | Du willst mich wohl auf den Arm nehmen!
+auf den Schlips treten | To offend, to insult, to step on the toes of | Pass auf, dass du ihm nicht auf den Schlips trittst.
+auf der Hand liegen | To be obvious | Die Vorteile dieser Entscheidung liegen auf der Hand.
+auf der Nase herumtanzen | To do whatever one wants, despite another’s authority; to ignore orders | Diese kleinen Kinder tanzen mir auf der Nase herum!
+auf die Nerven gehen | To get on someone's nerves, to annoy | Euer Unsinn geht mir echt auf die Nerven.
+auf einem anderen Blatt stehen | To be another matter, to be a different story | Er analysiert das verfehlte Regierungsprogramm sehr klar. Dass sein eigenes Programm noch verfehlter ist, steht auf einem anderen Blatt.
+auf einen Nenner bringen | To reconcile, to combine | Dies sind Dinge, die sich nicht auf einen Nenner bringen lassen.
+aus allen Wolken fallen | To be flabbergasted | Ich fiel aus allen Wolken, als ich vom Testergebnis erfuhr.
+aus dem Ruder laufen | To get out of hand | Wenn eure Party aus dem Ruder läuft, werden die Nachbarn die Polizei rufen.
+aus dem Ärmel schütteln | To produce something with ease | Wir haben sie am Tag vorher angerufen und da hat sie über Nacht ein Gedicht für Omas Geburtstag aus dem Ärmel geschüttelt.
+aus der Not eine Tugend machen | To make a virtue of necessity (embrace something forced on one such that one pursues it to the full extent) | Viele Männer mit Haarausfall machen aus der Not eine Tugend und scheren sich den Kopf kahl.
+das Jawort geben | Agree to marriage, to marry | Sie haben sich das Jawort gegeben.
+dem Frieden nicht trauen | To be pessimistic about a seemingly positive development, to expect that an apparent solution to a problem will not last | Seit der Aussprache letzte Woche ist es bislang ruhig geblieben, aber ich traue dem Frieden nicht.
+den Braten riechen | To figure out someone’s plan or intent, to sense something, to smell a rat | Er täuschte links an und schoss dann nach rechts, aber der Torwart hatte den Braten gerochen.
+den Finger in die Wunde legen | To rub salt in the wound, to twist the knife, to touch a sore spot | Musst du immer noch den Finger in die Wunde legen?
+den Finger in die Wunde legen | To bring up a sensitive but important issue, to address a negative state of affairs, to criticize and analyze | Wir müssen den Finger in die Wunde legen und dürfen über solche Verbrechen nicht hinwegsehen.
+den Teufel an die Wand malen | To be overly pessimistic (and thereby evoke a bad outcome) | Mal den Teufel nicht an die Wand!
+durch den Kakao ziehen | To pull someone's leg, to make fun of someone or something, to roast someone | Er zieht dich nur durch den Kakao.
+ein Hühnchen rupfen | To take to task; to have a rebuking talk with; to have a bone to pick with | Komm mal her, ich muss noch ein Hühnchen mit dir rupfen.
+einen Besuch abstatten | To pay a visit | Warum stattest du mir nicht einen Besuch ab?
+einen Blick werfen | To take a look | Bitte wirf ab und zu einen Blick auf die Kinder.
+einen Vogel haben | To have a screw loose; be nuts; be crazy, to have bats in one's belfry | Du hast doch einen Vogel!
+erkältet sein | To have a cold | Ich bin erkältet.
+im Kopf haben | To remember, to know by heart | Das muss er gar nicht nachsehen, das hat er alles im Kopf.
+im Weg stehen | To stand in the way, to obstruct | Von meiner Seite stünde dem nichts im Weg.
+in Beschlag nehmen | To seize, to confiscate, to take away in the course of execution of law | Nach § 35 Abs. 1, § 36 Abs. 1 Satz 1 InsO wird das gesamte pfändbare Vermögen des Schuldners in Beschlag genommen.
+in Beschlag nehmen | To hog; to take for oneself; to occupy | Wir sind mit zwanzig Mann da rein und haben die ganze Kneipe in Beschlag genommen.
+in Grenzen halten | To be limited in extent | Die Trauer um den Tod des Faschisten hielt sich in Grenzen, aber die Schadenfreude war vergleichsweise hoch.
+in Kauf nehmen | To put up with, accept (a negative secondary effect) | Man wird uns als Verräter brandmarken, aber das müssen wir in Kauf nehmen, denn hier geht es um etwas viel Wichtigeres.
+in den Sternen stehen | To be in the stars, in store, preordained; to happen in the future | Ich würde gern mal wissen, was für uns beide in den Sternen steht.
+in den Sternen stehen | To be uncertain, unpredictable | Was nach dem Tod meines Vaters mit der Firma passiert, steht noch völlig in den Sternen.
+in die Enge treiben | To trap, to scare, to corner | Viele Menschen fühlen sich durch die neuen Beschränkungen in die Enge getrieben.
+in die Luft fliegen | To explode | Das ganze Haus ist in die Luft geflogen.
+in die Luft sprengen | To blow up | Vor dem Rückzug sprengten sie das Munitionsdepot in die Luft.
+infrage kommen | To be in question, to be taken into consideration | Von den Bewerbern kommen nur zwei infrage.
+ins Auge gehen | To hurt or gouge someone’s eye | Passt mit den Scheren auf, dass da nichts ins Auge geht.
+ins Auge gehen | To fail; to go wrong; to turn nasty; to blow up in one's face | Die provokante Werbekampagne ist ordentlich ins Auge gegangen.
+ins Wasser fallen | To fall through (of organized events, hopes, plans, typically because of external circumstances) | Die Geburtstagsparty ist leider ins Wasser gefallen.
+laufen lassen | To release (literally: "to let run") | Im Gegenzug ließ die russische Regierung amerikanische Spione laufen.
+laufen lassen | To leave running | Lass den Motor laufen.
+lieb haben | To love | Ich hab dich lieb.
+nicht alle Tassen im Schrank haben | To not have all one's marbles, (being) a few cards short of a deck, have a screw loose | Der hat doch nicht alle Tassen im Schrank!
+sich Mühe geben | To make an effort, to give it one's best shot, to try one's best. | Er ist nie wütend wegen Noten, aber er meint ich soll mir einfach Mühe geben.
+sich aus dem Staub machen | To flee, to make off, to run off (to avoid capture, danger, responsibility) | Der Dieb hat sich mit dem Schmuck aus dem Staub gemacht.
+sich den Kopf zerbrechen | To agonize, to worry (to struggle trying to come up with a way to deal with a difficult problem) | Zerbrich dir darüber nicht den Kopf, das wird schon.
+sich einen Kopf machen | To worry | Ich mach mir da zu viel Kopf.
+sitzen bleiben | To remain seated, to keep one’s seat | Bleib sitzen! Ich komme zu dir rüber.
+sitzen bleiben | To stick, to remain in people’s memory | Dieser Ruf wird immer auf ihm sitzen bleiben.
+sitzen bleiben | To be left with, to be sitting on (find no customer or purpose for something) | Die Händler sind auf ihren Waren sitzen geblieben.
+sitzen bleiben | To have to repeat a year, to flunk, to stay down | Wenn man nur Sechsen auf dem Zeugnis hat, bleibt man sitzen.
+unter einen Hut bringen | To accommodate, to reconcile, to combine (to lend consideration to different aspects at once) | Die Herausforderung des jungen Erwachsenen ist es, Arbeit, Familie und Hobbys unter einen Hut zu bringen.
+zu schätzen wissen | To appreciate (be grateful for; view as valuable) | Ich weiß deine Hilfe zu schätzen.
+zu tun haben | To be busy, to have work to do | Kommen Sie bitte später wieder, ich habe gerade zu tun.
+zu tun haben | To have to do with | Das hat doch damit nichts zu tun!
+zum Ausdruck kommen | To be expressed. | Kommt der Charakter der Chemie allerdings nur unzureichend zum Ausdruck.
+zum Vorschein kommen | To appear, to emerge | Was ist denn da unter dem Bett zum Vorschein gekommen? Die lange vermisste Armbanduhr!
+zum Vorschein kommen | To come to light | Die Wahrheit ist zum Vorschein gekommen.
+zur Schau tragen | To flaunt, to show off, to sport, to put on display | Sie trägt immer ihre Designerkleidung zur Schau.
+zur Verfügung stellen | To supply; to provide; to allocate; to make available (for use) | Das Hotel stellt Handtücher und Bettwäsche zur Verfügung.
+über die Runden kommen | To make ends meet | Ich werde schon über die Runden kommen.

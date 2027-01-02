@@ -16,6 +16,8 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.MappingIterator;
 import tools.jackson.databind.json.JsonMapper;
 
+import com.fun4l.langrot_backend.Language;
+
 /** Everyday conversations between two people, who always take turns. */
 @Component
 @Order(2)
@@ -49,6 +51,11 @@ class DailyDialogSource implements LibrarySource {
 	@Override
 	public String id() {
 		return "dailydialog";
+	}
+
+	@Override
+	public String language() {
+		return Language.ENGLISH;
 	}
 
 	@Override

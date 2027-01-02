@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { request, useAction, type Meaning, type Phrase, type PhraseKind } from '../api'
+import { useLanguage } from '../language'
 import { ErrorMessage } from '../ui'
-import { KIND_LABELS } from './PhraseMeanings'
+import { KINDS, KIND_LABELS } from './PhraseMeanings'
 
 const EMPTY: Meaning = { definition: '', example: '' }
 
@@ -16,7 +17,8 @@ type Props = {
 
 /** Adds a phrase or edits the meanings of one. */
 export function PhraseForm({ phrase, start, onSaved, onCancel }: Props) {
-  const [kind, setKind] = useState<PhraseKind>(start ? 'COLLOCATION' : 'PHRASAL_VERB')
+  const language = useLanguage()
+  const [kind, setKind] = useState<PhraseKind>(start ? 'COLLOCATION' : language === 'de' ? 'SEPARABLE_VERB' : 'PHRASAL_VERB')
   const [text, setText] = useState(start?.text ?? '')
   const [meanings, setMeanings] = useState<Meaning[]>(phrase?.meanings ?? [{ ...EMPTY, example: start?.example ?? '' }])
   const [meaningVi, setMeaningVi] = useState(phrase?.meaningVi ?? '')
@@ -35,7 +37,7 @@ export function PhraseForm({ phrase, start, onSaved, onCancel }: Props) {
       onSaved(
         phrase
           ? await request<Phrase>('PATCH', `/phrases/${phrase.id}`, { meanings, meaningVi })
-          : await request<Phrase>('POST', '/phrases', { kind, text, meanings, meaningVi }),
+          : await request<Phrase>('POST', '/phrases', { language, kind, text, meanings, meaningVi }),
       )
     })
   }
@@ -46,14 +48,20 @@ export function PhraseForm({ phrase, start, onSaved, onCancel }: Props) {
         <div className="two-columns">
           <label>
             Phrase
-            <input lang="en" maxLength={100} placeholder="make a decision" value={text} onChange={(e) => setText(e.target.value)} />
+            <input
+              lang={language}
+              maxLength={100}
+              placeholder={KINDS[language].find((one) => one.kind === kind)?.example}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+            />
           </label>
           <label>
             Kind
             <select value={kind} onChange={(e) => setKind(e.target.value as PhraseKind)}>
-              {Object.entries(KIND_LABELS).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
+              {KINDS[language].map(({ kind }) => (
+                <option key={kind} value={kind}>
+                  {KIND_LABELS[kind]}
                 </option>
               ))}
             </select>
@@ -74,7 +82,7 @@ export function PhraseForm({ phrase, start, onSaved, onCancel }: Props) {
           </label>
           <label>
             Example sentence
-            <input lang="en" maxLength={500} value={meaning.example} onChange={(e) => change(i, { example: e.target.value })} />
+            <input lang={language} maxLength={500} value={meaning.example} onChange={(e) => change(i, { example: e.target.value })} />
           </label>
           {meanings.length > 1 && (
             <div className="actions">

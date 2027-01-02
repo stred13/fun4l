@@ -1,8 +1,10 @@
 import { cleanup, configure } from '@testing-library/react'
 import { afterEach, beforeEach, vi } from 'vitest'
+import { chooseLanguage } from './language'
 
 beforeEach(() => {
   window.scrollTo = () => {}
+  chooseLanguage('en')
   window.history.replaceState(null, '', '/')
 })
 

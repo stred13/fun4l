@@ -19,12 +19,14 @@ public interface TextRepository extends JpaRepository<Text, Long> {
 	@Query("select t from Text t where t.id = :id")
 	Optional<Text> findForUpdate(long id);
 
+	Page<Text> findByLanguage(String language, Pageable page);
+
 	Page<Text> findByCollectionId(long collectionId, Pageable page);
 
 	@Query("select t.id from Text t where t.status = com.fun4l.langrot_backend.text.TextStatus.PENDING order by t.id")
 	List<Long> findPendingIds();
 
-	long countByStatus(TextStatus status);
+	long countByStatusAndLanguage(TextStatus status, String language);
 
 	/** The database also deletes the sentences, words and rules of the text. */
 	@Transactional
