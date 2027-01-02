@@ -5,19 +5,22 @@ from itertools import accumulate
 
 from spacy.tokens import Span, Token
 
-from app.model import nlp
-from app.rules import detect
+from app import german, model, rules
 
 _BLANK_LINE = re.compile(r"\r?\n[^\S\n]*\n\s*")
 _SPACE_LIKE = re.compile(r"\s")
 _APOSTROPHE_LIKE = re.compile("[\u2018\u2019]")
 
 
-def analyze(text: str) -> list[dict]:
+_MODELS = {"en": model.nlp, "de": german.nlp}
+_DETECT = {"en": rules.detect, "de": german.detect}
+
+
+def analyze(text: str, language: str = "en") -> list[dict]:
     blocks = [block for block in _BLANK_LINE.split(text) if block.strip()]
-    docs = nlp.pipe(_simplify(block) for block in blocks)
+    docs = _MODELS[language].pipe(_simplify(block) for block in blocks)
     return [
-        _sentence(block, sent)
+        _sentence(block, sent, _DETECT[language](sent))
         for block, doc in zip(blocks, docs, strict=True)
         for sent in doc.sents
         if sent.text.strip()
@@ -32,7 +35,7 @@ def _simplify(block: str) -> str:
     return _APOSTROPHE_LIKE.sub("'", _SPACE_LIKE.sub(" ", block))
 
 
-def _sentence(block: str, sent: Span) -> dict:
+def _sentence(block: str, sent: Span, found: list[tuple[str, list[list[Token]]]]) -> dict:
     raw = block[sent.start_char : sent.end_char]
     first = sent.start_char + len(raw) - len(raw.lstrip())
     body = raw.strip()
@@ -59,6 +62,6 @@ def _sentence(block: str, sent: Span) -> dict:
         ],
         "rules": [
             {"id": rule_id, "matches": [[span(token) for token in match] for match in matches]}
-            for rule_id, matches in detect(sent)
+            for rule_id, matches in found
         ],
     }

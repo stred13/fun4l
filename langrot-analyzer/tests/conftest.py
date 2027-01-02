@@ -17,14 +17,24 @@ def rules_of():
 def matched_words():
     """Return the highlighted words of one rule: one list per match."""
 
-    def find(text: str, rule_id: str) -> list[list[str]]:
+    def find(text: str, rule_id: str, language: str = "en") -> list[list[str]]:
         found = []
-        for sentence in analyze(text):
+        for sentence in analyze(text, language):
             for rule in sentence["rules"]:
                 if rule["id"] == rule_id:
                     for match in rule["matches"]:
                         found.append([utf16_slice(sentence["text"], s) for s in match])
         return found
+
+    return find
+
+
+@pytest.fixture(scope="session")
+def german_rules_of():
+    """Return the set of German rule ids found in a text, without 'de-'."""
+
+    def find(text: str) -> set[str]:
+        return {rule["id"].removeprefix("de-") for s in analyze(text, "de") for rule in s["rules"]}
 
     return find
 

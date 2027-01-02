@@ -1,6 +1,6 @@
 # Grammar Graph: specification, version 1
 
-A personal web app for learning English grammar and vocabulary from my own sentences. I paste text, the app finds the grammar rules and words in each sentence, and I explore my collection by rule, by graph and by search.
+A personal web app for learning English and German grammar and vocabulary from my own sentences. I paste text, the app finds the grammar rules and words in each sentence, and I explore my collection by rule, by graph and by search.
 
 In the app, a saved text is called a **card**: the words themselves, with their note, source, analysis and collection. This file, the API and the code say *text*.
 
@@ -8,20 +8,20 @@ In the app, a saved text is called a **card**: the words themselves, with their 
 
 **In version 1**
 
-- English texts only, one user, runs on my own computer
+- English and German texts, one user, runs on my own computer
 - Add a text, see its grammar and vocabulary, correct the analysis
 - Rule pages, a small graph, vocabulary list, fast search
 - Import many texts at once from a text file of Anki
 - Read the text of a PDF file
 - A graph of all sentences with a word, phrasal verb or collocation that I choose
 - Rule explanations in English and Vietnamese
-- A library of English sentences and conversations from open sources, sorted by topic
+- A library of English sentences and conversations, and of German sentences, from open sources, sorted by topic
 - A dataset of phrasal verbs and collocations, which are found in my texts and in the library
 - Collections of texts
 
 **Not in version 1. Do not build these:**
 
-- Finnish and German (planned next, so store a language code on texts, rules and vocabulary)
+- Finnish (planned next, so keep everything that depends on the language separate)
 - Login, multiple users, cloud deployment, mobile app
 - Paid services or AI APIs
 - Flashcards, exercises, Anki export, importing other dictionaries than the phrases of US-15, importing web pages, film or YouTube transcripts, reading Word files or scanned pages
@@ -31,7 +31,7 @@ In the app, a saved text is called a **card**: the words themselves, with their 
 | Part | Choice |
 | --- | --- |
 | Backend | Java, stable Spring Boot, Gradle, Spring Data JPA, Liquibase |
-| Analysis service | Python 3.13, FastAPI, spaCy 3.8 with `en_core_web_sm`, pytest |
+| Analysis service | Python 3.13, FastAPI, spaCy 3.8 with `en_core_web_sm` and `de_core_news_sm`, pytest |
 | Reading PDF files | Apache PDFBox, in the backend |
 | Reading the library files | Apache Commons Compress, in the backend, because Tatoeba uses bzip2 |
 | Database and search | PostgreSQL with the `pg_trgm` and `unaccent` extensions |
@@ -180,7 +180,7 @@ As a learner, I want to see all my sentences in the graph and choose grammar rul
 
 As a learner, I want more grammar rules, sorted into categories, so that I can find a rule and see what belongs together.
 
-- The app knows the 53 rules of section 6.
+- The app knows the 53 English rules of section 6.
 - Every rule has a category, such as *Tenses*, and most have a subcategory, such as *Present*, *Past* or *Future*.
 - The rules page, the rule choice in the graph, the search filter and the list for adding a missing rule are grouped by category and subcategory.
 - The rule page shows the category of the rule.
@@ -240,21 +240,62 @@ As a learner, I want to put my texts into collections, so that texts about the s
 - I can rename every collection, and delete every one except the default. If it has texts, the app asks each time: keep them in the default collection, or delete them too, after another confirmation.
 - Search, rules, phrases, vocabulary and the graph use the texts of all collections.
 
+### US-17 Choose the language
+
+As a learner, I want to switch between English and German, so that the two languages do not get mixed.
+
+- The header of every screen has a switch with *English* and *German*. The app remembers my choice in this browser, and starts with English.
+- Collections, cards, rules, graph, vocabulary, search, phrases and library show only the chosen language.
+- Every collection belongs to one language, and each language has its own default collection. Two collections of the same language cannot have the same name. A card can be moved only to a collection of its language.
+- A new, imported or PDF text gets the language of its collection. The app does not guess the language.
+- Everything from before this feature is English.
+- A link to a card, collection, rule, word or phrase of the other language still works, and changes the switch.
+- Switching on a page that exists only in one language, such as a card, opens the front page.
+- The app itself stays in English. Explanations are in English and Vietnamese for both languages.
+
+### US-18 Learn German grammar and vocabulary
+
+As a learner, I want German texts to work like English ones, so that I learn German from my own sentences too.
+
+- US-1 to US-13 and US-16 work for German, with the 50 rules of section 6.
+- The base form of a separable verb includes its particle: in *Ich stehe um sechs Uhr auf*, selecting *stehe* or *auf* shows *aufstehen*, and the word page of *aufstehen* lists this sentence.
+- Saved nouns are shown with a capital letter. I can write the article and the plural in the meaning.
+- In the graph, *der*, *die*, *das*, *ein* and *eine* in a phrase are ignored, in every form. Up to 8 other words may stand between the words of a German phrase, because the verb is often at the end.
+- Search finds *Straße* for *strasse*, and *Tür* for *tur*. *ging* also finds *gehen*.
+
+### US-19 Learn German phrases
+
+As a learner, I want the app to know German verbs and phrases that belong together, as in US-15.
+
+- There are three kinds: separable verbs (*aufstehen*), verbs with a preposition (*warten auf*) and collocations (*eine Entscheidung treffen*).
+- Every phrase has a definition in English and a German example sentence. Verbs with a preposition also say which case follows.
+- They come from Wiktionary (CC BY-SA 4.0) or are written for this app. The goal is at least 500 separable verbs, 150 verbs with a preposition and 200 collocations.
+- *jemand*, *etwas* and *sich* in a phrase stand for any person, thing or reflexive pronoun: *sich freuen auf* finds *Ich freue mich auf das Wochenende*.
+- Everything else works as in US-15: own phrases, editing, deleting, suggestions and the search in the library.
+
+### US-20 Discover German content
+
+As a learner, I want to browse German sentences by topic, as in US-14.
+
+- The German library has one source: Tatoeba. DailyDialog has only English conversations, so the German library has no conversations and no filter for the type.
+- The 13 topics are the same. German sentences rarely have tags for a topic, so most get it from a fixed list of German words.
+- The app takes up to 1,540 sentences for each topic. Quotes, and sentences with tags such as *quote*, *Old orthography* or *vulgar*, are left out.
+
 ## 4. Data model
 
 | Table | Main columns |
 | --- | --- |
 | `text` | `id`, `language`, `content`, `note`, `source`, `status` (`PENDING`, `ANALYZED`, `FAILED`), `created_at`, `collection_id` |
-| `collection` | `id`, `name` (unique, without regard to upper and lower case), `is_default` (true for exactly one) |
+| `collection` | `id`, `language`, `name` (unique in its language, without regard to upper and lower case), `is_default` (true for exactly one in each language) |
 | `sentence` | `id`, `text_id`, `position`, `body`, `lemmas`, `note` (copied from the text for search), `tsv` |
 | `sentence_word` | `id`, `sentence_id`, `start_offset`, `end_offset`, `form`, `lemma`, `pos`, `features` |
 | `grammar_rule` | `id` (slug such as `past-perfect`), `language`, `name`, `structure`, `explanation_en`, `explanation_vi`, `level`, `basic`, `category`, `subcategory` (optional), `position` (order in the catalog) |
 | `sentence_rule` | `id`, `sentence_id`, `rule_id`, `spans` (JSON), `origin` (`AUTO`, `MANUAL`), `removed` |
 | `vocabulary` | `id`, `language`, `lemma`, `pos`, `meaning_en`, `meaning_vi`, `status`; unique on `language, lemma, pos` |
-| `library_item` | `id`, `language`, `source` (`tatoeba`, `dailydialog`), `external_id`, `type` (`SENTENCE`, `CONVERSATION`), `topic`, `content`, `status`, `text_id` (the saved text); unique on `source, external_id` |
+| `library_item` | `id`, `language`, `source` (`tatoeba`, `dailydialog`), `external_id`, `type` (`SENTENCE`, `CONVERSATION`), `topic`, `content`, `status`, `text_id` (the saved text); unique on `source, external_id` (the numbers of Tatoeba are unique across languages) |
 | `library_item_rule` | `item_id`, `rule_id` |
 | `library_item_words` | `item_id`, `terms` (every form and base form, indexed), `sentences` (JSON with the words of each sentence) |
-| `phrase` | `id`, `language`, `kind` (`PHRASAL_VERB`, `COLLOCATION`), `text`, `match_key` (the words to find, such as `make decision`), `source` (`WIKTIONARY`, `APP`, `MINE`), `meaning_vi`, `hidden`; unique on `language, match_key` |
+| `phrase` | `id`, `language`, `kind` (`PHRASAL_VERB`, `COLLOCATION`; for German `SEPARABLE_VERB`, `VERB_PREPOSITION`, `COLLOCATION`), `text`, `match_key` (the words to find, such as `make decision`), `source` (`WIKTIONARY`, `APP`, `MINE`), `meaning_vi`, `hidden`; unique on `language, match_key` |
 | `phrase_meaning` | `phrase_id`, `position`, `definition`, `example` |
 | `ignored_suggestion` | `language`, `match_key` |
 
@@ -295,15 +336,18 @@ Response, with only one word shown:
 - Offsets count UTF-16 code units, as Java and JavaScript do. Python counts differently for characters such as emoji, so the analyzer must convert them.
 - Each match is a list of spans, because the words may be separated.
 - `GET /health` reports whether the model is loaded.
-- An unsupported language returns 422.
+- `language` is `en` or `de`. Another language returns 422.
+- For a separable verb, the verb and its particle both have the base form with the particle: *stehe* and *auf* give `aufstehen`.
 - `words` leaves out punctuation, symbols and emoji.
 - A blank line always ends a sentence. Blank text returns an empty list of sentences.
 
 ## 6. Grammar rules
 
+This section has the English rules first, then the German ones.
+
 spaCy gives word classes, forms and sentence structure. It does not name grammar rules, so each rule is a small detector function over spaCy's output. Keep one function per rule in a registry, so that adding a rule does not change existing ones.
 
-The rules have a category and, in most cases, a subcategory. The headings below are their names in the app, in this order.
+The English rules have a category and, in most cases, a subcategory. The headings below are their names in the app, in this order.
 
 #### Tenses: Present
 
@@ -489,6 +533,197 @@ Also add, for each rule, at least one new sentence that must match and two simil
 
 Write the name, structure, level and both explanations in a seed file at `langrot-backend/src/main/resources/catalog/en.yaml`. Load missing rules at startup and update the other fields of existing ones, but never overwrite an explanation, because I may have edited it. Keep each explanation to 2 to 4 short sentences, written for a B1 learner. I will review the Vietnamese.
 
+### German rules
+
+All German rule ids start with `de-`, which is left out in the tables below: `perfekt` is `de-perfekt`. The ids of the two languages can therefore never be the same. The detectors use the labels of spaCy's German model (STTS word classes and TIGER structure).
+
+#### Tenses: Present
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `praesens` | Finite verb in the present, not a helper verb or a modal with an infinitive | yes |
+| `present-since` | `praesens` with *seit* + time: *Ich wohne seit drei Jahren hier* | |
+
+#### Tenses: Past
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `perfekt` | Present of *haben/sein* + participle (`VVPP`, `VAPP`, `VMPP`) as `oc` | yes |
+| `praeteritum` | Finite verb in the past, not a helper verb or a modal with an infinitive | yes |
+| `plusquamperfekt` | *hatte/war* + participle as `oc` | |
+
+#### Tenses: Future
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `futur-1` | Present of *werden* + infinitive | |
+| `futur-2` | Present of *werden* + participle + *haben/sein* | |
+
+#### Modal verbs
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `modal-verb` | *können, müssen, dürfen, sollen, wollen, mögen* (also *möchte*) + infinitive, in any tense | yes |
+| `brauchen-zu` | *brauchen* + *nicht, kein* or *nur* + *zu* + infinitive | |
+| `lassen` | *lassen* + infinitive without *zu* | |
+
+#### Subjunctive
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `konjunktiv-2` | *würde* + infinitive, or *hätte, wäre, könnte* and similar forms without a participle, not *möchte* | |
+| `konjunktiv-2-past` | *hätte/wäre* + participle, or *hätte* + two infinitives | |
+| `konjunktiv-1` | Present subjunctive in reported speech, only if its form differs from the present | |
+
+#### Conditionals and wishes
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `conditional-real` | *wenn* or *falls* clause without Konjunktiv II | |
+| `conditional-unreal` | *wenn* or *falls* clause, `konjunktiv-2` in both parts | |
+| `conditional-unreal-past` | *wenn* or *falls* clause, `konjunktiv-2-past` in both parts | |
+| `wish` | *ich wünschte* or *wenn ... doch/nur* + Konjunktiv II | |
+
+#### Passive
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `passiv` | *werden* + participle as `oc` | |
+| `zustandspassiv` | *sein* + participle of a verb that forms its Perfekt with *haben* | |
+| `man` | *man* as subject | yes |
+
+#### Clauses: Relative clauses
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `relativsatz` | `rc` of a noun or pronoun with a relative pronoun (`PRELS`, `PRELAT`) or *wo* | |
+
+#### Clauses: Noun clauses
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `dass-clause` | `KOUS` *dass*, not *so dass* | |
+| `indirect-question` | Clause with *ob* or a question word and the verb at the end | |
+
+#### Clauses: Adverb clauses
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `time-clause` | `KOUS` *als, während, nachdem, bevor, bis, sobald, seit, seitdem* | |
+| `reason-clause` | `KOUS` *weil* or *da* | |
+| `contrast-clause` | `KOUS` *obwohl* | |
+| `purpose-clause` | *um* (`KOUI`) + *zu* + infinitive, or *damit* as `KOUS` | |
+
+#### Word order and linking
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `inversion` | Main clause that is a statement, with the subject directly after the finite verb | yes |
+| `connector-adverb` | *deshalb, deswegen, darum, trotzdem, außerdem, dann, sonst* directly before the finite verb | |
+| `paired-conjunction` | *nicht nur ... sondern auch, entweder ... oder, weder ... noch, sowohl ... als auch* | |
+
+#### Comparison
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `komparativ` | Degree comparative, and *mehr* and *weniger* | |
+| `superlativ` | Degree superlative, *am* + *-sten*, and adjectives on *-ste* after an article | |
+| `so-wie` | *so* or *genauso* + adjective or adverb + *wie* | |
+| `je-desto` | *je* + comparative, then *desto* or *umso* + comparative | |
+
+#### Cases and prepositions
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `dative-object` | `da` child of a verb, not reflexive | |
+| `genitive` | `ag` child of a noun that is not a name | |
+| `accusative-preposition` | *durch, für, gegen, ohne, um* with a visible case | yes |
+| `dative-preposition` | *aus, bei, mit, nach, seit, von, zu* with a visible case | yes |
+| `two-way-preposition` | *an, auf, hinter, in, neben, über, unter, vor, zwischen* with a visible case | |
+| `genitive-preposition` | *trotz, während, wegen, statt* + genitive | |
+
+#### Verb patterns
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `separable-verb` | `svp`, or a verb with *ge* or *zu* after its particle: *angerufen*, *aufzuhören* | yes |
+| `reflexive-verb` | `PRF` that belongs to the subject of the verb | |
+| `zu-infinitive` | `PTKZU` or `VVIZU`, not `purpose-clause` or `brauchen-zu` | |
+| `verb-preposition` | `op` child of a verb, or a verb and preposition from a list of common pairs | |
+
+#### Sentence types
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `w-question` | Starts with a question word and ends with *?* | yes |
+| `yes-no-question` | Ends with *?* and starts with the finite verb | yes |
+| `imperativ` | Starts with the verb, ends with *!* or *.*, and has no subject or *Sie* or *wir* after the verb | yes |
+| `es-gibt` | *geben* with *es* as subject and an accusative | yes |
+
+#### Nouns and adjectives
+
+| Rule id | Detection hint (spaCy labels) | Basic |
+| --- | --- | --- |
+| `adjective-ending` | `ADJA` before a noun | yes |
+| `negation` | *nicht*, or *kein* before a noun | yes |
+
+Overlaps:
+
+- A passive, a modal, the future and Konjunktiv I and II are not also `praesens` or `praeteritum`. A passive in the Perfekt is also `perfekt`.
+- A preposition that belongs to a verb (`verb-preposition`) does not also count for its case. A visible case means an article, a pronoun or a contraction such as *im* and *zum*, so *nach Hause* and *seit drei Jahren* do not count.
+- *wenn* is always a condition, never a `time-clause`, because the form does not show the difference.
+- Unreal conditions also have their Konjunktiv II rule. In *ich wünschte*, the verb *wünschte* has no rule of its own.
+- There is no rule for the accusative object, because almost every sentence has one.
+
+Highlighted words are chosen as in English. A separable verb highlights the verb and its particle, and a subordinate clause its conjunction and verb group.
+
+#### Required German test sentences
+
+The detected set must equal the expected set exactly. The prefix `de-` is left out here too.
+
+| Sentence | Expected rules |
+| --- | --- |
+| Ich wohne seit drei Jahren in Helsinki. | `praesens`, `present-since` |
+| Gestern habe ich einen Brief geschrieben. | `perfekt`, `inversion` |
+| Als ich ankam, hatte der Film schon begonnen. | `time-clause`, `praeteritum`, `plusquamperfekt`, `inversion` |
+| Morgen werde ich meine Eltern besuchen. | `futur-1`, `inversion` |
+| Bis Freitag werde ich das Buch gelesen haben. | `futur-2`, `inversion` |
+| Das hättest du mir sagen sollen. | `konjunktiv-2-past`, `modal-verb`, `dative-object`, `inversion` |
+| Wenn es regnet, bleiben wir zu Hause. | `conditional-real`, `praesens`, `inversion` |
+| Wenn ich mehr Zeit hätte, würde ich Finnisch lernen. | `conditional-unreal`, `konjunktiv-2`, `komparativ`, `inversion` |
+| Wenn ich das gewusst hätte, wäre ich früher gekommen. | `conditional-unreal-past`, `konjunktiv-2-past`, `komparativ`, `inversion` |
+| Er sagte, er habe keine Zeit. | `praeteritum`, `konjunktiv-1`, `negation` |
+| Das Haus wurde 1920 gebaut. | `passiv` |
+| Das Problem ist schon gelöst worden. | `passiv`, `perfekt` |
+| Die Tür ist geschlossen. | `zustandspassiv` |
+| Der Mann, der nebenan wohnt, ist Arzt. | `relativsatz`, `praesens` |
+| Ich weiß nicht, ob er heute kommt. | `praesens`, `indirect-question`, `negation` |
+| Obwohl es kalt war, gingen wir spazieren. | `contrast-clause`, `praeteritum`, `inversion` |
+| Sie spart Geld, um ein Auto zu kaufen. | `praesens`, `purpose-clause` |
+| Trotz des Regens gehen wir spazieren. | `praesens`, `genitive-preposition`, `inversion` |
+| Ich stehe jeden Tag um sechs Uhr auf. | `praesens`, `separable-verb` |
+| Er versucht, mit dem Rauchen aufzuhören. | `praesens`, `zu-infinitive`, `separable-verb`, `verb-preposition` |
+| Ich freue mich auf das Wochenende. | `praesens`, `reflexive-verb`, `verb-preposition` |
+| Ich lege das Buch auf den Tisch. | `praesens`, `two-way-preposition` |
+| Das Auto meines Bruders ist neu. | `praesens`, `genitive` |
+| Das ist das beste Buch, das ich je gelesen habe. | `praesens`, `superlativ`, `adjective-ending`, `relativsatz`, `perfekt` |
+| Je mehr ich lerne, desto besser verstehe ich dich. | `je-desto`, `praesens`, `komparativ`, `inversion` |
+| Kannst du mir bitte helfen? | `yes-no-question`, `modal-verb`, `dative-object` |
+| Wo hast du das gekauft? | `w-question`, `perfekt` |
+| Mach bitte das Fenster zu! | `imperativ`, `separable-verb` |
+
+As in English, each rule also needs at least one new sentence that must match and two similar ones that must not.
+
+spaCy 3.8 with `de_core_news_sm` gets word order, cases, clauses and verb groups mostly right. These points are corrected in `langrot-analyzer/app/german/corrections.py`, before the detectors run:
+
+- Base forms are sometimes invented, mostly for *du* forms and participles: *kommst* gives *kommsen*, *gewusst* gives *wussen*. A list of verb forms from Wiktionary (`app/german/verbs.txt`, made by `tools/build_german_verbs.py`) comes before the model's answer.
+- Commands with *du* are often read as a name (*Mach*, *Komm*) or a statement (*Ruf*).
+- *ich arbeite* and *ich habe* in a subordinate clause are sometimes read as Konjunktiv I. That is why `konjunktiv-1` needs a form that differs from the present.
+- The particle of a separable verb is found, but the base form does not include it.
+- Helper verbs and modals at the start of a question are often read as nouns, and participles such as *bekommen* as infinitives.
+
+The catalog is in `langrot-backend/src/main/resources/catalog/de.yaml`, with the same fields and requirements as `en.yaml`. Structures use German examples. The explanations are written for an A2 to B1 learner of German.
+
 ## 7. Search
 
 Use PostgreSQL, not OpenSearch. All search code stays behind a `SearchService` Java interface, so that another engine can replace it later.
@@ -529,6 +764,8 @@ Two details that the measurements showed:
 Rules and vocabulary are small tables, so a simple accent-insensitive match on their names and meanings is enough.
 
 ## 8. Backend API
+
+Lists, search, the graph without a start, and requests that create something take `language` (`en` or `de`, default `en`). Requests with the id of a card, collection, rule, word or phrase use its language.
 
 | Method and path | Purpose |
 | --- | --- |
@@ -575,7 +812,7 @@ Return errors as RFC 9457 problem details.
 
 Every list with several pages has links to the page numbers. With more than 7 pages, it shows the first, the last and the nearest ones, and a field to go to any page.
 
-The search box is in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
+The search box and the language switch are in the header of every screen. Keep the design simple and usable with a keyboard. Do not use color as the only sign of a difference.
 
 ## 10. Milestones
 
@@ -596,3 +833,7 @@ Finish one milestone, with its tests passing, before starting the next.
 | 11 | Library: US-14 | I can download both sources, find a conversation about travel, and save it to my texts |
 | 12 | Phrases: US-15 | I can see the phrasal verbs and collocations in a text with their meanings, and add my own |
 | 13 | Collections and phrases in the library: US-16, US-15 | I can sort my texts into collections from the front page, and find *give up* in the library in any form |
+| 14 | German analyzer: rules of US-18 | All 28 German test sentences pass, every German rule has its own test sentences, and all English tests still pass |
+| 15 | German in the app: US-17, US-18 | I can switch to German, add and correct a German text, and find it by rule, word, search and graph, without seeing it in English |
+| 16 | German phrases: US-19 | I can see *aufstehen*, *warten auf* and *eine Entscheidung treffen* in my German texts with their meanings |
+| 17 | German library: US-20 | I can download the German sentences, filter them by topic and rule, and save one to my German cards |

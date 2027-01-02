@@ -5,14 +5,14 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app import german, model
 from app.analysis import analyze
-from app.model import nlp
 
 app = FastAPI(title="Grammar Graph analyzer")
 
 
 class AnalyzeRequest(BaseModel):
-    language: Literal["en"]  # any other language gives a 422 response
+    language: Literal["en", "de"]  # any other language gives a 422 response
     text: str
 
 
@@ -50,10 +50,11 @@ class Health(BaseModel):
 
 @app.post("/analyze")
 def analyze_text(request: AnalyzeRequest) -> AnalyzeResponse:
-    return AnalyzeResponse(sentences=analyze(request.text))
+    return AnalyzeResponse(sentences=analyze(request.text, request.language))
 
 
 @app.get("/health")
 def health() -> Health:
-    # The model is loaded on import, so the service cannot answer without it.
-    return Health(status="ok", modelLoaded=nlp.has_pipe("parser"))
+    # The models are loaded on import, so the service cannot answer without them.
+    loaded = all(nlp.has_pipe("parser") for nlp in (model.nlp, german.nlp))
+    return Health(status="ok", modelLoaded=loaded)

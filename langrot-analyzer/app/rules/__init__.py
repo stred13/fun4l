@@ -1,4 +1,4 @@
-"""All grammar rules of docs/SPEC.md, section 6.
+"""All English grammar rules of docs/SPEC.md, section 6. The German ones are in app/german/rules.
 
 To add a rule, write a detector with @rule in one of these modules.
 """

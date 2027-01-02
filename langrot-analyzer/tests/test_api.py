@@ -25,7 +25,7 @@ def test_analyze_has_the_shape_of_the_spec(client):
     ]
 
 
-@pytest.mark.parametrize("language", ["fi", "de", "EN", ""])
+@pytest.mark.parametrize("language", ["fi", "EN", "DE", ""])
 def test_unsupported_language(client, language):
     assert client.post("/analyze", json={"language": language, "text": "Moi."}).status_code == 422
 
